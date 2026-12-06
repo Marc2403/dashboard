@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T14:00:19+00:00",
+ "updated": "2026-12-06T14:10:57+00:00",
  "ttr": {
   "qttr": 1414,
   "ttr": null,
@@ -402,9 +402,17 @@
     }
    ],
    "image": null,
-   "next": null,
+   "next": {
+    "date": "2027-02-07T13:00:00",
+    "home": "TB St. Johannis 88 Nbg. II",
+    "away": "DJK Concordia Fürth",
+    "opp": "DJK Concordia Fürth",
+    "venue": "home",
+    "friendly": true
+   },
    "error": null,
-   "updated": "2026-12-06T14:00:19+00:00"
+   "updated": "2026-12-06T14:10:57+00:00",
+   "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
    "key": "fcn",
@@ -634,10 +642,12 @@
    "next": {
     "date": "2026-12-11T17:30Z",
     "home": "Magdeburg",
-    "away": "1. FC Nürnberg"
+    "away": "1. FC Nürnberg",
+    "opp": "Magdeburg",
+    "venue": "away"
    },
    "error": null,
-   "updated": "2026-12-06T14:00:19+00:00"
+   "updated": "2026-12-06T14:10:57+00:00"
   },
   {
    "key": "hull",
@@ -891,10 +901,12 @@
    "next": {
     "date": "2026-12-14T20:00Z",
     "home": "Hull",
-    "away": "Spurs"
+    "away": "Spurs",
+    "opp": "Spurs",
+    "venue": "home"
    },
    "error": null,
-   "updated": "2026-12-06T14:00:19+00:00"
+   "updated": "2026-12-06T14:10:57+00:00"
   }
  ]
 }
