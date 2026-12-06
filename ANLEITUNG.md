@@ -46,12 +46,12 @@ Wenn eine Tabelle leer bleibt oder **Aktualisierung fehlgeschlagen** anzeigt: Ö
 
 1. Installiere **Todoist** auf deinem Handy und melde dich an.
 2. Öffne am PC todoist.com: **Einstellungen → Integrationen → Entwickler** und kopiere das **API-Token**.
-3. Tippe auf dem Tablet unten links auf **⚙︎** und füge das Token ein. Es wird nur auf dem Tablet gespeichert und landet nicht auf GitHub.
+3. Tippe auf dem Tablet unten rechts auf **⚙︎** und füge das Token ein. Es wird nur auf dem Tablet gespeichert und landet nicht auf GitHub.
 4. Neue Aufgaben auf dem Handy erscheinen innerhalb einer Minute auf dem Tablet. Wenn du auf dem Tablet den Kreis antippst, wird die Aufgabe auch auf dem Handy abgehakt.
 
 ## 7. Fotos
 
-1. Tippe auf dem Tablet unten links auf **⚙︎ → Fotos hinzufügen** und wähle Bilder aus der Galerie aus (mehrere auf einmal geht).
+1. Tippe auf dem Tablet unten rechts auf **⚙︎ → Fotos hinzufügen** und wähle Bilder aus der Galerie aus (mehrere auf einmal geht).
 2. Die Fotos werden verkleinert und **nur auf dem Tablet** gespeichert. Sie landen nicht auf GitHub.
 3. Alle 20 Sekunden erscheint ein neues Foto. Wenn du auf das Foto tippst, kommt sofort das nächste.
 4. Achtung: Wenn du in Chrome die Website-Daten löschst, sind die Fotos im Dashboard weg. Die Originale in der Galerie bleiben natürlich erhalten.
