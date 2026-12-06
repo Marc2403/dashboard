@@ -1,0 +1,57 @@
+# Marcs Tablet-Dashboard – Einrichtung
+
+Das Dashboard zeigt Uhrzeit, Datum, Wetter in Nürnberg, deinen TTR-Wert, die Tabellen von TB Johannis I und II (Tischtennis), TB Johannis 1888 II (Fußball), dem 1. FC Nürnberg und Hull City sowie deine Todoist-Aufgaben.
+
+So funktioniert es: GitHub holt alle 30 Minuten kostenlos die Tabellen ab und speichert sie. Dein Tablet öffnet nur eine Webseite und lädt die neuen Daten automatisch nach. Wetter und To-dos lädt das Tablet direkt.
+
+Die Einrichtung dauert etwa 15 Minuten. Am besten machst du sie am PC.
+
+## 1. GitHub-Konto und Repository
+
+1. Erstelle ein kostenloses Konto auf github.com.
+2. Klicke oben rechts auf **+ → New repository**.
+3. Name: `dashboard`, Sichtbarkeit: **Public**. Kostenlose Webseiten gibt es nur für öffentliche Repositories, und die Tabellen sind ohnehin öffentlich. Klicke auf **Create repository**.
+
+## 2. Dateien hochladen
+
+1. Entpacke die ZIP-Datei.
+2. Klicke im neuen Repository auf **uploading an existing file**.
+3. Ziehe **den Inhalt** des Ordners `dashboard` hinein (`index.html`, `manifest.json`, `ANLEITUNG.md` sowie die Ordner `data`, `scraper` und `.github`). Klicke dann auf **Commit changes**.
+
+**Wichtig:** Am Mac ist der Ordner `.github` versteckt. Falls er nach dem Hochladen fehlt, klicke auf **Add file → Create new file**, gib als Namen `.github/workflows/update.yml` ein, füge den Inhalt der gleichnamigen Datei ein und klicke auf **Commit changes**. Versteckte Ordner zeigst du am Mac im Finder mit `Cmd + Shift + .` an.
+
+## 3. Webseite einschalten
+
+1. Öffne **Settings → Pages**.
+2. Wähle bei *Source* **Deploy from a branch**, bei *Branch* **main** und **/ (root)** und klicke auf **Save**.
+3. Nach 1–2 Minuten ist die Seite erreichbar unter `https://DEIN-NAME.github.io/dashboard/`.
+
+## 4. Datensammler starten
+
+1. Öffne den Reiter **Actions**. Falls GitHub fragt, aktiviere die Workflows.
+2. Klicke links auf **Daten aktualisieren → Run workflow**.
+3. Nach 2–3 Minuten sollte ein grüner Haken erscheinen. Danach läuft der Workflow alle 30 Minuten von selbst.
+
+Wenn eine Tabelle leer bleibt oder **Aktualisierung fehlgeschlagen** anzeigt: Öffne den letzten Lauf unter **Actions**, lade unten bei *Artifacts* die Datei **debug** herunter und schick sie mir. Darin steht, was die Seite geliefert hat, und ich passe das Auslesen an.
+
+## 5. Tablet einrichten (Android)
+
+1. Öffne die Seite in Chrome.
+2. Tippe auf **⋮ → Zum Startbildschirm hinzufügen**. Vom Startbildschirm aus öffnet sich das Dashboard im Vollbild.
+3. Damit das Display anbleibt: Unter **Einstellungen → Entwickleroptionen** die Option **Wach bleiben** einschalten. Sie wirkt, solange das Tablet lädt. Die Entwickleroptionen schaltest du frei, indem du unter *Über das Tablet* 7× auf die *Build-Nummer* tippst.
+   Alternativ geht es mit der App **Fully Kiosk Browser**. Sie hält das Display an und startet das Dashboard automatisch.
+4. Zwischen 23 und 6 Uhr dunkelt sich das Dashboard selbst ab.
+
+## 6. To-do-Liste mit dem Handy verbinden (Todoist)
+
+1. Installiere **Todoist** auf deinem Handy und melde dich an.
+2. Öffne am PC todoist.com: **Einstellungen → Integrationen → Entwickler** und kopiere das **API-Token**.
+3. Tippe auf dem Tablet unten links auf **⚙︎** und füge das Token ein. Es wird nur auf dem Tablet gespeichert und landet nicht auf GitHub.
+4. Neue Aufgaben auf dem Handy erscheinen innerhalb einer Minute auf dem Tablet. Wenn du auf dem Tablet den Kreis antippst, wird die Aufgabe auch auf dem Handy abgehakt.
+
+## Gut zu wissen
+
+- **TTR:** Öffentlich zeigt myTischtennis nur den **Q-TTR**-Wert, der quartalsweise berechnet wird. Den tagesaktuellen TTR-Wert gibt es nur mit Login. Deshalb zeigt das Dashboard standardmäßig den Q-TTR an.
+- **Antippen** einer Tabelle zeigt sie komplett.
+- **Anpassen:** Ganz oben in `scraper/scrape.py` stehen alle Links und Mannschaftsnamen. Nach der neuen Saison trägst du dort die neuen Tabellen-Links ein.
+- GitHub pausiert geplante Abläufe in Repositories ohne Aktivität für 60 Tage. Weil der Datensammler regelmäßig speichert, sollte das nicht passieren. Falls doch, klicke unter **Actions** auf *Enable workflow*.

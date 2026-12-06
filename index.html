@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<title>Marcs Dashboard</title>
+<style>
+  :root {
+    --bg: #0e1116; --card: #171b22; --line: #262c36; --text: #e9edf2; --muted: #8b95a5;
+    --accent: #f2b233; --tt: #4fb3ff; --fb: #43c47a; --bad: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent; }
+  body { padding: 14px; overflow: hidden; transition: opacity 1s; }
+  body.night { opacity: .35; }
+  .grid { display: grid; grid-template-columns: 1fr 1.15fr 1.15fr; gap: 14px; height: calc(100vh - 28px); }
+  .col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; min-height: 0; }
+  .card.grow { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .card h2 { margin: 0 0 8px; font-size: 15px; font-weight: 650; display: flex; align-items: baseline; gap: 8px; }
+  .card h2 small { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: auto; text-align: right; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+  .tt .dot { background: var(--tt); } .fb .dot { background: var(--fb); }
+
+  /* Uhr */
+  .clock { font-size: 76px; font-weight: 300; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .clock span { font-size: 30px; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+  .date { font-size: 19px; color: var(--muted); margin-top: 6px; }
+
+  /* Wetter */
+  .wnow { display: flex; align-items: center; gap: 14px; }
+  .wicon { font-size: 46px; line-height: 1; }
+  .wtemp { font-size: 44px; font-weight: 300; }
+  .wdesc { color: var(--muted); font-size: 14px; line-height: 1.35; }
+  .wdays { display: flex; justify-content: space-between; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .wday { text-align: center; font-size: 13px; color: var(--muted); }
+  .wday b { display: block; color: var(--text); font-size: 20px; font-weight: 400; margin: 2px 0; }
+
+  /* TTR */
+  .ttr { display: flex; align-items: baseline; gap: 18px; }
+  .ttr .big { font-size: 44px; font-weight: 300; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .ttr .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+
+  /* Tabellen */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th { color: var(--muted); font-weight: 400; font-size: 11px; text-align: right; padding: 0 4px 4px; }
+  td { padding: 4px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+  td.n, th.n { text-align: left; width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  td.r { color: var(--muted); width: 1%; }
+  td.p { font-weight: 650; }
+  tr.me td { background: rgba(242,178,51,.14); color: var(--accent); }
+  tr.me td:first-child { border-radius: 6px 0 0 6px; } tr.me td:last-child { border-radius: 0 6px 6px 0; }
+  .tblimg { width: 100%; border-radius: 8px; }
+  .next { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .next b { color: var(--text); font-weight: 500; }
+  .warn { color: var(--bad); font-size: 12px; margin-top: 4px; }
+  .empty { color: var(--muted); font-size: 14px; padding: 6px 0; }
+
+  /* To-do */
+  .todos { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+  .todos li { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .todos li:first-child { border-top: 0; }
+  .chk { width: 22px; height: 22px; border: 2px solid var(--muted); border-radius: 50%; flex: none; margin-top: 1px; }
+  .chk.done { background: var(--fb); border-color: var(--fb); }
+  .due { color: var(--muted); font-size: 12px; display: block; }
+  .due.over { color: var(--bad); }
+  .addrow { display: flex; gap: 8px; margin-top: 8px; }
+  input[type=text], input[type=password] { flex: 1; background: var(--bg); border: 1px solid var(--line); color: var(--text);
+    border-radius: 10px; padding: 9px 11px; font-size: 15px; outline: none; }
+  button { background: var(--line); color: var(--text); border: 0; border-radius: 10px; padding: 9px 14px; font-size: 15px; }
+  button.primary { background: var(--accent); color: #111; font-weight: 600; }
+
+  /* Fusszeile, Overlay */
+  .status { position: fixed; right: 16px; bottom: 6px; font-size: 11px; color: var(--muted); }
+  .gear { position: fixed; left: 10px; bottom: 4px; font-size: 18px; color: var(--muted); padding: 4px; }
+  .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.75); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+  .overlay.show { display: flex; }
+  .overlay .card { width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; }
+  .overlay p { color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .clickable { cursor: pointer; }
+
+  @media (orientation: portrait), (max-width: 900px) {
+    body { overflow: auto; }
+    .grid { grid-template-columns: 1fr; height: auto; }
+    .card.grow { min-height: 320px; }
+  }
+</style>
+</head>
+<body>
+<div class="grid">
+  <!-- Spalte 1 -->
+  <div class="col">
+    <div class="card">
+      <div class="clock" id="clock">--:--</div>
+      <div class="date" id="date"></div>
+    </div>
+    <div class="card" id="weather">
+      <h2>Nürnberg <small id="wupd"></small></h2>
+      <div class="empty">Wetter wird geladen …</div>
+    </div>
+    <div class="card" id="ttr">
+      <h2><span class="dot" style="background:var(--accent)"></span>Mein TTR <small id="ttrsub"></small></h2>
+      <div class="empty">Noch keine Daten</div>
+    </div>
+    <div class="card grow" id="todo">
+      <h2>To-do <small id="todosub"></small></h2>
+      <ul class="todos" id="todolist"></ul>
+      <div class="addrow" id="addrow" style="display:none">
+        <input type="text" id="newtodo" placeholder="Neue Aufgabe …">
+        <button class="primary" id="addbtn">+</button>
+      </div>
+    </div>
+  </div>
+  <!-- Spalte 2: Tischtennis -->
+  <div class="col" id="col-tt"></div>
+  <!-- Spalte 3: Fussball -->
+  <div class="col" id="col-fb"></div>
+</div>
+
+<div class="gear clickable" id="gear" title="Einstellungen">⚙︎</div>
+<div class="status" id="status"></div>
+
+<div class="overlay" id="overlay"><div class="card" id="overlaybody"></div></div>
+
+<script>
+(function () {
+  'use strict';
+  var DATA_URL = 'data/data.json';
+  var LAT = 49.4521, LON = 11.0767;          // Nürnberg
+  var NIGHT_FROM = 23, NIGHT_TO = 6;          // Bildschirm nachts abdunkeln
+  var data = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function ago(iso) {
+    if (!iso) return '';
+    var m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    if (m < 1) return 'gerade eben';
+    if (m < 60) return 'vor ' + m + ' Min.';
+    var h = Math.round(m / 60);
+    if (h < 48) return 'vor ' + h + ' Std.';
+    return 'vor ' + Math.round(h / 24) + ' Tagen';
+  }
+
+  /* ---------- Uhr & Datum ---------- */
+  var DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  var MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var d = new Date();
+    $('clock').innerHTML = pad(d.getHours()) + ':' + pad(d.getMinutes()) + '<span>' + pad(d.getSeconds()) + '</span>';
+    $('date').textContent = DAYS[d.getDay()] + ', ' + d.getDate() + '. ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    var h = d.getHours();
+    document.body.classList.toggle('night', h >= NIGHT_FROM || h < NIGHT_TO);
+  }
+
+  /* ---------- Wetter (Open-Meteo, ohne Schlüssel) ---------- */
+  var WMO = {
+    0: ['☀️', 'Klar'], 1: ['🌤️', 'Überwiegend klar'], 2: ['⛅', 'Teils bewölkt'], 3: ['☁️', 'Bedeckt'],
+    45: ['🌫️', 'Nebel'], 48: ['🌫️', 'Reifnebel'], 51: ['🌦️', 'Leichter Niesel'], 53: ['🌦️', 'Niesel'], 55: ['🌧️', 'Starker Niesel'],
+    56: ['🌧️', 'Gefrierender Niesel'], 57: ['🌧️', 'Gefrierender Niesel'], 61: ['🌦️', 'Leichter Regen'], 63: ['🌧️', 'Regen'],
+    65: ['🌧️', 'Starker Regen'], 66: ['🌧️', 'Gefrierender Regen'], 67: ['🌧️', 'Gefrierender Regen'], 71: ['🌨️', 'Leichter Schnee'],
+    73: ['🌨️', 'Schnee'], 75: ['❄️', 'Starker Schnee'], 77: ['🌨️', 'Schneegriesel'], 80: ['🌦️', 'Regenschauer'],
+    81: ['🌧️', 'Regenschauer'], 82: ['⛈️', 'Heftige Schauer'], 85: ['🌨️', 'Schneeschauer'], 86: ['🌨️', 'Schneeschauer'],
+    95: ['⛈️', 'Gewitter'], 96: ['⛈️', 'Gewitter mit Hagel'], 99: ['⛈️', 'Gewitter mit Hagel']
+  };
+  function wmo(c) { return WMO[c] || ['🌡️', '']; }
+  function loadWeather() {
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
+      '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m' +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+      '&timezone=Europe%2FBerlin&forecast_days=4';
+    fetch(url).then(function (r) { return r.json(); }).then(function (w) {
+      var c = w.current, d = w.daily, now = wmo(c.weather_code);
+      var html = '<h2>Nürnberg <small>' + esc(now[1]) + '</small></h2>' +
+        '<div class="wnow"><div class="wicon">' + now[0] + '</div><div class="wtemp">' + Math.round(c.temperature_2m) + '°</div>' +
+        '<div class="wdesc">gefühlt ' + Math.round(c.apparent_temperature) + '°<br>Wind ' + Math.round(c.wind_speed_10m) + ' km/h<br>' +
+        'heute ' + Math.round(d.temperature_2m_min[0]) + '° / ' + Math.round(d.temperature_2m_max[0]) + '°, Regen ' + (d.precipitation_probability_max[0] || 0) + ' %</div></div>' +
+        '<div class="wdays">';
+      for (var i = 1; i < d.time.length; i++) {
+        var dt = new Date(d.time[i] + 'T12:00:00');
+        html += '<div class="wday">' + DAYS[dt.getDay()].slice(0, 2) + '<b>' + wmo(d.weather_code[i])[0] + '</b>' +
+          Math.round(d.temperature_2m_min[i]) + '° / ' + Math.round(d.temperature_2m_max[i]) + '°</div>';
+      }
+      $('weather').innerHTML = html + '</div>';
+    }).catch(function () {
+      $('weather').innerHTML = '<h2>Nürnberg</h2><div class="warn">Wetter gerade nicht erreichbar</div>';
+    });
+  }
+
+  /* ---------- Tabellen ---------- */
+  function excerpt(rows, size) {
+    var idx = -1;
+    for (var i = 0; i < rows.length; i++) if (rows[i].me) { idx = i; break; }
+    if (rows.length <= size) return rows;
+    var start = idx < 0 ? 0 : Math.max(0, Math.min(idx - Math.floor(size / 2), rows.length - size));
+    return rows.slice(start, start + size);
+  }
+  function tableHtml(t, rows) {
+    var fb = t.sport === 'football';
+    var h = '<table><tr><th></th><th class="n">Mannschaft</th><th>Sp</th>' +
+      (fb ? '<th>S-U-N</th><th>Diff</th>' : '<th>S</th><th>U</th><th>N</th>') + '<th>Pkt</th></tr>';
+    rows.forEach(function (r) {
+      var diff = r.diff == null ? '' : (r.diff > 0 ? '+' + r.diff : r.diff);
+      h += '<tr' + (r.me ? ' class="me"' : '') + '><td class="r">' + esc(r.rank) + '</td><td class="n">' + esc(r.name) + '</td>' +
+        '<td>' + esc(r.played) + '</td>' +
+        (fb ? '<td>' + (r.w == null ? '' : r.w + '-' + r.d + '-' + r.l) + '</td><td>' + diff + '</td>'
+            : '<td>' + esc(r.w) + '</td><td>' + esc(r.d) + '</td><td>' + esc(r.l) + '</td>') +
+        '<td class="p">' + esc(r.points) + '</td></tr>';
+    });
+    return h + '</table>';
+  }
+  function nextHtml(n) {
+    if (!n || !n.date) return '';
+    var d = new Date(n.date);
+    return '<div class="next">Nächstes Spiel: <b>' + esc(n.home) + ' – ' + esc(n.away) + '</b>, ' +
+      DAYS[d.getDay()].slice(0, 2) + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '. ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '</div>';
+  }
+  function card(t, size) {
+    var cls = t.sport === 'tt' ? 'tt' : 'fb';
+    var me = null;
+    (t.rows || []).forEach(function (r) { if (r.me) me = r; });
+    var body;
+    if (t.rows && t.rows.length) body = tableHtml(t, size ? excerpt(t.rows, size) : t.rows);
+    else if (t.image) body = '<img class="tblimg" src="' + esc(t.image) + '?t=' + Date.now() + '" alt="Tabelle">';
+    else body = '<div class="empty">Noch keine Tabelle – der Datensammler läuft alle 30 Minuten.</div>';
+    var sub = me ? 'Platz ' + me.rank + ' · ' + esc(t.subtitle) : esc(t.subtitle);
+    return '<div class="card ' + cls + ' clickable" data-key="' + esc(t.key) + '"><h2><span class="dot"></span>' + esc(t.title) +
+      '<small>' + sub + '</small></h2>' + body + nextHtml(t.next) +
+      (t.error ? '<div class="warn">' + (t.stale ? 'Stand ' + ago(t.updated) + ' – ' : '') + 'Aktualisierung fehlgeschlagen</div>' : '') + '</div>';
+  }
+  function render() {
+    if (!data) return;
+    var tt = '', fb = '';
+    (data.tables || []).forEach(function (t) {
+      if (t.sport === 'tt') tt += card(t, 0);
+      else fb += card(t, t.key === 'bfv' ? 7 : 5);
+    });
+    $('col-tt').innerHTML = tt;
+    $('col-fb').innerHTML = fb;
+
+    var r = data.ttr;
+    if (r && (r.ttr || r.qttr)) {
+      var main = r.ttr || r.qttr;
+      $('ttr').innerHTML = '<h2><span class="dot" style="background:var(--accent)"></span>' + esc(r.name || 'Mein TTR') +
+        '<small>' + (r.ttr ? 'TTR' : 'Q-TTR (öffentlich)') + '</small></h2><div class="ttr"><div class="big">' + esc(main) + '</div>' +
+        (r.ttr && r.qttr ? '<div><div class="lbl">Q-TTR</div><div style="font-size:22px">' + esc(r.qttr) + '</div></div>' : '') +
+        '</div>';
+    }
+    $('status').textContent = 'Tabellen: ' + ago(data.updated);
+  }
+  function loadData() {
+    fetch(DATA_URL + '?t=' + Date.now()).then(function (r) { return r.json(); })
+      .then(function (d) { data = d; render(); })
+      .catch(function () { $('status').textContent = 'Tabellen-Daten nicht erreichbar'; });
+  }
+
+  /* ---------- Todoist ---------- */
+  var tasks = [];
+  function api(path, opts) {
+    var token = store('todoist_token');
+    opts = opts || {};
+    opts.headers = { 'Authorization': 'Bearer ' + token };
+    if (opts.body) opts.headers['Content-Type'] = 'application/json';
+    return fetch('https://api.todoist.com/api/v1/' + path, opts).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.status === 204 ? null : r.text().then(function (t) { return t ? JSON.parse(t) : null; });
+    });
+  }
+  function dueInfo(t) {
+    if (!t.due || !t.due.date) return null;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var d = new Date(t.due.date.slice(0, 10) + 'T00:00:00');
+    var diff = Math.round((d - today) / 86400000);
+    var label = diff === 0 ? 'heute' : diff === 1 ? 'morgen' : diff === -1 ? 'gestern' :
+      diff < 0 ? 'seit ' + (-diff) + ' Tagen' : DAYS[d.getDay()].slice(0, 2) + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
+    return { label: label, over: diff < 0, sort: d.getTime() };
+  }
+  function renderTodos() {
+    var ul = $('todolist');
+    if (!store('todoist_token')) {
+      ul.innerHTML = '<li style="border:0"><div class="empty">Tippe unten links auf ⚙︎ und füge deinen Todoist-Schlüssel ein, dann erscheinen hier deine Aufgaben vom Handy.</div></li>';
+      $('addrow').style.display = 'none';
+      return;
+    }
+    $('addrow').style.display = 'flex';
+    if (!tasks.length) { ul.innerHTML = '<li style="border:0"><div class="empty">Alles erledigt 🎉</div></li>'; return; }
+    ul.innerHTML = tasks.map(function (t) {
+      var d = dueInfo(t);
+      return '<li><div class="chk clickable" data-id="' + esc(t.id) + '"></div><div>' + esc(t.content) +
+        (d ? '<span class="due' + (d.over ? ' over' : '') + '">' + esc(d.label) + '</span>' : '') + '</div></li>';
+    }).join('');
+  }
+  function loadTodos() {
+    if (!store('todoist_token')) { renderTodos(); return; }
+    api('tasks?limit=100').then(function (res) {
+      var list = Array.isArray(res) ? res : (res && res.results) || [];
+      list.sort(function (a, b) {
+        var da = dueInfo(a), db = dueInfo(b);
+        var sa = da ? da.sort : 9e15, sb = db ? db.sort : 9e15;
+        return sa - sb || (b.priority || 1) - (a.priority || 1) || (a.child_order || 0) - (b.child_order || 0);
+      });
+      tasks = list;
+      $('todosub').textContent = list.length + ' offen';
+      renderTodos();
+    }).catch(function (e) {
+      $('todolist').innerHTML = '<li style="border:0"><div class="warn">Todoist nicht erreichbar (' + esc(e.message) + '). Schlüssel prüfen?</div></li>';
+    });
+  }
+  function closeTask(el) {
+    el.classList.add('done');
+    api('tasks/' + encodeURIComponent(el.getAttribute('data-id')) + '/close', { method: 'POST' })
+      .then(function () { setTimeout(loadTodos, 400); })
+      .catch(function () { el.classList.remove('done'); });
+  }
+  function addTask() {
+    var inp = $('newtodo'), txt = inp.value.trim();
+    if (!txt) return;
+    inp.value = '';
+    api('tasks', { method: 'POST', body: JSON.stringify({ content: txt }) }).then(loadTodos)
+      .catch(function () { inp.value = txt; });
+  }
+
+  /* ---------- Overlay: ganze Tabelle / Einstellungen ---------- */
+  function showOverlay(html) { $('overlaybody').innerHTML = html; $('overlay').classList.add('show'); }
+  function hideOverlay() { $('overlay').classList.remove('show'); }
+  function showTable(key) {
+    var t = null;
+    (data && data.tables || []).forEach(function (x) { if (x.key === key) t = x; });
+    if (!t) return;
+    showOverlay(card(t, 0).replace('clickable', '') +
+      '<p>Stand: ' + ago(t.updated) + (t.url ? ' · Quelle: ' + esc(t.url.replace(/^https?:\/\//, '').split('/')[0]) : '') +
+      '</p><button id="closeov">Schließen</button>');
+  }
+  function showSettings() {
+    showOverlay('<h2>Einstellungen</h2>' +
+      '<p><b>Todoist-Schlüssel</b><br>In der Todoist-Web-App: Einstellungen → Integrationen → Entwickler → API-Token kopieren. ' +
+      'Der Schlüssel bleibt nur auf diesem Tablet gespeichert.</p>' +
+      '<div class="addrow"><input type="password" id="tokeninp" placeholder="API-Token einfügen" value="' + esc(store('todoist_token') || '') + '">' +
+      '<button class="primary" id="savetoken">Speichern</button></div>' +
+      '<p>Tipp: Tippe einmal auf den Bildschirm, damit er nicht ausgeht (falls dein Browser das kann).</p>' +
+      '<button id="reloadbtn">Seite neu laden</button> <button id="closeov">Schließen</button>');
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== document.body) {
+      if (el.id === 'gear') { showSettings(); return; }
+      if (el.id === 'closeov' || el.id === 'overlay') { hideOverlay(); return; }
+      if (el.id === 'savetoken') { store('todoist_token', $('tokeninp').value.trim() || null); hideOverlay(); loadTodos(); return; }
+      if (el.id === 'reloadbtn') { location.reload(); return; }
+      if (el.id === 'addbtn') { addTask(); return; }
+      if (el.classList && el.classList.contains('chk')) { closeTask(el); return; }
+      if (el.getAttribute && el.getAttribute('data-key') && !$('overlay').contains(el)) { showTable(el.getAttribute('data-key')); return; }
+      el = el.parentNode;
+    }
+  });
+  $('newtodo').addEventListener('keydown', function (e) { if (e.key === 'Enter') addTask(); });
+
+  /* ---------- Bildschirm wach halten ---------- */
+  var lock = null;
+  function wake() {
+    if (lock || !navigator.wakeLock) return;
+    navigator.wakeLock.request('screen').then(function (l) {
+      lock = l; l.addEventListener('release', function () { lock = null; });
+    }).catch(function () {});
+  }
+  document.addEventListener('click', wake);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { wake(); loadData(); loadTodos(); } });
+
+  /* ---------- Start ---------- */
+  tick(); setInterval(tick, 1000);
+  loadData(); setInterval(loadData, 5 * 60 * 1000);
+  loadWeather(); setInterval(loadWeather, 15 * 60 * 1000);
+  loadTodos(); setInterval(loadTodos, 60 * 1000);
+  setInterval(function () { if (!$('overlay').classList.contains('show')) location.reload(); }, 6 * 60 * 60 * 1000);
+})();
+</script>
+</body>
+</html>

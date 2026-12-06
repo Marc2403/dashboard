@@ -1,0 +1,52 @@
+name: Daten aktualisieren
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # alle 30 Minuten (GitHub startet manchmal ein paar Minuten später)
+  workflow_dispatch:          # "Run workflow"-Knopf zum sofortigen Aktualisieren
+  push:
+    paths:
+      - "scraper/**"
+      - ".github/workflows/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Werkzeuge installieren
+        run: |
+          pip install playwright fonttools brotli
+          python -m playwright install --with-deps chromium
+
+      - name: Daten holen
+        run: python scraper/scrape.py
+
+      - name: Fehlersuche-Dateien aufheben
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug
+          path: debug/
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Daten speichern
+        run: |
+          git config user.name "dashboard-bot"
+          git config user.email "dashboard-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Daten aktualisiert" && git pull --rebase && git push)

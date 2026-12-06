@@ -1,0 +1,576 @@
+"""Holt alle Daten fuer das Dashboard und schreibt data/data.json.
+
+Laeuft per GitHub Action (siehe .github/workflows/update.yml).
+Lokal testen:  pip install playwright fonttools brotli
+               python -m playwright install chromium
+               python scraper/scrape.py
+"""
+import io
+import json
+import os
+import re
+import sys
+import traceback
+import urllib.request
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(ROOT, "data")
+IMG_DIR = os.path.join(DATA_DIR, "img")
+DEBUG_DIR = os.path.join(ROOT, "debug")
+OUT = os.path.join(DATA_DIR, "data.json")
+
+# ---------------------------------------------------------------------------
+# EINSTELLUNGEN – hier kannst du alles anpassen
+# ---------------------------------------------------------------------------
+PLAYER = {"last": "Melzer", "first": "Marc"}
+
+TT_TABLES = [
+    {
+        "key": "tt1",
+        "title": "TB Johannis I",
+        "subtitle": "Bezirksklasse C Gr. 4 West",
+        "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/tabelle/gesamt",
+        # erste Mannschaft: "Johannis" ohne II/III/IV am Ende
+        "highlight": r"Johannis(?!.*\b(II|III|IV|2|3|4)\s*$)",
+    },
+    {
+        "key": "tt2",
+        "title": "TB Johannis II",
+        "subtitle": "Bezirksklasse E Gr. 5 Süd",
+        "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-E-Gruppe-5-Sued/gruppe/523781/tabelle/gesamt",
+        "highlight": r"Johannis.*\b(II|2)\s*$",
+    },
+]
+
+BFV_TABLE = {
+    "key": "bfv",
+    "title": "TB Johannis 1888 II",
+    "subtitle": "AK-Gr 7 N/F",
+    "url": "https://www.bfv.de/ergebnisse/wettbewerb/-/0317T934FO00001QVS5489BUVSBBVPEU-G/tabellen",
+    # nur "TB (St.) Johannis ... 2", nicht "TSV Johannis 1883"
+    "highlight": r"\bTB\b.*Johannis.*\b(II|2)\s*$",
+}
+
+PRO_TABLES = [
+    {
+        "key": "fcn",
+        "title": "1. FC Nürnberg",
+        "subtitle": "2. Bundesliga",
+        "espn_league": "ger.2",
+        "espn_team": "269",
+        "openliga": "bl2",
+        "highlight": r"N(ü|ue|u)rnberg",
+        "url": "https://www.bundesliga.com/de/2bundesliga/tabelle",
+    },
+    {
+        "key": "hull",
+        "title": "Hull City",
+        "subtitle": "Premier League",
+        "espn_league": "eng.1",
+        "espn_team": "306",
+        "openliga": None,
+        "highlight": r"Hull",
+        "url": "https://www.espn.com/soccer/standings/_/league/eng.1",
+    },
+]
+# ---------------------------------------------------------------------------
+
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def get_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def mark(rows, pattern):
+    rx = re.compile(pattern, re.I)
+    for r in rows:
+        r["me"] = bool(r.get("name") and rx.search(r["name"]))
+    return rows
+
+
+INT = re.compile(r"^[+\-−]?\d+$")
+RATIO = re.compile(r"^\d+\s*:\s*\d+$")
+GUV = re.compile(r"^\d+\s*-\s*\d+\s*-\s*\d+$")
+LETTERS = re.compile(r"[A-Za-zÄÖÜäöüß]{3,}")
+
+
+def to_int(s):
+    return int(s.replace("−", "-").replace("+", ""))
+
+
+def parse_rows(raw_rows, football=False):
+    """raw_rows: Liste von Zeilen, jede Zeile = Liste von Zell-Texten."""
+    out = []
+    for cells in raw_rows:
+        cells = [re.sub(r"\s+", " ", (c or "")).strip() for c in cells]
+        rank, name, rest = None, None, []
+        for c in cells:
+            if not c:
+                continue
+            if name is None and rank is None and re.fullmatch(r"\d{1,2}\.?", c):
+                rank = int(c.rstrip("."))
+                continue
+            if name is None and LETTERS.search(c):
+                name = c
+                continue
+            if name is not None:
+                rest.append(c)
+        if not name or not rest:
+            continue
+        ints = [to_int(x) for x in rest if INT.match(x)]
+        ratios = [x.replace(" ", "") for x in rest if RATIO.match(x)]
+        guv = [x.replace(" ", "") for x in rest if GUV.match(x)]
+        row = {"rank": rank, "name": name}
+        if football:
+            if not ints:
+                continue
+            row["played"] = ints[0]
+            if guv:
+                w, d, l = guv[0].split("-")
+                row.update(w=int(w), d=int(d), l=int(l))
+            elif len(ints) >= 4:
+                row.update(w=ints[1], d=ints[2], l=ints[3])
+            if ratios:
+                row["goals"] = ratios[0]
+                a, b = ratios[0].split(":")
+                row["diff"] = int(a) - int(b)
+            row["points"] = ints[-1]
+        else:
+            if len(ints) < 4 or not ratios:
+                continue
+            row.update(played=ints[0], w=ints[1], d=ints[2], l=ints[3])
+            row["points"] = ratios[-1]
+            if len(ratios) > 1:
+                row["games"] = ratios[0]
+        out.append(row)
+    # Plaetze auffuellen, falls die Seite sie bei Gleichstand weglaesst
+    last = 0
+    for i, r in enumerate(out):
+        if r["rank"] is None:
+            r["rank"] = last if last else i + 1
+        last = r["rank"]
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Browser-Hilfen (Playwright)
+# ---------------------------------------------------------------------------
+JS_TABLES = r"""
+() => {
+  const res = [];
+  document.querySelectorAll('table').forEach((t, ti) => {
+    const rows = [];
+    t.querySelectorAll('tr').forEach(tr => {
+      const cells = [];
+      tr.querySelectorAll('td,th').forEach(td => {
+        let txt = (td.innerText || '').trim();
+        if (!txt) {
+          const a = td.querySelector('a[title]');
+          const img = td.querySelector('img[alt]');
+          if (a && a.title) txt = a.title;
+          else if (img && img.alt) txt = img.alt;
+        }
+        const ob = td.querySelector('[data-obfuscation]');
+        cells.push({t: txt, ob: ob ? ob.getAttribute('data-obfuscation') : null,
+                    href: (td.querySelector('a') || {}).href || null});
+      });
+      rows.push(cells);
+    });
+    res.push({index: ti, rows});
+  });
+  return res;
+}
+"""
+
+CONSENT_TEXTS = ["Nur notwendige", "Ablehnen", "Alle ablehnen", "Nur erforderliche",
+                 "Akzeptieren", "Alle akzeptieren", "Zustimmen", "Einverstanden", "OK"]
+
+
+def dismiss_consent(page):
+    for txt in CONSENT_TEXTS:
+        try:
+            btn = page.get_by_role("button", name=txt, exact=False)
+            if btn.count() > 0 and btn.first.is_visible():
+                btn.first.click(timeout=2000)
+                page.wait_for_timeout(800)
+                return
+        except Exception:
+            pass
+
+
+def open_page(ctx, url, key, fonts=None):
+    page = ctx.new_page()
+    if fonts is not None:
+        def on_resp(resp):
+            try:
+                u = resp.url
+                if resp.request.resource_type == "font" or "fontface" in u or re.search(r"\.(woff2?|ttf)(\?|$)", u):
+                    fonts[u] = resp.body()
+            except Exception:
+                pass
+        page.on("response", on_resp)
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    try:
+        page.wait_for_load_state("networkidle", timeout=20000)
+    except Exception:
+        pass
+    dismiss_consent(page)
+    try:
+        page.wait_for_selector("table tr td", timeout=20000)
+    except Exception:
+        pass
+    page.wait_for_timeout(1500)
+    os.makedirs(DEBUG_DIR, exist_ok=True)
+    try:
+        with open(os.path.join(DEBUG_DIR, key + ".html"), "w", encoding="utf-8") as f:
+            f.write(page.content())
+        page.screenshot(path=os.path.join(DEBUG_DIR, key + ".png"), full_page=True)
+    except Exception:
+        pass
+    return page
+
+
+def best_table(tables, min_cells=5):
+    best, score = None, 0
+    for t in tables:
+        s = sum(1 for r in t["rows"] if len(r) >= min_cells)
+        if s > score:
+            best, score = t, s
+    return best
+
+
+def screenshot_table(page, table_index, key):
+    """Notloesung: Bild der Tabelle, falls das Auslesen scheitert."""
+    try:
+        os.makedirs(IMG_DIR, exist_ok=True)
+        path = os.path.join(IMG_DIR, key + ".png")
+        page.locator("table").nth(table_index).screenshot(path=path)
+        return "data/img/%s.png" % key
+    except Exception as e:
+        log("  Screenshot fehlgeschlagen:", e)
+        return None
+
+
+# ---------------------------------------------------------------------------
+# BFV: Zahlen sind mit einer Schriftart verschleiert -> ueber die Schrift entschluesseln
+# ---------------------------------------------------------------------------
+GLYPH_NAMES = {"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
+               "six": "6", "seven": "7", "eight": "8", "nine": "9", "colon": ":",
+               "hyphen": "-", "minus": "-", "endash": "-", "period": ".", "plus": "+",
+               "space": " ", "slash": "/", "comma": ","}
+
+
+def font_maps(fonts):
+    from fontTools.ttLib import TTFont
+    maps = {}
+    for url, data in fonts.items():
+        try:
+            f = TTFont(io.BytesIO(data))
+            cmap = f.getBestCmap() or {}
+            m = {}
+            for cp, gname in cmap.items():
+                ch = GLYPH_NAMES.get(gname)
+                if ch is None and gname.startswith("uni") and len(gname) == 7:
+                    try:
+                        ch = chr(int(gname[3:], 16))
+                    except ValueError:
+                        ch = None
+                if ch is None and len(gname) == 1:
+                    ch = gname
+                if ch is None:
+                    # z. B. "udieresis" -> "ü"
+                    try:
+                        from fontTools.agl import toUnicode
+                        u = toUnicode(gname)
+                        ch = u if len(u) == 1 else None
+                    except Exception:
+                        ch = None
+                if ch is not None:
+                    m[cp] = ch
+            if m:
+                maps[url] = m
+        except Exception:
+            pass
+    return maps
+
+
+def decode(text, ob, maps):
+    if not text or not maps:
+        return text
+    m = None
+    if ob:
+        for u, mm in maps.items():
+            if ob in u:
+                m = mm
+                break
+    if m is None and len(maps) == 1:
+        m = list(maps.values())[0]
+    if m is None:
+        merged = {}
+        for mm in maps.values():
+            merged.update(mm)
+        m = merged
+    return "".join(m.get(ord(c), c) for c in text)
+
+
+# ---------------------------------------------------------------------------
+# Einzelne Quellen
+# ---------------------------------------------------------------------------
+def scrape_tt(ctx, cfg):
+    page = open_page(ctx, cfg["url"], cfg["key"])
+    tables = page.evaluate(JS_TABLES)
+    # mehrere Tabellen moeglich (z. B. Tabelle + Spielplan): die mit den meisten Tabellenzeilen nehmen
+    t, rows = best_table(tables, 6), []
+    for cand in tables:
+        parsed = parse_rows([[c["t"] for c in r] for r in cand["rows"]], football=False)
+        if len(parsed) > len(rows):
+            t, rows = cand, parsed
+    image = None
+    if not rows and t:
+        image = screenshot_table(page, t["index"], cfg["key"])
+    links = page.evaluate("() => Array.from(document.querySelectorAll('a')).map(a => a.href)")
+    page.close()
+    return mark(rows, cfg["highlight"]), image, links
+
+
+def scrape_bfv(ctx, cfg):
+    fonts = {}
+    page = open_page(ctx, cfg["url"], cfg["key"], fonts=fonts)
+    tables = page.evaluate(JS_TABLES)
+    t = best_table(tables, 4)
+    rows = []
+    if t:
+        maps = font_maps(fonts)
+        log("  BFV: %d Schriften, %d entschluesselt" % (len(fonts), len(maps)))
+        raw = []
+        for r in t["rows"]:
+            cells = []
+            for c in r:
+                txt = decode(c["t"], c["ob"], maps)
+                if not LETTERS.search(txt or "") and c.get("href") and "/mannschaften/" in c["href"]:
+                    slug = c["href"].split("/mannschaften/")[1].split("/")[0]
+                    txt = slug.replace("-", " ").title()
+                cells.append(txt)
+            raw.append(cells)
+        rows = parse_rows(raw, football=True)
+    image = None
+    if not rows and t:
+        image = screenshot_table(page, t["index"], cfg["key"])
+    page.close()
+    return mark(rows, cfg["highlight"]), image
+
+
+def find_ttr(ctx, group_links):
+    """Q-TTR aus den Mannschaftsmeldungen, TTR (falls sichtbar) aus dem Spielerportrait."""
+    cand = []
+    for cfg in TT_TABLES:
+        base = cfg["url"].split("/tabelle/")[0]
+        for half in ("rr", "vr"):
+            cand.append(base + "/mannschaftsmeldungen/" + half)
+    for l in group_links:
+        if "mannschaftsmeldung" in l and l not in cand:
+            cand.append(l)
+    last, first = PLAYER["last"].lower(), PLAYER["first"].lower()
+    for url in cand:
+        try:
+            page = open_page(ctx, url, "meldung")
+            tables = page.evaluate(JS_TABLES)
+            for t in tables:
+                for r in t["rows"]:
+                    txt = " ".join(c["t"] for c in r).lower()
+                    if last in txt and first in txt:
+                        nums = [int(x) for x in re.findall(r"\b(\d{3,4})\b", " ".join(c["t"] for c in r))]
+                        nums = [n for n in nums if 400 <= n <= 3000]
+                        portrait = next((c["href"] for c in r if c.get("href") and "spieler" in c["href"]), None)
+                        page.close()
+                        res = {"qttr": nums[0] if nums else None, "ttr": None, "portrait": portrait, "source": url}
+                        if portrait:
+                            res.update(read_portrait(ctx, portrait))
+                        return res
+            page.close()
+        except Exception as e:
+            log("  TTR-Suche Fehler bei", url, e)
+    return None
+
+
+def read_portrait(ctx, url):
+    page = open_page(ctx, url, "portrait")
+    text = page.evaluate("() => document.body.innerText")
+    page.close()
+    res = {}
+    m = re.search(r"Q-TTR-Wert\s*(\d{3,4})", text)
+    if m:
+        res["qttr"] = int(m.group(1))
+    m = re.search(r"(?<!Q-)TTR-Wert\s*(\d{3,4})", text)
+    # 1234 ist der Platzhalter, wenn der Wert nur mit Login/Premium sichtbar ist
+    if m and m.group(1) != "1234":
+        res["ttr"] = int(m.group(1))
+    return res
+
+
+def espn_table(cfg):
+    data = get_json("https://site.api.espn.com/apis/v2/sports/soccer/%s/standings" % cfg["espn_league"])
+    groups = data.get("children") or [data]
+    entries = groups[0]["standings"]["entries"]
+    rows = []
+    for e in entries:
+        st = {s.get("name") or s.get("type"): s.get("value") for s in e.get("stats", [])}
+        gf, ga = st.get("pointsFor"), st.get("pointsAgainst")
+        rows.append({
+            "rank": int(st.get("rank") or 0) or None,
+            "name": e["team"].get("displayName") or e["team"].get("name"),
+            "played": int(st.get("gamesPlayed") or 0),
+            "w": int(st.get("wins") or 0), "d": int(st.get("ties") or 0), "l": int(st.get("losses") or 0),
+            "goals": "%d:%d" % (gf, ga) if gf is not None and ga is not None else None,
+            "diff": int(st.get("pointDifferential") or 0),
+            "points": int(st.get("points") or 0),
+        })
+    rows.sort(key=lambda r: (r["rank"] or 99, -r["points"]))
+    for i, r in enumerate(rows):
+        r["rank"] = r["rank"] or i + 1
+    return rows
+
+
+def openliga_table(cfg):
+    now = datetime.now()
+    season = now.year if now.month >= 7 else now.year - 1
+    data = get_json("https://api.openligadb.de/getbltable/%s/%d" % (cfg["openliga"], season))
+    rows = []
+    for i, t in enumerate(data):
+        rows.append({"rank": i + 1, "name": t["teamName"], "played": t["matches"],
+                     "w": t["won"], "d": t["draw"], "l": t["lost"],
+                     "goals": "%d:%d" % (t["goals"], t["opponentGoals"]),
+                     "diff": t["goalDiff"], "points": t["points"]})
+    return rows
+
+
+def espn_next(cfg):
+    try:
+        d = get_json("https://site.api.espn.com/apis/site/v2/sports/soccer/%s/teams/%s"
+                     % (cfg["espn_league"], cfg["espn_team"]))
+        ev = (d.get("team", {}).get("nextEvent") or [None])[0]
+        if not ev:
+            return None
+        comp = ev["competitions"][0]
+        teams = {c.get("homeAway"): c["team"].get("shortDisplayName") or c["team"].get("displayName")
+                 for c in comp.get("competitors", [])}
+        return {"date": ev.get("date"), "home": teams.get("home"), "away": teams.get("away")}
+    except Exception as e:
+        log("  naechstes Spiel nicht gefunden:", e)
+        return None
+
+
+# ---------------------------------------------------------------------------
+def main():
+    old = {}
+    if os.path.exists(OUT):
+        try:
+            with open(OUT, encoding="utf-8") as f:
+                old = json.load(f)
+        except Exception:
+            old = {}
+    old_tables = {t["key"]: t for t in old.get("tables", [])}
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    def entry(cfg, sport):
+        return {"key": cfg["key"], "title": cfg["title"], "subtitle": cfg["subtitle"],
+                "sport": sport, "url": cfg["url"], "rows": [], "image": None,
+                "next": None, "error": None, "updated": now}
+
+    def keep_old(e, err):
+        """Bei Fehler: alte Daten behalten und Fehler notieren."""
+        o = old_tables.get(e["key"])
+        e["error"] = err
+        if o and (o.get("rows") or o.get("image")):
+            e["rows"], e["image"] = o.get("rows", []), o.get("image")
+            e["updated"] = o.get("updated")
+            e["stale"] = True
+        log("  FEHLER:", err)
+
+    tables, ttr = [], old.get("ttr")
+    group_links = []
+
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(locale="de-DE", user_agent=UA, viewport={"width": 1280, "height": 1600},
+                                  timezone_id="Europe/Berlin")
+        for cfg in TT_TABLES:
+            log("Tischtennis:", cfg["title"])
+            e = entry(cfg, "tt")
+            try:
+                rows, image, links = scrape_tt(ctx, cfg)
+                group_links += links
+                if rows or image:
+                    e["rows"], e["image"] = rows, image
+                else:
+                    keep_old(e, "Tabelle nicht gefunden")
+            except Exception as ex:
+                keep_old(e, str(ex)[:200])
+            tables.append(e)
+
+        log("Fussball BFV:", BFV_TABLE["title"])
+        e = entry(BFV_TABLE, "football")
+        try:
+            rows, image = scrape_bfv(ctx, BFV_TABLE)
+            if rows or image:
+                e["rows"], e["image"] = rows, image
+            else:
+                keep_old(e, "Tabelle nicht gefunden")
+        except Exception as ex:
+            keep_old(e, str(ex)[:200])
+        tables.append(e)
+
+        log("TTR:", PLAYER)
+        try:
+            found = find_ttr(ctx, group_links)
+            if found:
+                ttr = dict(found, name="%s %s" % (PLAYER["first"], PLAYER["last"]), updated=now)
+            elif ttr:
+                ttr["stale"] = True
+        except Exception as ex:
+            log("  TTR Fehler:", ex)
+        browser.close()
+
+    for cfg in PRO_TABLES:
+        log("Profi:", cfg["title"])
+        e = entry(cfg, "football")
+        rows = None
+        try:
+            rows = espn_table(cfg)
+        except Exception as ex:
+            log("  ESPN Fehler:", ex)
+            if cfg.get("openliga"):
+                try:
+                    rows = openliga_table(cfg)
+                except Exception as ex2:
+                    log("  OpenLigaDB Fehler:", ex2)
+        if rows:
+            e["rows"] = mark(rows, cfg["highlight"])
+        else:
+            keep_old(e, "Tabelle nicht erreichbar")
+        e["next"] = espn_next(cfg)
+        tables.append(e)
+
+    out = {"updated": now, "ttr": ttr, "tables": tables}
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log("Fertig:", ", ".join("%s=%d" % (t["key"], len(t["rows"])) for t in tables))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        traceback.print_exc()
+        sys.exit(1)
