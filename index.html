@@ -10,7 +10,9 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Marcs Dashboard</title>
 <style>
+  /* --f: Vergrößerung, die das Skript an die Bildschirmhöhe anpasst (1 = Grundgröße) */
   :root {
+    --f: 1; --rp: 3px;
     --bg: #0e1116; --card: #171b22; --line: #262c36; --text: #e9edf2; --muted: #8b95a5;
     --accent: #f2b233; --tt: #4fb3ff; --fb: #43c47a; --bad: #ff6b6b;
   }
@@ -20,21 +22,21 @@
     -webkit-tap-highlight-color: transparent; }
   body { padding: 13px 14px; overflow: hidden; transition: opacity 1s; }
   body.night { opacity: .35; }
-  .grid { display: grid; grid-template-columns: 1fr 1.15fr 1.15fr; gap: 12px; max-height: calc(100vh - 26px); align-items: start; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr); gap: 12px; max-height: calc(100vh - 26px); align-items: start; }
   /* linke Spalte genau so hoch wie die höchste Tabellen-Spalte -> Fotos enden auf Höhe der Tabellen */
   #col-left { align-self: stretch; height: 0; min-height: 100%; }
   .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 11px 16px; min-height: 0; }
   .card.grow { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-  .card h2 { margin: 0 0 6px; font-size: 15px; font-weight: 650; display: flex; align-items: baseline; gap: 8px; }
-  .card h2 small { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: auto; text-align: right; }
+  .card h2 { margin: 0 0 6px; font-size: calc(15px * var(--f)); font-weight: 650; display: flex; align-items: baseline; gap: 8px; }
+  .card h2 small { color: var(--muted); font-weight: 400; font-size: calc(12px * var(--f)); margin-left: auto; text-align: right; }
   .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
   .tt .dot { background: var(--tt); } .fb .dot { background: var(--fb); }
 
   /* Uhr */
-  .clock { font-size: 76px; font-weight: 300; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; }
-  .clock span { font-size: 30px; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
-  .date { font-size: 19px; color: var(--muted); margin-top: 6px; }
+  .clock { font-size: calc(76px * var(--f)); font-weight: 300; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .clock span { font-size: calc(30px * var(--f)); color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+  .date { font-size: calc(19px * var(--f)); color: var(--muted); margin-top: 6px; }
 
   /* Wetter */
   .wnow { display: flex; align-items: center; gap: 14px; }
@@ -50,39 +52,37 @@
   /* TTR (schmale Leiste über den TT-Tabellen) */
   .ttrbar { padding: 8px 16px; flex: none; }
   .ttrtop { display: flex; align-items: center; gap: 10px; }
-  .opps { font-size: 13px; color: var(--muted); margin-top: 4px; padding-top: 5px; border-top: 1px solid var(--line); line-height: 1.6; }
+  .opps { font-size: calc(13px * var(--f)); color: var(--muted); margin-top: 4px; padding-top: 5px; border-top: 1px solid var(--line); line-height: 1.6; }
   .opp { color: var(--text); margin-right: 16px; white-space: nowrap; }
   .opp b { font-weight: 600; }
   .opp .up { color: var(--bad); font-size: 12px; } .opp .down { color: var(--fb); font-size: 12px; }
   .opp .ein { color: var(--muted); font-size: 11px; }
-  .ttrbar .name { font-size: 15px; font-weight: 650; }
+  .ttrbar .name { font-size: calc(15px * var(--f)); font-weight: 650; }
   .ttrbar .lbl { font-size: 12px; color: var(--muted); margin-left: auto; }
-  .ttrbar .big { font-size: 28px; font-weight: 400; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .ttrbar .big { font-size: calc(28px * var(--f)); font-weight: 400; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.1; }
   .ttrbar .q { font-size: 13px; color: var(--muted); }
 
   /* Fotos */
   .card.photos { position: relative; padding: 0; flex: 1.8; }
-  /* ganzes Foto zeigen (contain), dahinter dieselbe Aufnahme unscharf als Füllung */
+  /* Foto füllt die Kachel; der Ausschnitt wird per JS auf die Gesichter gelegt (object-position) */
   .photos .slot { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0; transition: opacity 1.5s; overflow: hidden; }
   .photos .slot.on { opacity: 1; }
-  .photos .slot img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-  .photos .slot .bg { object-fit: cover; filter: blur(18px) brightness(.55); transform: scale(1.15); }
-  .photos .slot .fg { object-fit: contain; }
+  .photos .slot img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
   .photos .empty { padding: 14px 16px; position: relative; }
   .phmsg { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(0,0,0,.7); color: var(--text);
     font-size: 13px; padding: 7px 10px; border-radius: 8px; display: none; z-index: 2; }
 
   /* Tabellen */
-  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
-  th { color: var(--muted); font-weight: 400; font-size: 11px; text-align: right; padding: 0 4px 4px; }
-  td { padding: 3px 4px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: calc(14px * var(--f)); font-variant-numeric: tabular-nums; }
+  th { color: var(--muted); font-weight: 400; font-size: calc(11px * var(--f)); text-align: right; padding: 0 4px 4px; }
+  td { padding: var(--rp) 4px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
   td.n, th.n { text-align: left; width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; }
   td.r { color: var(--muted); width: 1%; }
   td.p { font-weight: 650; }
   tr.me td { background: rgba(242,178,51,.14); color: var(--accent); }
   tr.me td:first-child { border-radius: 6px 0 0 6px; } tr.me td:last-child { border-radius: 0 6px 6px 0; }
   .tblimg { width: 100%; border-radius: 8px; }
-  .next { color: var(--muted); font-size: 13px; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .next { color: var(--muted); font-size: calc(13px * var(--f)); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .next b { color: var(--text); font-weight: 500; }
   .next .soon { color: var(--accent); font-weight: 600; }
   .warn { color: var(--bad); font-size: 12px; margin-top: 4px; }
@@ -90,7 +90,7 @@
 
   /* To-do */
   .todos { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
-  .todos li { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .todos li { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: calc(15px * var(--f)); }
   .todos li:first-child { border-top: 0; }
   .chk { width: 22px; height: 22px; border: 2px solid var(--muted); border-radius: 50%; flex: none; margin-top: 1px; }
   .chk.done { background: var(--fb); border-color: var(--fb); }
@@ -140,8 +140,8 @@
       </div>
     </div>
     <div class="card grow photos clickable" id="photos">
-      <div class="slot" id="ph0"><img class="bg" alt=""><img class="fg" alt=""></div>
-      <div class="slot" id="ph1"><img class="bg" alt=""><img class="fg" alt=""></div>
+      <div class="slot" id="ph0"><img alt=""></div>
+      <div class="slot" id="ph1"><img alt=""></div>
       <div class="phmsg" id="phmsg"></div>
       <div class="empty" id="phempty">Tippe unten rechts auf ⚙︎ → <b>Fotos hinzufügen</b>, dann laufen hier deine Bilder.</div>
     </div>
@@ -311,6 +311,29 @@
     $('col-tt').innerHTML = tt;
     $('col-fb').innerHTML = fb;
     $('status').textContent = 'Fußball: ' + ago(data.updated) + (data.ttUpdated ? ' · Tischtennis: ' + ago(data.ttUpdated) : '');
+    fit();
+  }
+
+  /* An die Bildschirmhöhe anpassen: Schrift und Zeilenabstand so groß wie möglich,
+     sodass die Tabellen-Spalten genau bis unten reichen. */
+  function setScale(f) {
+    var st = document.documentElement.style;
+    st.setProperty('--f', f.toFixed(3));
+    st.setProperty('--rp', Math.max(2, 3 + (f - 1) * 16).toFixed(1) + 'px');
+  }
+  function colsHeight() {
+    return Math.max($('col-tt').getBoundingClientRect().height, $('col-fb').getBoundingClientRect().height);
+  }
+  function fit() {
+    if (window.matchMedia('(orientation: portrait), (max-width: 900px)').matches) { setScale(1); return; }
+    var avail = window.innerHeight - 26, lo = 0.8, hi = 1.5;
+    for (var i = 0; i < 10; i++) {
+      var mid = (lo + hi) / 2;
+      setScale(mid);
+      if (colsHeight() <= avail) lo = mid; else hi = mid;
+    }
+    setScale(lo);
+    document.querySelectorAll('.slot img').forEach(function (img) { if (img._p) placePhoto(img, img._p); });
   }
   // data.json = Fußball (holt GitHub), tt.json = Tischtennis + TTR (holt der PC)
   function getJson(url) {
@@ -468,7 +491,7 @@
     });
     chain.then(function () {
       loadPhotos();
-      photoMsg(ok + ' Fotos gespeichert' + (bad.length ? ', ' + bad.length + ' konnten nicht gelesen werden (z. B. ' + bad.slice(0, 2).join(', ') + ')' : '') + '.', bad.length ? 20000 : 5000);
+      photoMsg(ok + (ok === 1 ? ' Foto' : ' Fotos') + ' gespeichert' + (bad.length ? ', ' + bad.length + ' konnten nicht gelesen werden (z. B. ' + bad.slice(0, 2).join(', ') + ')' : '') + '.', bad.length ? 20000 : 5000);
     });
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
   }
@@ -477,30 +500,132 @@
     photoStore('readwrite', function (st) { return st.clear(); }).then(loadPhotos);
     hideOverlay();
   }
+  // photos: [{key, blob, url, fx, fy, done}] – fx/fy = Mitte der Gesichter (0..1), null = keine gefunden
+  var photos = [];
+  function readAllPhotos() {
+    return db().then(function (d) {
+      return new Promise(function (ok, fail) {
+        var out = [], tx = d.transaction('photos', 'readonly');
+        tx.objectStore('photos').openCursor().onsuccess = function (e) {
+          var c = e.target.result;
+          if (c) { out.push({ key: c.key, val: c.value }); c.continue(); }
+        };
+        tx.oncomplete = function () { ok(out); };
+        tx.onerror = function () { fail(tx.error); };
+      });
+    });
+  }
   function loadPhotos() {
     if (!window.indexedDB) return;
-    photoStore('readonly', function (st) { return st.getAll(); }).then(function (blobs) {
-      photoUrls.forEach(function (u) { URL.revokeObjectURL(u); });
-      photoUrls = (blobs || []).map(function (b) { return URL.createObjectURL(b); });
-      for (var i = photoUrls.length - 1; i > 0; i--) {   // zufällige Reihenfolge
-        var j = Math.floor(Math.random() * (i + 1)), t = photoUrls[i]; photoUrls[i] = photoUrls[j]; photoUrls[j] = t;
+    readAllPhotos().then(function (recs) {
+      photos.forEach(function (p) { URL.revokeObjectURL(p.url); });
+      photos = recs.map(function (r) {
+        var v = r.val, blob = v instanceof Blob ? v : v.blob;
+        return { key: r.key, blob: blob, url: URL.createObjectURL(blob), fx: v.fx, fy: v.fy, done: !!v.v };
+      });
+      for (var i = photos.length - 1; i > 0; i--) {   // zufällige Reihenfolge
+        var j = Math.floor(Math.random() * (i + 1)), t = photos[i]; photos[i] = photos[j]; photos[j] = t;
       }
+      photoUrls = photos.map(function (p) { return p.url; });
       $('phempty').innerHTML = 'Tippe unten rechts auf ⚙︎ → <b>Fotos hinzufügen</b>, dann laufen hier deine Bilder.';
-      $('phempty').style.display = photoUrls.length ? 'none' : '';
+      $('phempty').style.display = photos.length ? 'none' : '';
       $('ph0').classList.remove('on'); $('ph1').classList.remove('on');
       photoIdx = -1;
       clearInterval(photoTimer);
-      if (photoUrls.length) { nextPhoto(); photoTimer = setInterval(nextPhoto, PHOTO_SECONDS * 1000); }
+      if (photos.length) { nextPhoto(); photoTimer = setInterval(nextPhoto, PHOTO_SECONDS * 1000); }
+      setTimeout(analyzePhotos, 3000);
     }).catch(function () {});
   }
+
+  /* Gesichtserkennung (MediaPipe, läuft im Browser – die Fotos verlassen das Tablet nicht).
+     Jedes Foto wird einmal untersucht, das Ergebnis wird mit dem Foto gespeichert. */
+  var MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  var MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite';
+  var detectorP = null, analyzing = false;
+  function getDetector() {
+    if (!detectorP) {
+      detectorP = import(MP + '/vision_bundle.mjs').then(function (m) {
+        return m.FilesetResolver.forVisionTasks(MP + '/wasm').then(function (files) {
+          return m.FaceDetector.createFromOptions(files, {
+            baseOptions: { modelAssetPath: MP_MODEL, delegate: 'CPU' },
+            runningMode: 'IMAGE', minDetectionConfidence: 0.5
+          });
+        });
+      });
+      detectorP.catch(function () { detectorP = null; });   // später nochmal versuchen (z. B. kein Internet)
+    }
+    return detectorP;
+  }
+  function facesIn(det, bmp, sx, sy, sw, sh) {
+    // Ausschnitt (sx,sy,sw,sh) untersuchen; Ergebnis in Koordinaten des ganzen Fotos
+    var c = document.createElement('canvas'), scale = Math.min(1, 960 / Math.max(sw, sh));
+    c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
+    c.getContext('2d').drawImage(bmp, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    var res = det.detect(c);
+    c.width = c.height = 0;
+    return (res.detections || []).map(function (d) {
+      var b = d.boundingBox;
+      return { x: sx + b.originX / scale, y: sy + b.originY / scale, w: b.width / scale, h: b.height / scale };
+    });
+  }
+  function findFocus(det, blob) {
+    return createImageBitmap(blob).then(function (bmp) {
+      var W = bmp.width, H = bmp.height, faces = facesIn(det, bmp, 0, 0, W, H);
+      if (!faces.length) {   // kleine Gesichter (Gruppenfotos): in 4 überlappenden Teilen suchen
+        var tw = W * 0.6, th = H * 0.6;
+        [[0, 0], [W - tw, 0], [0, H - th], [W - tw, H - th]].forEach(function (o) {
+          faces = faces.concat(facesIn(det, bmp, o[0], o[1], tw, th));
+        });
+      }
+      bmp.close && bmp.close();
+      if (!faces.length) return { fx: null, fy: null };
+      var maxA = Math.max.apply(null, faces.map(function (f) { return f.w * f.h; }));
+      faces = faces.filter(function (f) { return f.w * f.h >= maxA * 0.2; });   // Gesichter im Hintergrund ignorieren
+      var x0 = Math.min.apply(null, faces.map(function (f) { return f.x; })),
+          y0 = Math.min.apply(null, faces.map(function (f) { return f.y; })),
+          x1 = Math.max.apply(null, faces.map(function (f) { return f.x + f.w; })),
+          y1 = Math.max.apply(null, faces.map(function (f) { return f.y + f.h; }));
+      return { fx: (x0 + x1) / 2 / W, fy: (y0 + y1) / 2 / H };
+    });
+  }
+  function analyzePhotos() {
+    if (analyzing) return;
+    var todo = photos.filter(function (p) { return !p.done; });
+    if (!todo.length) return;
+    analyzing = true;
+    getDetector().then(function (det) {
+      var chain = Promise.resolve();
+      todo.forEach(function (p) {
+        chain = chain.then(function () { return findFocus(det, p.blob); }).then(function (f) {
+          p.fx = f.fx; p.fy = f.fy; p.done = true;
+          document.querySelectorAll('.slot img').forEach(function (img) { if (img._p === p) placePhoto(img, p); });
+          return photoStore('readwrite', function (st) { return st.put({ blob: p.blob, fx: f.fx, fy: f.fy, v: 1 }, p.key); });
+        }).catch(function () {}).then(function () { return new Promise(function (ok) { setTimeout(ok, 150); }); });
+      });
+      return chain;
+    }).catch(function () {}).then(function () { analyzing = false; });
+  }
+
+  // Ausschnitt so wählen, dass die Gesichter im Bild sind (sonst Hochkant: oberes Drittel)
+  function placePhoto(img, p) {
+    var cw = img.clientWidth, ch = img.clientHeight, iw = img.naturalWidth, ih = img.naturalHeight;
+    if (!cw || !ch || !iw || !ih) return;
+    var fx = p.fx != null ? p.fx : 0.5, fy = p.fy != null ? p.fy : (ih > iw ? 0.33 : 0.5);
+    var s = Math.max(cw / iw, ch / ih), sw = iw * s, sh = ih * s;
+    function pos(f, size, c, bias) {
+      if (size - c < 1) return 50;
+      return Math.min(Math.max(f * size - c * bias, 0), size - c) / (size - c) * 100;
+    }
+    img.style.objectPosition = pos(fx, sw, cw, 0.5).toFixed(1) + '% ' + pos(fy, sh, ch, 0.42).toFixed(1) + '%';
+  }
   function nextPhoto() {
-    if (!photoUrls.length) return;
-    photoIdx = (photoIdx + 1) % photoUrls.length;
-    var show = $('ph' + photoSlot), hide = $('ph' + (1 - photoSlot));
-    var fg = show.querySelector('.fg'), bg = show.querySelector('.bg');
-    fg.onload = function () { show.classList.add('on'); hide.classList.remove('on'); };
-    bg.src = photoUrls[photoIdx];
-    fg.src = photoUrls[photoIdx];
+    if (!photos.length) return;
+    photoIdx = (photoIdx + 1) % photos.length;
+    var p = photos[photoIdx];
+    var show = $('ph' + photoSlot), hide = $('ph' + (1 - photoSlot)), img = show.querySelector('img');
+    img._p = p;
+    img.onload = function () { placePhoto(img, p); show.classList.add('on'); hide.classList.remove('on'); };
+    img.src = p.url;
     photoSlot = 1 - photoSlot;
   }
 
@@ -581,6 +706,8 @@
 
   /* ---------- Start ---------- */
   tick(); setInterval(tick, 1000); wake();
+  var fitTimer = null;
+  window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fit, 200); });
   loadData(); setInterval(loadData, 5 * 60 * 1000);
   loadWeather(); setInterval(loadWeather, 15 * 60 * 1000);
   loadTodos(); setInterval(loadTodos, 60 * 1000);
