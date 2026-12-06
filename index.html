@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0e1116">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Marcs Dashboard</title>
 <style>
   :root {
@@ -448,7 +450,7 @@
       '<input type="file" id="photoinp" accept="image/*" multiple style="display:none">' +
       '<button class="primary" id="addphotos">Fotos hinzufügen</button> ' +
       (photoUrls.length ? '<button id="clearphotos">Alle Fotos entfernen</button>' : '') +
-      '<p>Tipp: Tippe einmal auf den Bildschirm, damit er nicht ausgeht (falls dein Browser das kann).</p>' +
+      '<p>Bildschirm: tagsüber hält das Dashboard ihn an, ab ' + NIGHT_FROM + ' Uhr geht er aus. Morgens einfach antippen bzw. die Ein-Taste drücken.</p>' +
       '<button id="reloadbtn">Seite neu laden</button> <button id="closeov">Schließen</button>');
   }
 
@@ -473,19 +475,33 @@
     if (e.target && e.target.id === 'photoinp' && e.target.files.length) addPhotos(e.target.files);
   });
 
-  /* ---------- Bildschirm wach halten ---------- */
+  /* ---------- Bildschirm: tagsüber an, nachts darf er ausgehen ---------- */
+  // Tagsüber hält die Seite den Bildschirm wach. Ab NIGHT_FROM gibt sie ihn frei,
+  // dann schaltet das Tablet nach seiner normalen Bildschirm-Zeit (z. B. 1 Min.) ab.
   var lock = null;
+  function isNight() { var h = new Date().getHours(); return h >= NIGHT_FROM || h < NIGHT_TO; }
   function wake() {
-    if (lock || !navigator.wakeLock) return;
+    if (!navigator.wakeLock || document.hidden) return;
+    if (isNight()) { if (lock) { lock.release(); lock = null; } return; }
+    if (lock) return;
     navigator.wakeLock.request('screen').then(function (l) {
       lock = l; l.addEventListener('release', function () { lock = null; });
     }).catch(function () {});
   }
+  setInterval(wake, 60 * 1000);
   document.addEventListener('click', wake);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { wake(); loadData(); loadTodos(); } });
 
+  /* ---------- Vollbild, falls die Seite doch im normalen Browser-Tab läuft ---------- */
+  var standalone = window.matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
+  document.addEventListener('click', function () {
+    var de = document.documentElement;
+    if (standalone || document.fullscreenElement || !('ontouchstart' in window) || !de.requestFullscreen) return;
+    de.requestFullscreen({ navigationUI: 'hide' }).catch(function () {});
+  });
+
   /* ---------- Start ---------- */
-  tick(); setInterval(tick, 1000);
+  tick(); setInterval(tick, 1000); wake();
   loadData(); setInterval(loadData, 5 * 60 * 1000);
   loadWeather(); setInterval(loadWeather, 15 * 60 * 1000);
   loadTodos(); setInterval(loadTodos, 60 * 1000);
