@@ -18,12 +18,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
 IMG_DIR = os.path.join(DATA_DIR, "img")
 DEBUG_DIR = os.path.join(ROOT, "debug")
-OUT = os.path.join(DATA_DIR, "data.json")
+OUT = os.path.join(DATA_DIR, "data.json")      # Fussball (GitHub)
+OUT_TT = os.path.join(DATA_DIR, "tt.json")     # Tischtennis + TTR (PC)
 
 # ---------------------------------------------------------------------------
 # EINSTELLUNGEN – hier kannst du alles anpassen
 # ---------------------------------------------------------------------------
 PLAYER = {"last": "Melzer", "first": "Marc"}
+MY_TEAM = "tt1"   # in dieser Mannschaft spielst du -> dafuer werden die naechsten Gegner gesucht
 
 TT_TABLES = [
     {
@@ -370,6 +372,8 @@ def tt_next(ctx, cfg):
     page = open_page(ctx, url, cfg["key"] + "_spielplan")
     tables = page.evaluate(JS_TABLES)
     page.close()
+    if blocked(cfg["key"] + "_spielplan"):
+        raise RuntimeError("myTischtennis verlangt eine Verifizierung")
     rx = re.compile(cfg["highlight"], re.I)
     now = datetime.now().strftime("%Y-%m-%dT%H:%M")
     date = None
@@ -453,37 +457,113 @@ def scrape_bfv(ctx, cfg):
     return mark(rows, cfg["highlight"]), image, team_url
 
 
-def find_ttr(ctx, group_links):
-    """Q-TTR aus den Mannschaftsmeldungen, TTR (falls sichtbar) aus dem Spielerportrait."""
-    cand = []
-    for cfg in TT_TABLES:
-        base = cfg["url"].split("/tabelle/")[0]
-        for half in ("rr", "vr"):
-            cand.append(base + "/mannschaftsmeldungen/" + half)
-    for l in group_links:
-        if "mannschaftsmeldung" in l and l not in cand:
-            cand.append(l)
-    last, first = PLAYER["last"].lower(), PLAYER["first"].lower()
-    for url in cand:
-        try:
-            page = open_page(ctx, url, "meldung")
-            tables = page.evaluate(JS_TABLES)
-            for t in tables:
-                for r in t["rows"]:
-                    txt = " ".join(c["t"] for c in r).lower()
-                    if last in txt and first in txt:
-                        nums = [int(x) for x in re.findall(r"\b(\d{3,4})\b", " ".join(c["t"] for c in r))]
-                        nums = [n for n in nums if 400 <= n <= 3000]
-                        portrait = next((c["href"] for c in r if c.get("href") and "spieler" in c["href"]), None)
-                        page.close()
-                        res = {"qttr": nums[0] if nums else None, "ttr": None, "portrait": portrait, "source": url}
-                        if portrait:
-                            res.update(read_portrait(ctx, portrait))
-                        return res
-            page.close()
-        except Exception as e:
-            log("  TTR-Suche Fehler bei", url, e)
-    return None
+# Meldungen: jede Mannschaft hat eine eigene Tabelle, der Mannschaftsname steht davor
+JS_MELDUNG = r"""
+() => Array.from(document.querySelectorAll('table')).map(t => {
+  let el = t, head = '';
+  for (let i = 0; i < 8 && el && !head; i++) {
+    let p = el.previousElementSibling;
+    while (p && !head) { const tx = (p.innerText || '').trim(); if (tx) head = tx; p = p.previousElementSibling; }
+    el = el.parentElement;
+  }
+  return {head, rows: Array.from(t.querySelectorAll('tr')).map(tr =>
+    Array.from(tr.querySelectorAll('td,th')).map(c => ({t: (c.innerText || '').trim(),
+      href: (c.querySelector('a') || {}).href || null})))};
+})
+"""
+RANG = re.compile(r"^\d+\.\d+$")
+
+
+def rang_key(r):
+    return tuple(int(x) for x in r.split("."))
+
+
+def norm(s):
+    from urllib.parse import unquote
+    s = unquote(s or "").replace("_", " ").replace("-", " ").lower()
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def blocked(page_key):
+    """True, wenn myTischtennis statt der Seite eine 'Bist du ein Mensch?'-Pruefung zeigt."""
+    p = PAGE_LOG.get(page_key) or {}
+    return p.get("status") == 429 or p.get("title") == "Verifizierung"
+
+
+def read_meldungen(ctx, cfg):
+    """Alle gemeldeten Spieler der Gruppe: {Mannschaft: [{rang, qttr, name, href}]}."""
+    base = cfg["url"].split("/tabelle/")[0]
+    halves = ("rr", "vr") if 1 <= datetime.now().month <= 6 else ("vr", "rr")
+    for half in halves:
+        key = cfg["key"] + "_meldung"
+        page = open_page(ctx, base + "/mannschaftsmeldungen/" + half, key)
+        try:   # "Die Daten werden gerade aufbereitet" -> warten, bis Spieler da sind
+            page.wait_for_function("() => Array.from(document.querySelectorAll('table tr'))"
+                                   ".some(tr => tr.querySelectorAll('td').length >= 3)", timeout=60000)
+            page.wait_for_timeout(1000)
+        except Exception:
+            pass
+        tables = page.evaluate(JS_MELDUNG)
+        page.close()
+        teams = {}
+        for t in tables:
+            team = t["head"].split("\n")[0].strip()
+            players = []
+            for r in t["rows"]:
+                if len(r) >= 3 and RANG.match(r[0]["t"]):
+                    q = r[1]["t"]
+                    players.append({"rang": r[0]["t"], "qttr": int(q) if q.isdigit() else None,
+                                    "name": r[2]["t"], "href": r[2]["href"]})
+            if team and players:
+                teams[team] = players
+        if teams:
+            return teams
+    return {}
+
+
+def team_bilanz(ctx, url, key):
+    """Spielerbilanzen einer Mannschaft: wer hat wie oft gespielt."""
+    page = open_page(ctx, url, key)
+    tables = page.evaluate(JS_TABLES)
+    page.close()
+    out = []
+    for t in tables:
+        for r in t["rows"]:
+            c = [(x["t"] or "").strip() for x in r]
+            if len(c) >= 3 and RANG.match(c[0]) and c[2].isdigit():
+                out.append({"rang": c[0], "name": c[1], "einsaetze": int(c[2])})
+    return out
+
+
+def predict_opponents(ctx, cfg, rows, links, nxt, meldungen):
+    """Wahrscheinliche Nr. 1 und 2 des naechsten Gegners.
+
+    Regel: Spieler in Meldungs-Reihenfolge; wer bisher kaum gespielt hat
+    (weniger als 40 % der Spiele seiner Mannschaft), wird uebersprungen.
+    """
+    opp = nxt["opp"]
+    played = next((r.get("played") for r in rows if norm(r["name"]) == norm(opp)), None)
+    url = None
+    for l in links:
+        m = re.search(r"^(.*/mannschaft/\d+/([^/]+))/", l or "")
+        if m and norm(m.group(2)) == norm(opp):
+            url = m.group(1) + "/spielerbilanzen/gesamt"
+            break
+    bil = team_bilanz(ctx, url, cfg["key"] + "_gegner") if url else []
+    qttr = {p["name"]: p["qttr"] for ps in meldungen.values() for p in ps}
+    if bil:
+        played = played or max(b["einsaetze"] for b in bil)
+        need = max(1, -(-played * 4 // 10))   # aufgerundet 40 %
+        bil.sort(key=lambda b: rang_key(b["rang"]))
+        regular = [b for b in bil if b["einsaetze"] >= need]
+        pick = (regular + [b for b in bil if b not in regular])[:2]
+    else:   # Saisonbeginn: noch keine Einsaetze -> die ersten zwei der Meldung
+        team = next((ps for t, ps in meldungen.items() if norm(t) == norm(opp)), [])
+        pick = [{"rang": p["rang"], "name": p["name"], "einsaetze": None} for p in team[:2]]
+    if not pick:
+        return None
+    return {"team": opp, "date": nxt["date"], "venue": nxt.get("venue"), "played": played,
+            "players": [dict(p, qttr=qttr.get(p["name"])) for p in pick]}
 
 
 def read_portrait(ctx, url):
@@ -560,15 +640,34 @@ def espn_next(cfg):
 
 
 # ---------------------------------------------------------------------------
-def main():
-    old = {}
-    if os.path.exists(OUT):
-        try:
-            with open(OUT, encoding="utf-8") as f:
-                old = json.load(f)
-        except Exception:
-            old = {}
-    old_tables = {t["key"]: t for t in old.get("tables", [])}
+def load_json(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def save_json(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+
+
+def write(parts, now, ttr, tt_tables, fb_tables):
+    """tt -> data/tt.json (holt der PC), fb -> data/data.json (holt GitHub)."""
+    if "tt" in parts:
+        save_json(OUT_TT, {"updated": now, "ttr": ttr, "tables": tt_tables})
+    if "fb" in parts:
+        save_json(OUT, {"updated": now, "tables": fb_tables})
+    save_json(os.path.join(DATA_DIR, "pages_%s.json" % "_".join(sorted(parts))), {"run": now, "pages": PAGE_LOG})
+    log("Fertig:", ", ".join("%s=%d" % (t["key"], len(t["rows"])) for t in tt_tables + fb_tables))
+
+
+def main(parts):
+    old_fb, old_tt = load_json(OUT), load_json(OUT_TT)
+    old = {"ttr": old_tt.get("ttr") or old_fb.get("ttr")}
+    old_tables = {t["key"]: t for t in old_fb.get("tables", []) + old_tt.get("tables", [])}
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     def entry(cfg, sport):
@@ -596,28 +695,49 @@ def main():
             log("  naechstes Spiel Fehler:", ex)
             return (old_tables.get(e["key"]) or {}).get("next")
 
-    tables, ttr = [], old.get("ttr")
-    group_links = []
+    tt_tables, fb_tables, ttr = [], [], old.get("ttr")
 
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser = p.chromium.launch()
         ctx = browser.new_context(locale="de-DE", user_agent=UA, viewport={"width": 1280, "height": 1600},
                                   timezone_id="Europe/Berlin")
-        for cfg in TT_TABLES:
+        for cfg in TT_TABLES if "tt" in parts else []:
             log("Tischtennis:", cfg["title"])
             e = entry(cfg, "tt")
+            rows, links = [], []
             try:
                 rows, image, links = scrape_tt(ctx, cfg)
-                group_links += links
                 if rows or image:
                     e["rows"], e["image"] = rows, image
                 else:
-                    keep_old(e, "Tabelle nicht gefunden")
+                    keep_old(e, "myTischtennis verlangt eine Verifizierung" if blocked(cfg["key"])
+                             else "Tabelle nicht gefunden")
             except Exception as ex:
                 keep_old(e, str(ex)[:200])
             e["next"] = get_next(e, tt_next, ctx, cfg)
-            tables.append(e)
+            if cfg["key"] == MY_TEAM:
+                log("TTR und Gegner:", PLAYER)
+                try:
+                    meldungen = read_meldungen(ctx, cfg)
+                    name = "%s %s" % (PLAYER["first"], PLAYER["last"])
+                    me = next((pl for ps in meldungen.values() for pl in ps if norm(pl["name"]) == norm(name)), None)
+                    if me:
+                        ttr = {"name": name, "qttr": me["qttr"], "ttr": None, "portrait": me["href"], "updated": now}
+                        if me["href"]:
+                            ttr.update(read_portrait(ctx, me["href"]))
+                    elif ttr:
+                        ttr["stale"] = True
+                    if ttr and e["next"] and e["next"].get("opp"):
+                        ttr["opponents"] = predict_opponents(ctx, cfg, e["rows"], links, e["next"], meldungen)
+                        log("  Gegner:", ttr["opponents"])
+                except Exception as ex:
+                    log("  TTR/Gegner Fehler:", ex)
+            tt_tables.append(e)
+
+        if "fb" not in parts:
+            browser.close()
+            return write(parts, now, ttr, tt_tables, fb_tables)
 
         log("Fussball BFV:", BFV_TABLE["title"])
         e = entry(BFV_TABLE, "football")
@@ -634,17 +754,7 @@ def main():
         if team_url:
             e["team_url"] = team_url
             e["next"] = get_next(e, bfv_next, ctx, team_url, BFV_TABLE)
-        tables.append(e)
-
-        log("TTR:", PLAYER)
-        try:
-            found = find_ttr(ctx, group_links)
-            if found:
-                ttr = dict(found, name="%s %s" % (PLAYER["first"], PLAYER["last"]), updated=now)
-            elif ttr:
-                ttr["stale"] = True
-        except Exception as ex:
-            log("  TTR Fehler:", ex)
+        fb_tables.append(e)
         browser.close()
 
     for cfg in PRO_TABLES:
@@ -665,20 +775,18 @@ def main():
         else:
             keep_old(e, "Tabelle nicht erreichbar")
         e["next"] = espn_next(cfg)
-        tables.append(e)
+        fb_tables.append(e)
 
-    out = {"updated": now, "ttr": ttr, "tables": tables}
-    os.makedirs(DATA_DIR, exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-    with open(os.path.join(DATA_DIR, "pages.json"), "w", encoding="utf-8") as f:
-        json.dump({"run": now, "pages": PAGE_LOG}, f, ensure_ascii=False, indent=1)
-    log("Fertig:", ", ".join("%s=%d" % (t["key"], len(t["rows"])) for t in tables))
+    write(parts, now, ttr, tt_tables, fb_tables)
 
 
 if __name__ == "__main__":
+    # python scrape.py tt  -> nur Tischtennis (laeuft auf dem PC, myTischtennis sperrt GitHub)
+    # python scrape.py fb  -> nur Fussball (laeuft auf GitHub)
+    # python scrape.py     -> beides
+    parts = set(a for a in sys.argv[1:] if a in ("tt", "fb")) or {"tt", "fb"}
     try:
-        main()
+        main(parts)
     except Exception:
         traceback.print_exc()
         sys.exit(1)

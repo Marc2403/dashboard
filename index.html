@@ -44,7 +44,13 @@
   .wday b { display: block; color: var(--text); font-size: 20px; font-weight: 400; margin: 2px 0; }
 
   /* TTR (schmale Leiste über den TT-Tabellen) */
-  .ttrbar { display: flex; align-items: center; gap: 10px; padding: 8px 16px; flex: none; }
+  .ttrbar { padding: 8px 16px; flex: none; }
+  .ttrtop { display: flex; align-items: center; gap: 10px; }
+  .opps { font-size: 13px; color: var(--muted); margin-top: 4px; padding-top: 5px; border-top: 1px solid var(--line); line-height: 1.6; }
+  .opp { color: var(--text); margin-right: 16px; white-space: nowrap; }
+  .opp b { font-weight: 600; }
+  .opp .up { color: var(--bad); font-size: 12px; } .opp .down { color: var(--fb); font-size: 12px; }
+  .opp .ein { color: var(--muted); font-size: 11px; }
   .ttrbar .name { font-size: 15px; font-weight: 650; }
   .ttrbar .lbl { font-size: 12px; color: var(--muted); margin-left: auto; }
   .ttrbar .big { font-size: 28px; font-weight: 400; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.1; }
@@ -141,7 +147,7 @@
 <script>
 (function () {
   'use strict';
-  var DATA_URL = 'data/data.json';
+  var DATA_URL = 'data/data.json', TT_URL = 'data/tt.json';
   var LAT = 49.4521, LON = 11.0767;          // Nürnberg
   var NIGHT_FROM = 23, NIGHT_TO = 6;          // Bildschirm nachts abdunkeln
   var data = null;
@@ -246,6 +252,22 @@
     return '<div class="next">Nächstes Spiel: ' + dayLabel(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) +
       ' · ' + what + (n.friendly ? ' (Testspiel)' : '') + '</div>';
   }
+  // Wahrscheinliche Gegner (Nr. 1 und 2) beim nächsten Spiel, mit Q-TTR und Abstand zu mir
+  function oppHtml(r) {
+    var o = r.opponents;
+    if (!o || !o.players || !o.players.length || !o.date) return '';
+    var d = new Date(o.date);
+    if (isNaN(d) || d.getTime() < Date.now() - 3 * 3600000) return '';
+    var mine = r.qttr || r.ttr;
+    var ps = o.players.map(function (p) {
+      var diff = (p.qttr && mine) ? p.qttr - mine : null;
+      var tip = p.einsaetze != null ? ' title="' + p.einsaetze + ' von ' + (o.played || '?') + ' Spielen"' : '';
+      return '<span class="opp"' + tip + '>' + esc(p.name) + ' <b>' + (p.qttr ? esc(p.qttr) : '?') + '</b>' +
+        (diff == null ? '' : ' <span class="' + (diff > 0 ? 'up' : 'down') + '">' + (diff > 0 ? '+' : '−') + Math.abs(diff) + '</span>') +
+        (p.einsaetze != null ? ' <span class="ein">' + p.einsaetze + '/' + (o.played || '?') + '</span>' : '') + '</span>';
+    });
+    return '<div class="opps">' + dayLabel(d) + ' ' + (o.venue === 'home' ? 'gegen ' : 'bei ') + esc(o.team) + ':<br>' + ps.join('') + '</div>';
+  }
   function card(t, size) {
     var cls = t.sport === 'tt' ? 'tt' : 'fb';
     var me = null;
@@ -264,10 +286,10 @@
     var tt = '', fb = '';
     var r = data.ttr;
     if (r && (r.ttr || r.qttr)) {
-      tt += '<div class="card ttrbar"><span class="dot" style="background:var(--accent)"></span>' +
+      tt += '<div class="card ttrbar"><div class="ttrtop"><span class="dot" style="background:var(--accent)"></span>' +
         '<span class="name">' + esc(r.name || 'Mein TTR') + '</span>' +
         '<span class="lbl">' + (r.ttr ? 'TTR' : 'Q-TTR') + '</span><span class="big">' + esc(r.ttr || r.qttr) + '</span>' +
-        (r.ttr && r.qttr ? '<span class="q">Q-TTR ' + esc(r.qttr) + '</span>' : '') + '</div>';
+        (r.ttr && r.qttr ? '<span class="q">Q-TTR ' + esc(r.qttr) + '</span>' : '') + '</div>' + oppHtml(r) + '</div>';
     }
     (data.tables || []).forEach(function (t) {
       if (t.sport === 'tt') tt += card(t, 0);
@@ -275,12 +297,23 @@
     });
     $('col-tt').innerHTML = tt;
     $('col-fb').innerHTML = fb;
-    $('status').textContent = 'Tabellen: ' + ago(data.updated);
+    $('status').textContent = 'Fußball: ' + ago(data.updated) + (data.ttUpdated ? ' · Tischtennis: ' + ago(data.ttUpdated) : '');
+  }
+  // data.json = Fußball (holt GitHub), tt.json = Tischtennis + TTR (holt der PC)
+  function getJson(url) {
+    return fetch(url + '?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
   function loadData() {
-    fetch(DATA_URL + '?t=' + Date.now()).then(function (r) { return r.json(); })
-      .then(function (d) { data = d; render(); })
-      .catch(function () { $('status').textContent = 'Tabellen-Daten nicht erreichbar'; });
+    Promise.all([getJson(DATA_URL), getJson(TT_URL)]).then(function (res) {
+      var fb = res[0], tt = res[1];
+      if (!fb && !tt) { $('status').textContent = 'Tabellen-Daten nicht erreichbar'; return; }
+      var ttTables = tt ? tt.tables || [] : [];
+      var ttKeys = ttTables.map(function (t) { return t.key; });
+      var fbTables = (fb && fb.tables || []).filter(function (t) { return ttKeys.indexOf(t.key) < 0; });
+      data = { updated: fb && fb.updated, ttUpdated: tt && tt.updated,
+               ttr: (tt && tt.ttr) || (fb && fb.ttr), tables: ttTables.concat(fbTables) };
+      render();
+    });
   }
 
   /* ---------- Todoist ---------- */

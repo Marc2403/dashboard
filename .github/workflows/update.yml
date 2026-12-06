@@ -33,7 +33,7 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: Daten holen
-        run: python scraper/scrape.py
+        run: python scraper/scrape.py fb   # nur Fussball: myTischtennis sperrt GitHub, das macht der PC (scraper/pc_update.py)
 
       - name: Fehlersuche-Dateien aufheben
         if: always()
