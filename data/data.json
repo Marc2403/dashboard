@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T14:10:57+00:00",
+ "updated": "2026-12-06T14:33:45+00:00",
  "ttr": {
   "qttr": 1414,
   "ttr": null,
@@ -411,7 +411,7 @@
     "friendly": true
    },
    "error": null,
-   "updated": "2026-12-06T14:10:57+00:00",
+   "updated": "2026-12-06T14:33:45+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -436,13 +436,13 @@
     {
      "rank": 2,
      "name": "1. FC Magdeburg",
-     "played": 13,
-     "w": 8,
+     "played": 14,
+     "w": 9,
      "d": 2,
      "l": 3,
-     "goals": "29:16",
-     "diff": 13,
-     "points": 26,
+     "goals": "32:16",
+     "diff": 16,
+     "points": 29,
      "me": false
     },
     {
@@ -472,12 +472,12 @@
     {
      "rank": 5,
      "name": "VfL Wolfsburg",
-     "played": 13,
+     "played": 14,
      "w": 6,
      "d": 5,
-     "l": 2,
-     "goals": "30:17",
-     "diff": 13,
+     "l": 3,
+     "goals": "30:20",
+     "diff": 10,
      "points": 23,
      "me": false
     },
@@ -508,12 +508,12 @@
     {
      "rank": 8,
      "name": "1. FC Heidenheim 1846",
-     "played": 13,
+     "played": 14,
      "w": 5,
      "d": 4,
-     "l": 4,
-     "goals": "23:24",
-     "diff": -1,
+     "l": 5,
+     "goals": "24:26",
+     "diff": -2,
      "points": 19,
      "me": false
     },
@@ -531,6 +531,18 @@
     },
     {
      "rank": 10,
+     "name": "St. Pauli",
+     "played": 14,
+     "w": 4,
+     "d": 6,
+     "l": 4,
+     "goals": "18:19",
+     "diff": -1,
+     "points": 18,
+     "me": false
+    },
+    {
+     "rank": 11,
      "name": "Dynamo Dresden",
      "played": 14,
      "w": 4,
@@ -542,31 +554,31 @@
      "me": false
     },
     {
-     "rank": 11,
+     "rank": 12,
      "name": "TSV Eintracht Braunschweig",
-     "played": 13,
+     "played": 14,
      "w": 4,
      "d": 3,
-     "l": 6,
-     "goals": "19:20",
-     "diff": -1,
-     "points": 15,
-     "me": false
-    },
-    {
-     "rank": 12,
-     "name": "St. Pauli",
-     "played": 13,
-     "w": 3,
-     "d": 6,
-     "l": 4,
-     "goals": "16:18",
+     "l": 7,
+     "goals": "19:21",
      "diff": -2,
      "points": 15,
      "me": false
     },
     {
      "rank": 13,
+     "name": "SV Darmstadt 98",
+     "played": 14,
+     "w": 4,
+     "d": 3,
+     "l": 7,
+     "goals": "13:24",
+     "diff": -11,
+     "points": 15,
+     "me": false
+    },
+    {
+     "rank": 14,
      "name": "Holstein Kiel",
      "played": 14,
      "w": 3,
@@ -578,7 +590,7 @@
      "me": false
     },
     {
-     "rank": 14,
+     "rank": 15,
      "name": "Energie Cottbus",
      "played": 14,
      "w": 3,
@@ -590,7 +602,7 @@
      "me": false
     },
     {
-     "rank": 15,
+     "rank": 16,
      "name": "SpVgg Greuther Fürth",
      "played": 14,
      "w": 3,
@@ -602,7 +614,7 @@
      "me": false
     },
     {
-     "rank": 16,
+     "rank": 17,
      "name": "VfL Osnabruck",
      "played": 14,
      "w": 3,
@@ -610,18 +622,6 @@
      "l": 8,
      "goals": "15:21",
      "diff": -6,
-     "points": 12,
-     "me": false
-    },
-    {
-     "rank": 17,
-     "name": "SV Darmstadt 98",
-     "played": 13,
-     "w": 3,
-     "d": 3,
-     "l": 7,
-     "goals": "12:24",
-     "diff": -12,
      "points": 12,
      "me": false
     },
@@ -647,7 +647,7 @@
     "venue": "away"
    },
    "error": null,
-   "updated": "2026-12-06T14:10:57+00:00"
+   "updated": "2026-12-06T14:33:45+00:00"
   },
   {
    "key": "hull",
@@ -906,7 +906,7 @@
     "venue": "home"
    },
    "error": null,
-   "updated": "2026-12-06T14:10:57+00:00"
+   "updated": "2026-12-06T14:33:45+00:00"
   }
  ]
 }
