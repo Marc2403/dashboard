@@ -80,6 +80,9 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 
+PAGE_LOG = {}   # was jede Seite geliefert hat -> data/pages.json (zur Fehlersuche)
+
+
 def log(*a):
     print(*a, flush=True)
 
@@ -218,7 +221,7 @@ def open_page(ctx, url, key, fonts=None):
             except Exception:
                 pass
         page.on("response", on_resp)
-    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    resp = page.goto(url, wait_until="domcontentloaded", timeout=60000)
     try:
         page.wait_for_load_state("networkidle", timeout=20000)
     except Exception:
@@ -229,6 +232,13 @@ def open_page(ctx, url, key, fonts=None):
     except Exception:
         pass
     page.wait_for_timeout(1500)
+    try:
+        body = page.evaluate("() => document.body ? document.body.innerText : ''")
+        PAGE_LOG[key] = {"url": url, "status": resp.status if resp else None, "title": page.title(),
+                         "tables": page.locator("table").count(),
+                         "text": re.sub(r"\s+", " ", body)[:400]}
+    except Exception as e:
+        PAGE_LOG[key] = {"url": url, "error": str(e)[:200]}
     os.makedirs(DEBUG_DIR, exist_ok=True)
     try:
         with open(os.path.join(DEBUG_DIR, key + ".html"), "w", encoding="utf-8") as f:
@@ -661,6 +671,8 @@ def main():
     os.makedirs(DATA_DIR, exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(DATA_DIR, "pages.json"), "w", encoding="utf-8") as f:
+        json.dump({"run": now, "pages": PAGE_LOG}, f, ensure_ascii=False, indent=1)
     log("Fertig:", ", ".join("%s=%d" % (t["key"], len(t["rows"])) for t in tables))
 
 
