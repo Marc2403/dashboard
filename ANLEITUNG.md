@@ -56,6 +56,17 @@ Wenn eine Tabelle leer bleibt oder **Aktualisierung fehlgeschlagen** anzeigt: Ö
 3. Alle 20 Sekunden erscheint ein neues Foto. Wenn du auf das Foto tippst, kommt sofort das nächste.
 4. Achtung: Wenn du in Chrome die Website-Daten löschst, sind die Fotos im Dashboard weg. Die Originale in der Galerie bleiben natürlich erhalten.
 
+## 8. Tischtennis-Daten kommen vom PC
+
+myTischtennis zeigt den GitHub-Servern eine „Bist du ein Mensch?“-Prüfung. Deshalb holt dein **PC** die Tischtennis-Daten: Tabellen, nächste Spiele, deinen Q-TTR und die wahrscheinlichen Gegner.
+
+- In der Windows-**Aufgabenplanung** gibt es dafür die Aufgabe **„Dashboard Tischtennis-Daten“**. Sie läuft alle 2 Stunden und 3 Minuten nach der Anmeldung, ohne Fenster.
+- Wenn der PC aus ist, bleiben die TT-Daten auf dem letzten Stand. Unten rechts auf dem Dashboard steht, wie alt sie sind.
+- Protokoll bei Problemen: `debug/pc_update.log`
+- Ausschalten: Aufgabenplanung öffnen → „Dashboard Tischtennis-Daten“ → Deaktivieren.
+
+**Wahrscheinliche Gegner:** Das Dashboard nimmt die Spieler des nächsten Gegners in der Reihenfolge ihrer Meldung und überspringt alle, die weniger als 40 % der Spiele bestritten haben. Die ersten zwei werden mit Q-TTR, Abstand zu dir (rot = stärker, grün = schwächer) und Einsätzen angezeigt. Deine Mannschaft steht als `MY_TEAM` oben in `scraper/scrape.py`.
+
 ## Gut zu wissen
 
 - **TTR:** Öffentlich zeigt myTischtennis nur den **Q-TTR**-Wert, der quartalsweise berechnet wird. Den tagesaktuellen TTR-Wert gibt es nur mit Login. Deshalb zeigt das Dashboard standardmäßig den Q-TTR an.
