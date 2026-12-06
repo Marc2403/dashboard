@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T14:43:39+00:00",
+ "updated": "2026-12-06T22:00:48+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -187,7 +187,7 @@
     "friendly": true
    },
    "error": null,
-   "updated": "2026-12-06T14:43:39+00:00",
+   "updated": "2026-12-06T22:00:48+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -423,7 +423,7 @@
     "venue": "away"
    },
    "error": null,
-   "updated": "2026-12-06T14:43:39+00:00"
+   "updated": "2026-12-06T22:00:48+00:00"
   },
   {
    "key": "hull",
@@ -435,13 +435,13 @@
     {
      "rank": 1,
      "name": "Arsenal",
-     "played": 13,
+     "played": 14,
      "w": 9,
-     "d": 3,
+     "d": 4,
      "l": 1,
-     "goals": "20:10",
+     "goals": "21:11",
      "diff": 10,
-     "points": 30,
+     "points": 31,
      "me": false
     },
     {
@@ -543,29 +543,17 @@
     {
      "rank": 10,
      "name": "Tottenham Hotspur",
-     "played": 13,
+     "played": 14,
      "w": 5,
-     "d": 4,
+     "d": 5,
      "l": 4,
-     "goals": "15:12",
+     "goals": "16:13",
      "diff": 3,
-     "points": 19,
+     "points": 20,
      "me": false
     },
     {
      "rank": 11,
-     "name": "Newcastle United",
-     "played": 13,
-     "w": 5,
-     "d": 4,
-     "l": 4,
-     "goals": "18:19",
-     "diff": -1,
-     "points": 19,
-     "me": false
-    },
-    {
-     "rank": 12,
      "name": "Aston Villa",
      "played": 14,
      "w": 4,
@@ -577,15 +565,27 @@
      "me": false
     },
     {
+     "rank": 12,
+     "name": "Newcastle United",
+     "played": 14,
+     "w": 5,
+     "d": 4,
+     "l": 5,
+     "goals": "18:20",
+     "diff": -2,
+     "points": 19,
+     "me": false
+    },
+    {
      "rank": 13,
      "name": "Everton",
-     "played": 13,
+     "played": 14,
      "w": 4,
-     "d": 5,
+     "d": 6,
      "l": 4,
-     "goals": "14:17",
+     "goals": "16:19",
      "diff": -3,
-     "points": 17,
+     "points": 18,
      "me": false
     },
     {
@@ -615,13 +615,13 @@
     {
      "rank": 16,
      "name": "Fulham",
-     "played": 13,
+     "played": 14,
      "w": 2,
-     "d": 6,
+     "d": 7,
      "l": 5,
-     "goals": "13:16",
+     "goals": "15:18",
      "diff": -3,
-     "points": 12,
+     "points": 13,
      "me": false
     },
     {
@@ -638,6 +638,18 @@
     },
     {
      "rank": 18,
+     "name": "Sunderland",
+     "played": 14,
+     "w": 3,
+     "d": 3,
+     "l": 8,
+     "goals": "10:21",
+     "diff": -11,
+     "points": 12,
+     "me": false
+    },
+    {
+     "rank": 19,
      "name": "Manchester United",
      "played": 14,
      "w": 2,
@@ -646,18 +658,6 @@
      "goals": "18:30",
      "diff": -12,
      "points": 11,
-     "me": false
-    },
-    {
-     "rank": 19,
-     "name": "Sunderland",
-     "played": 13,
-     "w": 2,
-     "d": 3,
-     "l": 8,
-     "goals": "9:21",
-     "diff": -12,
-     "points": 9,
      "me": false
     },
     {
@@ -682,7 +682,7 @@
     "venue": "home"
    },
    "error": null,
-   "updated": "2026-12-06T14:43:39+00:00"
+   "updated": "2026-12-06T22:00:48+00:00"
   }
  ]
 }
