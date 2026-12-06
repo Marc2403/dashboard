@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-06T14:41:26+00:00",
+ "updated": "2026-12-06T14:43:26+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1414,
   "ttr": null,
   "portrait": "https://www.mytischtennis.de/click-tt/spieler/P94651014/spielerportrait",
-  "updated": "2026-12-06T14:41:26+00:00",
+  "updated": "2026-12-06T14:43:26+00:00",
   "opponents": {
    "team": "TSV Nürnberg-Buch 1921 II",
    "date": "2026-12-08T19:30:00",
@@ -155,7 +155,7 @@
     "venue": "away"
    },
    "error": null,
-   "updated": "2026-12-06T14:41:26+00:00"
+   "updated": "2026-12-06T14:43:26+00:00"
   },
   {
    "key": "tt2",
@@ -251,7 +251,7 @@
     "venue": "home"
    },
    "error": null,
-   "updated": "2026-12-06T14:41:26+00:00"
+   "updated": "2026-12-06T14:43:26+00:00"
   }
  ]
 }
