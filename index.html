@@ -58,9 +58,15 @@
 
   /* Fotos */
   .photos { position: relative; padding: 0; flex: 1.25; }
-  .photos img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.5s; }
-  .photos img.on { opacity: 1; }
-  .photos .empty { padding: 14px 16px; }
+  /* ganzes Foto zeigen (contain), dahinter dieselbe Aufnahme unscharf als Füllung */
+  .photos .slot { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0; transition: opacity 1.5s; overflow: hidden; }
+  .photos .slot.on { opacity: 1; }
+  .photos .slot img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .photos .slot .bg { object-fit: cover; filter: blur(18px) brightness(.55); transform: scale(1.15); }
+  .photos .slot .fg { object-fit: contain; }
+  .photos .empty { padding: 14px 16px; position: relative; }
+  .phmsg { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(0,0,0,.7); color: var(--text);
+    font-size: 13px; padding: 7px 10px; border-radius: 8px; display: none; z-index: 2; }
 
   /* Tabellen */
   table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -129,7 +135,9 @@
       </div>
     </div>
     <div class="card grow photos clickable" id="photos">
-      <img id="ph0" alt=""><img id="ph1" alt="">
+      <div class="slot" id="ph0"><img class="bg" alt=""><img class="fg" alt=""></div>
+      <div class="slot" id="ph1"><img class="bg" alt=""><img class="fg" alt=""></div>
+      <div class="phmsg" id="phmsg"></div>
       <div class="empty" id="phempty">Tippe unten links auf ⚙︎ → <b>Fotos hinzufügen</b>, dann laufen hier deine Bilder.</div>
     </div>
   </div>
@@ -402,33 +410,61 @@
       });
     });
   }
-  function shrink(file) {   // Fotos verkleinern, damit der Speicher nicht vollläuft
+  function withTimeout(p, ms) {   // falls ein Foto beim Einlesen hängt: nach ms aufgeben statt ewig warten
+    return Promise.race([p, new Promise(function (ok) { setTimeout(function () { ok(null); }, ms); })]);
+  }
+  function drawScaled(src, w, h) {
+    var s = Math.min(1, PHOTO_MAX / Math.max(w, h));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    return new Promise(function (ok) { c.toBlob(function (b) { c.width = c.height = 0; ok(b); }, 'image/jpeg', 0.85); });
+  }
+  function shrinkWithImage(file) {
     return new Promise(function (ok) {
       var img = new Image(), url = URL.createObjectURL(file);
       img.onload = function () {
-        var s = Math.min(1, PHOTO_MAX / Math.max(img.width, img.height));
-        var c = document.createElement('canvas');
-        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url);
-        c.toBlob(function (b) { ok(b); }, 'image/jpeg', 0.85);
+        drawScaled(img, img.naturalWidth, img.naturalHeight).then(function (b) { URL.revokeObjectURL(url); ok(b); }, function () { ok(null); });
       };
       img.onerror = function () { URL.revokeObjectURL(url); ok(null); };
       img.src = url;
     });
   }
+  function shrinkWithBitmap(file) {
+    if (!window.createImageBitmap) return Promise.resolve(null);
+    return createImageBitmap(file).then(function (bmp) {
+      return drawScaled(bmp, bmp.width, bmp.height).then(function (b) { bmp.close && bmp.close(); return b; });
+    }).catch(function () { return null; });
+  }
+  function shrink(file) {   // Fotos verkleinern, damit der Speicher nicht vollläuft; zweiter Versuch auf anderem Weg
+    return withTimeout(shrinkWithImage(file), 20000).then(function (b) {
+      return b || withTimeout(shrinkWithBitmap(file), 20000);
+    }).catch(function () { return null; });
+  }
+  function photoMsg(txt, ms) {
+    var m = $('phmsg');
+    m.textContent = txt; m.style.display = txt ? 'block' : 'none';
+    clearTimeout(photoMsg.t);
+    if (ms) photoMsg.t = setTimeout(function () { m.style.display = 'none'; }, ms);
+  }
   function addPhotos(files) {
-    var list = Array.prototype.slice.call(files || []);
-    $('phempty').textContent = 'Fotos werden gespeichert …';
-    $('phempty').style.display = '';
+    var list = Array.prototype.slice.call(files || []), done = 0, ok = 0, bad = [];
     hideOverlay();
+    photoMsg('Fotos werden gespeichert … 0 / ' + list.length);
     var chain = Promise.resolve();
     list.forEach(function (f) {
       chain = chain.then(function () { return shrink(f); }).then(function (b) {
-        if (b) return photoStore('readwrite', function (st) { return st.add(b); });
+        if (!b) { bad.push(f.name); return; }
+        return photoStore('readwrite', function (st) { return st.add(b); }).then(function () { ok++; });
+      }).catch(function () { bad.push(f.name); }).then(function () {
+        done++;
+        photoMsg('Fotos werden gespeichert … ' + done + ' / ' + list.length);
       });
     });
-    chain.then(loadPhotos, loadPhotos);
+    chain.then(function () {
+      loadPhotos();
+      photoMsg(ok + ' Fotos gespeichert' + (bad.length ? ', ' + bad.length + ' konnten nicht gelesen werden (z. B. ' + bad.slice(0, 2).join(', ') + ')' : '') + '.', bad.length ? 20000 : 5000);
+    });
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
   }
   function clearPhotos() {
@@ -456,8 +492,10 @@
     if (!photoUrls.length) return;
     photoIdx = (photoIdx + 1) % photoUrls.length;
     var show = $('ph' + photoSlot), hide = $('ph' + (1 - photoSlot));
-    show.onload = function () { show.classList.add('on'); hide.classList.remove('on'); };
-    show.src = photoUrls[photoIdx];
+    var fg = show.querySelector('.fg'), bg = show.querySelector('.bg');
+    fg.onload = function () { show.classList.add('on'); hide.classList.remove('on'); };
+    bg.src = photoUrls[photoIdx];
+    fg.src = photoUrls[photoIdx];
     photoSlot = 1 - photoSlot;
   }
 
