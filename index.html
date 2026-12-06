@@ -95,7 +95,7 @@
   /* Fusszeile, Overlay */
   .status { position: fixed; right: 16px; bottom: 6px; font-size: 11px; color: var(--muted); }
   .gear { position: fixed; left: 10px; bottom: 4px; font-size: 18px; color: var(--muted); padding: 4px; }
-  .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.75); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+  .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.75); display: none; align-items: flex-start; justify-content: center; padding: 4vh 20px 20px; z-index: 10; }
   .overlay.show { display: flex; }
   .overlay .card { width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; }
   .overlay p { color: var(--muted); font-size: 14px; line-height: 1.45; }
@@ -489,9 +489,12 @@
 
   document.addEventListener('click', function (e) {
     var el = e.target;
+    // Nur ein Tipp auf den dunklen Hintergrund schließt das Fenster, nicht ein Tipp hinein
+    if (el && el.id === 'overlay') { hideOverlay(); return; }
     while (el && el !== document.body) {
+      if (el.id === 'overlay') return;
       if (el.id === 'gear') { showSettings(); return; }
-      if (el.id === 'closeov' || el.id === 'overlay') { hideOverlay(); return; }
+      if (el.id === 'closeov') { hideOverlay(); return; }
       if (el.id === 'savetoken') { store('todoist_token', $('tokeninp').value.trim() || null); hideOverlay(); loadTodos(); return; }
       if (el.id === 'reloadbtn') { location.reload(); return; }
       if (el.id === 'addbtn') { addTask(); return; }
