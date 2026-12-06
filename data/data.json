@@ -1,12 +1,13 @@
 {
- "updated": "2026-12-06T13:46:39+00:00",
+ "updated": "2026-12-06T14:00:19+00:00",
  "ttr": {
   "qttr": 1414,
   "ttr": null,
   "portrait": "https://www.mytischtennis.de/click-tt/spieler/P94651014/spielerportrait",
   "source": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/mannschaftsmeldungen/vr",
   "name": "Marc Melzer",
-  "updated": "2026-12-06T13:46:39+00:00"
+  "updated": "2026-12-06T13:46:39+00:00",
+  "stale": true
  },
  "tables": [
   {
@@ -129,8 +130,9 @@
    ],
    "image": null,
    "next": null,
-   "error": null,
-   "updated": "2026-12-06T13:46:39+00:00"
+   "error": "Tabelle nicht gefunden",
+   "updated": "2026-12-06T13:46:39+00:00",
+   "stale": true
   },
   {
    "key": "tt2",
@@ -219,8 +221,9 @@
    ],
    "image": null,
    "next": null,
-   "error": null,
-   "updated": "2026-12-06T13:46:39+00:00"
+   "error": "Tabelle nicht gefunden",
+   "updated": "2026-12-06T13:46:39+00:00",
+   "stale": true
   },
   {
    "key": "bfv",
@@ -401,7 +404,7 @@
    "image": null,
    "next": null,
    "error": null,
-   "updated": "2026-12-06T13:46:39+00:00"
+   "updated": "2026-12-06T14:00:19+00:00"
   },
   {
    "key": "fcn",
@@ -634,7 +637,7 @@
     "away": "1. FC Nürnberg"
    },
    "error": null,
-   "updated": "2026-12-06T13:46:39+00:00"
+   "updated": "2026-12-06T14:00:19+00:00"
   },
   {
    "key": "hull",
@@ -891,7 +894,7 @@
     "away": "Spurs"
    },
    "error": null,
-   "updated": "2026-12-06T13:46:39+00:00"
+   "updated": "2026-12-06T14:00:19+00:00"
   }
  ]
 }
