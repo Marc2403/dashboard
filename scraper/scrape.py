@@ -342,12 +342,83 @@ def scrape_tt(ctx, cfg):
     return mark(rows, cfg["highlight"]), image, links
 
 
+DATE_DE = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{2,4})")
+TIME_DE = re.compile(r"(\d{1,2}):(\d{2})")
+
+
+def iso_local(d, mo, y, hh, mm):
+    """Ortszeit ohne Zeitzone -> das Tablet liest sie als deutsche Zeit."""
+    y = int(y)
+    if y < 100:
+        y += 2000
+    return "%04d-%02d-%02dT%02d:%02d:00" % (y, int(mo), int(d), int(hh), int(mm))
+
+
+def tt_next(ctx, cfg):
+    """Naechstes Spiel aus dem Gruppenspielplan von myTischtennis."""
+    url = cfg["url"].split("/tabelle/")[0] + "/spielplan/gesamt"
+    page = open_page(ctx, url, cfg["key"] + "_spielplan")
+    tables = page.evaluate(JS_TABLES)
+    page.close()
+    rx = re.compile(cfg["highlight"], re.I)
+    now = datetime.now().strftime("%Y-%m-%dT%H:%M")
+    date = None
+    for t in tables:
+        for r in t["rows"]:
+            cells = [re.sub(r"\s+", " ", c["t"] or "").strip() for c in r]
+            if len(cells) < 5:
+                continue
+            m = DATE_DE.search(cells[0])
+            if m:
+                date = m.groups()
+            tm = TIME_DE.search(cells[1])
+            if not date or not tm:
+                continue
+            home, away = cells[3], cells[4]
+            when = iso_local(*date, *tm.groups())
+            if when[:16] < now or not (rx.search(home) or rx.search(away)):
+                continue
+            me_home = bool(rx.search(home))
+            return {"date": when, "home": home, "away": away,
+                    "opp": away if me_home else home, "venue": "home" if me_home else "away"}
+    return None
+
+
+BFV_GAME = re.compile(r"(\d{1,2}\.\d{1,2}\.\d{4})\s*/\s*(\d{1,2}:\d{2})\s*Uhr\s*\n\s*(.+?)\s*\n\s*-\s*:\s*-\s*\n\s*(.+?)\s*\n")
+
+
+def bfv_next(ctx, team_url, cfg):
+    """Naechstes Spiel von der BFV-Mannschaftsseite (Abschnitt 'Naechste Spiele')."""
+    fonts = {}
+    page = open_page(ctx, team_url, cfg["key"] + "_team", fonts=fonts)
+    text = decode(page.evaluate("() => document.body.innerText"), None, font_maps(fonts))
+    page.close()
+    i = text.find("Nächste Spiele")
+    if i < 0:
+        return None
+    rx = re.compile(cfg["highlight"], re.I)
+    head = text[i:i + 6000]
+    for m in BFV_GAME.finditer(head):
+        d, mo, y = m.group(1).split(".")
+        hh, mm = m.group(2).split(":")
+        home, away = m.group(3), m.group(4)
+        # Wettbewerbs-Kuerzel steht in der Zeile davor, "FS" = Freundschaftsspiel
+        prev = [l.strip() for l in head[:m.start()].split("\n")[:-1] if l.strip()]
+        before = prev[-1] if prev else ""
+        me_home = bool(rx.search(home))
+        return {"date": iso_local(d, mo, y, hh, mm), "home": home, "away": away,
+                "opp": away if me_home else home, "venue": "home" if me_home else "away",
+                "friendly": before.strip().startswith("FS")}
+    return None
+
+
 def scrape_bfv(ctx, cfg):
     fonts = {}
     page = open_page(ctx, cfg["url"], cfg["key"], fonts=fonts)
     tables = page.evaluate(JS_TABLES)
     t = best_table(tables, 4)
-    rows = []
+    rows, team_url = [], None
+    rx = re.compile(cfg["highlight"], re.I)
     if t:
         maps = font_maps(fonts)
         log("  BFV: %d Schriften, %d entschluesselt" % (len(fonts), len(maps)))
@@ -361,12 +432,15 @@ def scrape_bfv(ctx, cfg):
                     txt = slug.replace("-", " ").title()
                 cells.append(txt)
             raw.append(cells)
+            href = next((c["href"] for c in r if c.get("href") and "/mannschaften/" in c["href"]), None)
+            if href and not team_url and any(rx.search(x or "") for x in cells):
+                team_url = href
         rows = parse_rows(raw, football=True)
     image = None
     if not rows and t:
         image = screenshot_table(page, t["index"], cfg["key"])
     page.close()
-    return mark(rows, cfg["highlight"]), image
+    return mark(rows, cfg["highlight"]), image, team_url
 
 
 def find_ttr(ctx, group_links):
@@ -463,7 +537,13 @@ def espn_next(cfg):
         comp = ev["competitions"][0]
         teams = {c.get("homeAway"): c["team"].get("shortDisplayName") or c["team"].get("displayName")
                  for c in comp.get("competitors", [])}
-        return {"date": ev.get("date"), "home": teams.get("home"), "away": teams.get("away")}
+        res = {"date": ev.get("date"), "home": teams.get("home"), "away": teams.get("away")}
+        rx = re.compile(cfg["highlight"], re.I)
+        if rx.search(res["home"] or ""):
+            res.update(opp=res["away"], venue="home")
+        elif rx.search(res["away"] or ""):
+            res.update(opp=res["home"], venue="away")
+        return res
     except Exception as e:
         log("  naechstes Spiel nicht gefunden:", e)
         return None
@@ -496,6 +576,16 @@ def main():
             e["stale"] = True
         log("  FEHLER:", err)
 
+    def get_next(e, fn, *args):
+        """Naechstes Spiel holen, bei Fehler das alte behalten."""
+        try:
+            n = fn(*args)
+            log("  naechstes Spiel:", n)
+            return n
+        except Exception as ex:
+            log("  naechstes Spiel Fehler:", ex)
+            return (old_tables.get(e["key"]) or {}).get("next")
+
     tables, ttr = [], old.get("ttr")
     group_links = []
 
@@ -516,18 +606,24 @@ def main():
                     keep_old(e, "Tabelle nicht gefunden")
             except Exception as ex:
                 keep_old(e, str(ex)[:200])
+            e["next"] = get_next(e, tt_next, ctx, cfg)
             tables.append(e)
 
         log("Fussball BFV:", BFV_TABLE["title"])
         e = entry(BFV_TABLE, "football")
+        team_url = None
         try:
-            rows, image = scrape_bfv(ctx, BFV_TABLE)
+            rows, image, team_url = scrape_bfv(ctx, BFV_TABLE)
             if rows or image:
                 e["rows"], e["image"] = rows, image
             else:
                 keep_old(e, "Tabelle nicht gefunden")
         except Exception as ex:
             keep_old(e, str(ex)[:200])
+        team_url = team_url or (old_tables.get("bfv") or {}).get("team_url")
+        if team_url:
+            e["team_url"] = team_url
+            e["next"] = get_next(e, bfv_next, ctx, team_url, BFV_TABLE)
         tables.append(e)
 
         log("TTR:", PLAYER)

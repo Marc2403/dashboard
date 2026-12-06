@@ -41,10 +41,18 @@
   .wday { text-align: center; font-size: 13px; color: var(--muted); }
   .wday b { display: block; color: var(--text); font-size: 20px; font-weight: 400; margin: 2px 0; }
 
-  /* TTR */
-  .ttr { display: flex; align-items: baseline; gap: 18px; }
-  .ttr .big { font-size: 44px; font-weight: 300; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .ttr .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  /* TTR (schmale Leiste über den TT-Tabellen) */
+  .ttrbar { display: flex; align-items: center; gap: 10px; padding: 8px 16px; flex: none; }
+  .ttrbar .name { font-size: 15px; font-weight: 650; }
+  .ttrbar .lbl { font-size: 12px; color: var(--muted); margin-left: auto; }
+  .ttrbar .big { font-size: 28px; font-weight: 400; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .ttrbar .q { font-size: 13px; color: var(--muted); }
+
+  /* Fotos */
+  .photos { position: relative; padding: 0; flex: 1.25; }
+  .photos img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.5s; }
+  .photos img.on { opacity: 1; }
+  .photos .empty { padding: 14px 16px; }
 
   /* Tabellen */
   table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -56,8 +64,9 @@
   tr.me td { background: rgba(242,178,51,.14); color: var(--accent); }
   tr.me td:first-child { border-radius: 6px 0 0 6px; } tr.me td:last-child { border-radius: 0 6px 6px 0; }
   .tblimg { width: 100%; border-radius: 8px; }
-  .next { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .next { color: var(--muted); font-size: 13px; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .next b { color: var(--text); font-weight: 500; }
+  .next .soon { color: var(--accent); font-weight: 600; }
   .warn { color: var(--bad); font-size: 12px; margin-top: 4px; }
   .empty { color: var(--muted); font-size: 14px; padding: 6px 0; }
 
@@ -103,10 +112,6 @@
       <h2>Nürnberg <small id="wupd"></small></h2>
       <div class="empty">Wetter wird geladen …</div>
     </div>
-    <div class="card" id="ttr">
-      <h2><span class="dot" style="background:var(--accent)"></span>Mein TTR <small id="ttrsub"></small></h2>
-      <div class="empty">Noch keine Daten</div>
-    </div>
     <div class="card grow" id="todo">
       <h2>To-do <small id="todosub"></small></h2>
       <ul class="todos" id="todolist"></ul>
@@ -114,6 +119,10 @@
         <input type="text" id="newtodo" placeholder="Neue Aufgabe …">
         <button class="primary" id="addbtn">+</button>
       </div>
+    </div>
+    <div class="card grow photos clickable" id="photos">
+      <img id="ph0" alt=""><img id="ph1" alt="">
+      <div class="empty" id="phempty">Tippe unten links auf ⚙︎ → <b>Fotos hinzufügen</b>, dann laufen hier deine Bilder.</div>
     </div>
   </div>
   <!-- Spalte 2: Tischtennis -->
@@ -217,11 +226,23 @@
     });
     return h + '</table>';
   }
+  function dayLabel(d) {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var day = new Date(d); day.setHours(0, 0, 0, 0);
+    var diff = Math.round((day - today) / 86400000);
+    if (diff === 0) return '<span class="soon">Heute</span>';
+    if (diff === 1) return '<span class="soon">Morgen</span>';
+    return DAYS[d.getDay()].slice(0, 2) + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
+  }
   function nextHtml(n) {
     if (!n || !n.date) return '';
     var d = new Date(n.date);
-    return '<div class="next">Nächstes Spiel: <b>' + esc(n.home) + ' – ' + esc(n.away) + '</b>, ' +
-      DAYS[d.getDay()].slice(0, 2) + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '. ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '</div>';
+    if (isNaN(d) || d.getTime() < Date.now() - 3 * 3600000) return '';   // Spiel ist vorbei
+    var what = n.opp
+      ? (n.venue === 'home' ? 'Heim gegen ' : 'Auswärts bei ') + '<b>' + esc(n.opp) + '</b>'
+      : '<b>' + esc(n.home) + ' – ' + esc(n.away) + '</b>';
+    return '<div class="next">Nächstes Spiel: ' + dayLabel(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) +
+      ' · ' + what + (n.friendly ? ' (Testspiel)' : '') + '</div>';
   }
   function card(t, size) {
     var cls = t.sport === 'tt' ? 'tt' : 'fb';
@@ -239,21 +260,19 @@
   function render() {
     if (!data) return;
     var tt = '', fb = '';
+    var r = data.ttr;
+    if (r && (r.ttr || r.qttr)) {
+      tt += '<div class="card ttrbar"><span class="dot" style="background:var(--accent)"></span>' +
+        '<span class="name">' + esc(r.name || 'Mein TTR') + '</span>' +
+        '<span class="lbl">' + (r.ttr ? 'TTR' : 'Q-TTR') + '</span><span class="big">' + esc(r.ttr || r.qttr) + '</span>' +
+        (r.ttr && r.qttr ? '<span class="q">Q-TTR ' + esc(r.qttr) + '</span>' : '') + '</div>';
+    }
     (data.tables || []).forEach(function (t) {
       if (t.sport === 'tt') tt += card(t, 0);
       else fb += card(t, t.key === 'bfv' ? 7 : 5);
     });
     $('col-tt').innerHTML = tt;
     $('col-fb').innerHTML = fb;
-
-    var r = data.ttr;
-    if (r && (r.ttr || r.qttr)) {
-      var main = r.ttr || r.qttr;
-      $('ttr').innerHTML = '<h2><span class="dot" style="background:var(--accent)"></span>' + esc(r.name || 'Mein TTR') +
-        '<small>' + (r.ttr ? 'TTR' : 'Q-TTR (öffentlich)') + '</small></h2><div class="ttr"><div class="big">' + esc(main) + '</div>' +
-        (r.ttr && r.qttr ? '<div><div class="lbl">Q-TTR</div><div style="font-size:22px">' + esc(r.qttr) + '</div></div>' : '') +
-        '</div>';
-    }
     $('status').textContent = 'Tabellen: ' + ago(data.updated);
   }
   function loadData() {
@@ -328,6 +347,85 @@
       .catch(function () { inp.value = txt; });
   }
 
+  /* ---------- Fotos (bleiben nur auf diesem Tablet, im Browser-Speicher) ---------- */
+  var PHOTO_SECONDS = 20, PHOTO_MAX = 1600;
+  var photoUrls = [], photoIdx = -1, photoSlot = 0, photoTimer = null;
+  function db() {
+    return new Promise(function (ok, fail) {
+      var req = indexedDB.open('dashboard', 1);
+      req.onupgradeneeded = function () { req.result.createObjectStore('photos', { autoIncrement: true }); };
+      req.onsuccess = function () { ok(req.result); };
+      req.onerror = function () { fail(req.error); };
+    });
+  }
+  function photoStore(mode, fn) {
+    return db().then(function (d) {
+      return new Promise(function (ok, fail) {
+        var tx = d.transaction('photos', mode), st = tx.objectStore('photos'), res = fn(st);
+        tx.oncomplete = function () { ok(res && res.result); };
+        tx.onerror = function () { fail(tx.error); };
+      });
+    });
+  }
+  function shrink(file) {   // Fotos verkleinern, damit der Speicher nicht vollläuft
+    return new Promise(function (ok) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var s = Math.min(1, PHOTO_MAX / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { ok(b); }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); ok(null); };
+      img.src = url;
+    });
+  }
+  function addPhotos(files) {
+    var list = Array.prototype.slice.call(files || []);
+    $('phempty').textContent = 'Fotos werden gespeichert …';
+    $('phempty').style.display = '';
+    hideOverlay();
+    var chain = Promise.resolve();
+    list.forEach(function (f) {
+      chain = chain.then(function () { return shrink(f); }).then(function (b) {
+        if (b) return photoStore('readwrite', function (st) { return st.add(b); });
+      });
+    });
+    chain.then(loadPhotos, loadPhotos);
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  }
+  function clearPhotos() {
+    if (!confirm('Alle Fotos vom Dashboard entfernen?')) return;
+    photoStore('readwrite', function (st) { return st.clear(); }).then(loadPhotos);
+    hideOverlay();
+  }
+  function loadPhotos() {
+    if (!window.indexedDB) return;
+    photoStore('readonly', function (st) { return st.getAll(); }).then(function (blobs) {
+      photoUrls.forEach(function (u) { URL.revokeObjectURL(u); });
+      photoUrls = (blobs || []).map(function (b) { return URL.createObjectURL(b); });
+      for (var i = photoUrls.length - 1; i > 0; i--) {   // zufällige Reihenfolge
+        var j = Math.floor(Math.random() * (i + 1)), t = photoUrls[i]; photoUrls[i] = photoUrls[j]; photoUrls[j] = t;
+      }
+      $('phempty').innerHTML = 'Tippe unten links auf ⚙︎ → <b>Fotos hinzufügen</b>, dann laufen hier deine Bilder.';
+      $('phempty').style.display = photoUrls.length ? 'none' : '';
+      $('ph0').classList.remove('on'); $('ph1').classList.remove('on');
+      photoIdx = -1;
+      clearInterval(photoTimer);
+      if (photoUrls.length) { nextPhoto(); photoTimer = setInterval(nextPhoto, PHOTO_SECONDS * 1000); }
+    }).catch(function () {});
+  }
+  function nextPhoto() {
+    if (!photoUrls.length) return;
+    photoIdx = (photoIdx + 1) % photoUrls.length;
+    var show = $('ph' + photoSlot), hide = $('ph' + (1 - photoSlot));
+    show.onload = function () { show.classList.add('on'); hide.classList.remove('on'); };
+    show.src = photoUrls[photoIdx];
+    photoSlot = 1 - photoSlot;
+  }
+
   /* ---------- Overlay: ganze Tabelle / Einstellungen ---------- */
   function showOverlay(html) { $('overlaybody').innerHTML = html; $('overlay').classList.add('show'); }
   function hideOverlay() { $('overlay').classList.remove('show'); }
@@ -345,6 +443,11 @@
       'Der Schlüssel bleibt nur auf diesem Tablet gespeichert.</p>' +
       '<div class="addrow"><input type="password" id="tokeninp" placeholder="API-Token einfügen" value="' + esc(store('todoist_token') || '') + '">' +
       '<button class="primary" id="savetoken">Speichern</button></div>' +
+      '<p><b>Fotos</b> (' + photoUrls.length + ' gespeichert)<br>Die Fotos werden nur auf diesem Tablet gespeichert und nirgends hochgeladen. ' +
+      'Alle ' + PHOTO_SECONDS + ' Sekunden kommt ein neues; Antippen zeigt sofort das nächste.</p>' +
+      '<input type="file" id="photoinp" accept="image/*" multiple style="display:none">' +
+      '<button class="primary" id="addphotos">Fotos hinzufügen</button> ' +
+      (photoUrls.length ? '<button id="clearphotos">Alle Fotos entfernen</button>' : '') +
       '<p>Tipp: Tippe einmal auf den Bildschirm, damit er nicht ausgeht (falls dein Browser das kann).</p>' +
       '<button id="reloadbtn">Seite neu laden</button> <button id="closeov">Schließen</button>');
   }
@@ -357,12 +460,18 @@
       if (el.id === 'savetoken') { store('todoist_token', $('tokeninp').value.trim() || null); hideOverlay(); loadTodos(); return; }
       if (el.id === 'reloadbtn') { location.reload(); return; }
       if (el.id === 'addbtn') { addTask(); return; }
+      if (el.id === 'addphotos') { $('photoinp').click(); return; }
+      if (el.id === 'clearphotos') { clearPhotos(); return; }
+      if (el.id === 'photos') { if (photoUrls.length) { nextPhoto(); } else { showSettings(); } return; }
       if (el.classList && el.classList.contains('chk')) { closeTask(el); return; }
       if (el.getAttribute && el.getAttribute('data-key') && !$('overlay').contains(el)) { showTable(el.getAttribute('data-key')); return; }
       el = el.parentNode;
     }
   });
   $('newtodo').addEventListener('keydown', function (e) { if (e.key === 'Enter') addTask(); });
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'photoinp' && e.target.files.length) addPhotos(e.target.files);
+  });
 
   /* ---------- Bildschirm wach halten ---------- */
   var lock = null;
@@ -380,6 +489,7 @@
   loadData(); setInterval(loadData, 5 * 60 * 1000);
   loadWeather(); setInterval(loadWeather, 15 * 60 * 1000);
   loadTodos(); setInterval(loadTodos, 60 * 1000);
+  loadPhotos();
   setInterval(function () { if (!$('overlay').classList.contains('show')) location.reload(); }, 6 * 60 * 60 * 1000);
 })();
 </script>
