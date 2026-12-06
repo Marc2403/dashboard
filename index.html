@@ -606,11 +606,12 @@
     }).catch(function () {}).then(function () { analyzing = false; });
   }
 
-  // Ausschnitt so wählen, dass die Gesichter im Bild sind (sonst Hochkant: oberes Drittel)
+  // Ausschnitt so wählen, dass die Gesichter im Bild sind (ohne Gesicht: mittig)
   function placePhoto(img, p) {
+    if (p.fx == null || p.fy == null) { img.style.objectPosition = '50% 50%'; return; }
     var cw = img.clientWidth, ch = img.clientHeight, iw = img.naturalWidth, ih = img.naturalHeight;
     if (!cw || !ch || !iw || !ih) return;
-    var fx = p.fx != null ? p.fx : 0.5, fy = p.fy != null ? p.fy : (ih > iw ? 0.33 : 0.5);
+    var fx = p.fx, fy = p.fy;
     var s = Math.max(cw / iw, ch / ih), sw = iw * s, sh = ih * s;
     function pos(f, size, c, bias) {
       if (size - c < 1) return 50;
