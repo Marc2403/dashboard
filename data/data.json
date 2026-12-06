@@ -1,230 +1,6 @@
 {
- "updated": "2026-12-06T14:33:45+00:00",
- "ttr": {
-  "qttr": 1414,
-  "ttr": null,
-  "portrait": "https://www.mytischtennis.de/click-tt/spieler/P94651014/spielerportrait",
-  "source": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/mannschaftsmeldungen/vr",
-  "name": "Marc Melzer",
-  "updated": "2026-12-06T13:46:39+00:00",
-  "stale": true
- },
+ "updated": "2026-12-06T14:43:39+00:00",
  "tables": [
-  {
-   "key": "tt1",
-   "title": "TB Johannis I",
-   "subtitle": "Bezirksklasse C Gr. 4 West",
-   "sport": "tt",
-   "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/tabelle/gesamt",
-   "rows": [
-    {
-     "rank": 1,
-     "name": "TSV Nürnberg-Buch 1921 II",
-     "played": 7,
-     "w": 7,
-     "d": 0,
-     "l": 0,
-     "points": "14:0",
-     "games": "54:16",
-     "me": false
-    },
-    {
-     "rank": 2,
-     "name": "ASV Niederndorf (SG) III",
-     "played": 6,
-     "w": 6,
-     "d": 0,
-     "l": 0,
-     "points": "12:0",
-     "games": "50:10",
-     "me": false
-    },
-    {
-     "rank": 3,
-     "name": "SG Siemens Erlangen IV",
-     "played": 9,
-     "w": 5,
-     "d": 1,
-     "l": 3,
-     "points": "11:7",
-     "games": "45:45",
-     "me": false
-    },
-    {
-     "rank": 4,
-     "name": "ASC Boxdorf IV",
-     "played": 8,
-     "w": 5,
-     "d": 0,
-     "l": 3,
-     "points": "10:6",
-     "games": "49:31",
-     "me": false
-    },
-    {
-     "rank": 5,
-     "name": "CVJM Erlangen III",
-     "played": 6,
-     "w": 3,
-     "d": 0,
-     "l": 3,
-     "points": "6:6",
-     "games": "31:29",
-     "me": false
-    },
-    {
-     "rank": 6,
-     "name": "SG Siemens Erlangen III",
-     "played": 7,
-     "w": 3,
-     "d": 0,
-     "l": 4,
-     "points": "6:8",
-     "games": "37:33",
-     "me": false
-    },
-    {
-     "rank": 7,
-     "name": "SpVgg Erlangen VII",
-     "played": 8,
-     "w": 3,
-     "d": 0,
-     "l": 5,
-     "points": "6:10",
-     "games": "33:47",
-     "me": false
-    },
-    {
-     "rank": 8,
-     "name": "TB Johannis 1888 Nürnberg",
-     "played": 7,
-     "w": 2,
-     "d": 0,
-     "l": 5,
-     "points": "4:10",
-     "games": "29:41",
-     "me": true
-    },
-    {
-     "rank": 9,
-     "name": "FC Dechsendorf IV",
-     "played": 7,
-     "w": 1,
-     "d": 1,
-     "l": 5,
-     "points": "3:11",
-     "games": "22:48",
-     "me": false
-    },
-    {
-     "rank": 10,
-     "name": "TSV Frauenaurach III",
-     "played": 7,
-     "w": 0,
-     "d": 0,
-     "l": 7,
-     "points": "0:14",
-     "games": "10:60",
-     "me": false
-    }
-   ],
-   "image": null,
-   "next": null,
-   "error": "Tabelle nicht gefunden",
-   "updated": "2026-12-06T13:46:39+00:00",
-   "stale": true
-  },
-  {
-   "key": "tt2",
-   "title": "TB Johannis II",
-   "subtitle": "Bezirksklasse E Gr. 5 Süd",
-   "sport": "tt",
-   "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-E-Gruppe-5-Sued/gruppe/523781/tabelle/gesamt",
-   "rows": [
-    {
-     "rank": 1,
-     "name": "TSV Mühlhof 1903 III",
-     "played": 5,
-     "w": 5,
-     "d": 0,
-     "l": 0,
-     "points": "10:0",
-     "games": "44:6",
-     "me": false
-    },
-    {
-     "rank": 2,
-     "name": "TTC Wendelstein III",
-     "played": 5,
-     "w": 4,
-     "d": 0,
-     "l": 1,
-     "points": "8:2",
-     "games": "36:14",
-     "me": false
-    },
-    {
-     "rank": 3,
-     "name": "SpVgg Mögeldorf 2000 IV",
-     "played": 5,
-     "w": 2,
-     "d": 1,
-     "l": 2,
-     "points": "5:5",
-     "games": "26:24",
-     "me": false
-    },
-    {
-     "rank": 4,
-     "name": "TB Johannis 1888 Nürnberg II",
-     "played": 4,
-     "w": 1,
-     "d": 2,
-     "l": 1,
-     "points": "4:4",
-     "games": "18:22",
-     "me": true
-    },
-    {
-     "rank": 5,
-     "name": "TSV Nürnberg-Buch 1921 IV",
-     "played": 5,
-     "w": 1,
-     "d": 2,
-     "l": 2,
-     "points": "4:6",
-     "games": "21:29",
-     "me": false
-    },
-    {
-     "rank": 6,
-     "name": "SGV Nürnberg-Fürth 1883 IV",
-     "played": 5,
-     "w": 1,
-     "d": 1,
-     "l": 3,
-     "points": "3:7",
-     "games": "21:29",
-     "me": false
-    },
-    {
-     "rank": 7,
-     "name": "DJK Falke Nürnberg II",
-     "played": 5,
-     "w": 0,
-     "d": 0,
-     "l": 5,
-     "points": "0:10",
-     "games": "4:46",
-     "me": false
-    }
-   ],
-   "image": null,
-   "next": null,
-   "error": "Tabelle nicht gefunden",
-   "updated": "2026-12-06T13:46:39+00:00",
-   "stale": true
-  },
   {
    "key": "bfv",
    "title": "TB Johannis 1888 II",
@@ -411,7 +187,7 @@
     "friendly": true
    },
    "error": null,
-   "updated": "2026-12-06T14:33:45+00:00",
+   "updated": "2026-12-06T14:43:39+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -647,7 +423,7 @@
     "venue": "away"
    },
    "error": null,
-   "updated": "2026-12-06T14:33:45+00:00"
+   "updated": "2026-12-06T14:43:39+00:00"
   },
   {
    "key": "hull",
@@ -906,7 +682,7 @@
     "venue": "home"
    },
    "error": null,
-   "updated": "2026-12-06T14:33:45+00:00"
+   "updated": "2026-12-06T14:43:39+00:00"
   }
  ]
 }

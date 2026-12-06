@@ -1,0 +1,19 @@
+{
+ "run": "2026-12-06T14:43:39+00:00",
+ "pages": {
+  "bfv": {
+   "url": "https://www.bfv.de/ergebnisse/wettbewerb/-/0317T934FO00001QVS5489BUVSBBVPEU-G/tabellen",
+   "status": 200,
+   "title": "AK-Gr 7 N/F | Saison 26/27 | Tabellen | BFV",
+   "tables": 1,
+   "text": "SPIELPLUS INFOTHEK JETZT EINLOGGEN ERGEBNISSE & WETTBEWERBE NEUIGKEITEN SPIELBETRIEB & VERBANDSLEBEN AUSBILDUNG & FÖRDERUNG DER VERBAND Suche / Vereine AK-GR 7 N/F Herren SAISON 26/27 | MEISTERSCHAFTEN TEILEN ALS FAVORIT HINZUFÜGEN SPIELTAG TABELLEN TORJÄGER GESAMT HEIM AUSWÄRTS HINRUNDE RÜCKRUNDE KREUZTABELLE FAIRNESS 16. Spieltag 1. Spieltag 2. Spieltag 3. Spieltag 4. Spieltag 5. Spieltag 6. Spi"
+  },
+  "bfv_team": {
+   "url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU",
+   "status": 200,
+   "title": "TB St. Johannis 88 Nbg. 2 | BFV",
+   "tables": 1,
+   "text": "SPIELPLUS INFOTHEK JETZT EINLOGGEN ERGEBNISSE & WETTBEWERBE NEUIGKEITEN SPIELBETRIEB & VERBANDSLEBEN AUSBILDUNG & FÖRDERUNG DER VERBAND Suche / Vereine Als Favorit hinzufügen TB ST. JOHANNIS 88 NBG. 2 ZUM VEREINSPROFIL ZUR LIGA ALTERSKLASSE Herren BEZIRK Mittelfranken KREIS Nürnberg/Frankenhöhe LIGA AK-Gr 7 N/F TABELLENPLATZ 13 TORVERHÄLTNIS 18:48 VIDEO HOCHLADEN Um ein Video hochzuladen musst du "
+  }
+ }
+}
