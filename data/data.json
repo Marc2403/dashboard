@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:00:48+00:00",
+ "updated": "2026-12-07T03:45:57+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -187,7 +187,7 @@
     "friendly": true
    },
    "error": null,
-   "updated": "2026-12-06T22:00:48+00:00",
+   "updated": "2026-12-07T03:45:57+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -423,7 +423,7 @@
     "venue": "away"
    },
    "error": null,
-   "updated": "2026-12-06T22:00:48+00:00"
+   "updated": "2026-12-07T03:45:57+00:00"
   },
   {
    "key": "hull",
@@ -682,7 +682,7 @@
     "venue": "home"
    },
    "error": null,
-   "updated": "2026-12-06T22:00:48+00:00"
+   "updated": "2026-12-07T03:45:57+00:00"
   }
  ]
 }
