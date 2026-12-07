@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T09:32:51+00:00",
+ "updated": "2026-12-07T10:00:03+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1414,
@@ -155,9 +155,8 @@
     "opp": "TSV Nürnberg-Buch 1921 II",
     "venue": "away"
    },
-   "error": "myTischtennis verlangt eine Verifizierung",
-   "updated": "2026-12-06T22:00:04+00:00",
-   "stale": true
+   "error": null,
+   "updated": "2026-12-07T10:00:03+00:00"
   },
   {
    "key": "tt2",
@@ -253,7 +252,7 @@
     "venue": "home"
    },
    "error": null,
-   "updated": "2026-12-07T09:32:51+00:00"
+   "updated": "2026-12-07T10:00:03+00:00"
   }
  ]
 }
