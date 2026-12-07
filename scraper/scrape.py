@@ -13,6 +13,7 @@ import sys
 import traceback
 import urllib.request
 from datetime import datetime, timezone
+from html import unescape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
@@ -76,6 +77,16 @@ PRO_TABLES = [
         "url": "https://www.espn.com/soccer/standings/_/league/eng.1",
     },
 ]
+
+# Kicktipp-Runde: die Ranglisten sind ohne Login lesbar. Gespeichert wird nur dein
+# eigener Name, denn data/ ist oeffentlich. Von den anderen nur Platz und Punkte.
+KICKTIPP = {
+    "key": "kicktipp",
+    "title": "Kicktipp",
+    "subtitle": "In Gedenken an Fritz",
+    "url": "https://www.kicktipp.de/ingedenkenanfritz/gesamtuebersicht",
+    "player": "Gm",
+}
 # ---------------------------------------------------------------------------
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -89,10 +100,18 @@ def log(*a):
     print(*a, flush=True)
 
 
-def get_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+def get_text(url, accept="text/html"):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+        return r.read().decode("utf-8")
+
+
+def get_json(url):
+    return json.loads(get_text(url, "application/json"))
+
+
+def result(own, other):
+    return "S" if own > other else "N" if own < other else "U"
 
 
 def mark(rows, pattern):
@@ -366,8 +385,8 @@ def iso_local(d, mo, y, hh, mm):
     return "%04d-%02d-%02dT%02d:%02d:00" % (y, int(mo), int(d), int(hh), int(mm))
 
 
-def tt_next(ctx, cfg):
-    """Naechstes Spiel aus dem Gruppenspielplan von myTischtennis."""
+def tt_games(ctx, cfg):
+    """Gruppenspielplan von myTischtennis: {next, form, last}."""
     url = cfg["url"].split("/tabelle/")[0] + "/spielplan/gesamt"
     page = open_page(ctx, url, cfg["key"] + "_spielplan")
     tables = page.evaluate(JS_TABLES)
@@ -376,7 +395,7 @@ def tt_next(ctx, cfg):
         raise RuntimeError("myTischtennis verlangt eine Verifizierung")
     rx = re.compile(cfg["highlight"], re.I)
     now = datetime.now().strftime("%Y-%m-%dT%H:%M")
-    date = None
+    date, nxt, played = None, None, []
     for t in tables:
         for r in t["rows"]:
             cells = [re.sub(r"\s+", " ", c["t"] or "").strip() for c in r]
@@ -390,12 +409,24 @@ def tt_next(ctx, cfg):
                 continue
             home, away = cells[3], cells[4]
             when = iso_local(*date, *tm.groups())
-            if when[:16] < now or not (rx.search(home) or rx.search(away)):
+            if not (rx.search(home) or rx.search(away)):
                 continue
             me_home = bool(rx.search(home))
-            return {"date": when, "home": home, "away": away,
+            game = {"date": when, "home": home, "away": away,
                     "opp": away if me_home else home, "venue": "home" if me_home else "away"}
-    return None
+            score = re.match(r"(\d+)\s*:\s*(\d+)", cells[5]) if len(cells) > 5 else None
+            if score:
+                a, b = int(score.group(1)), int(score.group(2))
+                played.append(dict(game, score="%d:%d" % (a, b), res=result(a, b) if me_home else result(b, a)))
+            elif when[:16] >= now and (nxt is None or when < nxt["date"]):
+                nxt = game
+    return dict(form_of(played), next=nxt)
+
+
+def form_of(played):
+    """Letzte 5 Ergebnisse (aelteste zuerst) und das letzte Spiel."""
+    played = sorted(played, key=lambda g: g["date"])
+    return {"form": [g["res"] for g in played[-5:]], "last": played[-1] if played else None}
 
 
 BFV_GAME = re.compile(r"(\d{1,2}\.\d{1,2}\.\d{4})\s*/\s*(\d{1,2}:\d{2})\s*Uhr\s*\n\s*(.+?)\s*\n\s*-\s*:\s*-\s*\n\s*(.+?)\s*\n")
@@ -639,6 +670,87 @@ def espn_next(cfg):
         return None
 
 
+def espn_form(cfg):
+    d = get_json("https://site.api.espn.com/apis/site/v2/sports/soccer/%s/teams/%s/schedule"
+                 % (cfg["espn_league"], cfg["espn_team"]))
+    played = []
+    for ev in d.get("events", []):
+        comp = ev["competitions"][0]
+        if not comp["status"]["type"].get("completed"):
+            continue
+        side = {c["homeAway"]: c for c in comp["competitors"]}
+        if any("score" not in c for c in side.values()):   # z. B. abgesagt
+            continue
+        goals = {k: int(c["score"]["value"]) for k, c in side.items()}
+        me = "home" if str(side["home"]["team"]["id"]) == cfg["espn_team"] else "away"
+        other = "away" if me == "home" else "home"
+        played.append({"date": ev["date"], "opp": side[other]["team"].get("shortDisplayName"), "venue": me,
+                       "score": "%d:%d" % (goals["home"], goals["away"]), "res": result(goals[me], goals[other])})
+    return form_of(played)
+
+
+def table_form(rows, old):
+    """Form aus der Tabelle ableiten: genau ein Spiel mehr als beim letzten Abruf -> S, U oder N.
+
+    Fuer den BFV, dort gibt es keine einfach lesbaren Einzelergebnisse.
+    """
+    form = list(old.get("form") or [])
+    me = next((r for r in rows if r["me"]), None)
+    was = next((r for r in old.get("rows") or [] if r.get("me")), None)
+    if not me or not was or me["played"] == was["played"]:
+        return form
+    if me["played"] < was["played"]:   # neue Saison
+        return []
+    new = [c for k, c in (("w", "S"), ("d", "U"), ("l", "N")) for _ in range((me.get(k) or 0) - (was.get(k) or 0))]
+    # mehrere Spiele auf einmal: Reihenfolge unbekannt -> neu anfangen statt raten
+    return (form + new)[-5:] if len(new) == 1 else []
+
+
+def kicktipp(cfg):
+    """Rangliste, eigene Punkte der letzten Spieltage und die naechsten Tippfristen."""
+    from zoneinfo import ZoneInfo
+
+    def clean(s):
+        return unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+    page = get_text(cfg["url"])
+    rows, days, seen = [], [], False
+    for tr in re.findall(r'<tr[^>]*\bteilnehmer\d+.*?</tr>', page, re.S):
+        pos = re.search(r'<td class="position.*?</td>', tr, re.S)
+        name = re.search(r'<div class="mg_name">(.*?)</div>', tr, re.S)
+        pts = re.search(r'<td class="[^"]*\bpunkte\b[^"]*">(.*?)</td>', tr, re.S)
+        if not name or not pts:
+            continue
+        rank = re.search(r"\d+", clean(pos.group(0))) if pos else None
+        day = [(int(i), int(clean(v))) for i, v in
+               re.findall(r'<td class="spieltag [^>]*data-index="(\d+)">(.*?)</td>', tr, re.S) if clean(v).isdigit()]
+        me = clean(name.group(1)).lower() == cfg["player"].lower()
+        if me:
+            days, seen = day, True
+        rows.append({"rank": int(rank.group(0)) if rank else (rows[-1]["rank"] if rows else 1),
+                     "name": cfg["player"] if me else None, "points": int(clean(pts.group(1)).split(",")[0]),
+                     "last": day[-1][1] if day else None, "me": me})
+    if not seen:
+        raise RuntimeError("Tipper %s nicht in der Rangliste gefunden" % cfg["player"])
+
+    # Tippfristen: laufender und naechster Spieltag (2. Spalte im Spielplan)
+    now = datetime.now(ZoneInfo("Europe/Berlin")).strftime("%Y-%m-%dT%H:%M:%S")
+    base, current = cfg["url"].rsplit("/", 1)[0] + "/tippspielplan", days[-1][0] if days else 1
+    deadlines = []
+    for n in (current, current + 1):
+        if n > 34:
+            break
+        for tr in re.findall(r"<tr.*?</tr>", get_text("%s?spieltagIndex=%d" % (base, n)), re.S):
+            td = [clean(x) for x in re.findall(r"<td.*?</td>", tr, re.S)]
+            m = re.match(r"(\d+)\.(\d+)\.(\d+) (\d+):(\d+)", td[1]) if len(td) > 1 else None
+            if m:
+                d = {"date": iso_local(*m.groups()), "matchday": n}
+                if d["date"] > now and d not in deadlines:
+                    deadlines.append(d)
+    deadlines.sort(key=lambda d: d["date"])
+    return {"rows": rows, "days": [{"matchday": n, "points": p} for n, p in days[-5:]], "deadlines": deadlines}
+
+
 # ---------------------------------------------------------------------------
 def load_json(path):
     try:
@@ -673,7 +785,7 @@ def main(parts):
     def entry(cfg, sport):
         return {"key": cfg["key"], "title": cfg["title"], "subtitle": cfg["subtitle"],
                 "sport": sport, "url": cfg["url"], "rows": [], "image": None,
-                "next": None, "error": None, "updated": now}
+                "next": None, "form": [], "last": None, "error": None, "updated": now}
 
     def keep_old(e, err):
         """Bei Fehler: alte Daten behalten und Fehler notieren."""
@@ -695,6 +807,17 @@ def main(parts):
             log("  naechstes Spiel Fehler:", ex)
             return (old_tables.get(e["key"]) or {}).get("next")
 
+    def get_games(e, fn, *args):
+        """Form, letztes (und evtl. naechstes) Spiel holen, bei Fehler das alte behalten."""
+        try:
+            g = fn(*args)
+            log("  Spiele:", g)
+        except Exception as ex:
+            log("  Spiele Fehler:", ex)
+            o = old_tables.get(e["key"]) or {}
+            g = {k: o[k] for k in ("next", "form", "last") if o.get(k)}
+        e.update(g)
+
     tt_tables, fb_tables, ttr = [], [], old.get("ttr")
 
     from playwright.sync_api import sync_playwright
@@ -715,7 +838,7 @@ def main(parts):
                              else "Tabelle nicht gefunden")
             except Exception as ex:
                 keep_old(e, str(ex)[:200])
-            e["next"] = get_next(e, tt_next, ctx, cfg)
+            get_games(e, tt_games, ctx, cfg)
             if cfg["key"] == MY_TEAM:
                 log("TTR und Gegner:", PLAYER)
                 try:
@@ -754,6 +877,7 @@ def main(parts):
         if team_url:
             e["team_url"] = team_url
             e["next"] = get_next(e, bfv_next, ctx, team_url, BFV_TABLE)
+        e["form"] = table_form(e["rows"], old_tables.get("bfv") or {})
         fb_tables.append(e)
         browser.close()
 
@@ -774,8 +898,19 @@ def main(parts):
             e["rows"] = mark(rows, cfg["highlight"])
         else:
             keep_old(e, "Tabelle nicht erreichbar")
+        get_games(e, espn_form, cfg)
         e["next"] = espn_next(cfg)
         fb_tables.append(e)
+
+    log("Kicktipp:", KICKTIPP["subtitle"])
+    e = entry(KICKTIPP, "tipp")
+    try:
+        e.update(kicktipp(KICKTIPP))
+    except Exception as ex:
+        keep_old(e, str(ex)[:200])
+        o = old_tables.get("kicktipp") or {}
+        e.update(days=o.get("days", []), deadlines=o.get("deadlines", []))
+    fb_tables.append(e)
 
     write(parts, now, ttr, tt_tables, fb_tables)
 

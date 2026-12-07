@@ -20,11 +20,11 @@
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
     font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-tap-highlight-color: transparent; }
-  body { padding: 13px 14px; overflow: hidden; transition: opacity 1s; }
+  body { padding: 13px 14px 24px; overflow: hidden; transition: opacity 1s; }
   body.night { opacity: .35; }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr); gap: 12px; max-height: calc(100vh - 26px); align-items: start; }
-  /* linke Spalte genau so hoch wie die höchste Tabellen-Spalte -> Fotos enden auf Höhe der Tabellen */
-  #col-left { align-self: stretch; height: 0; min-height: 100%; }
+  /* links Uhr/Wetter/Fotos, Mitte To-do über die volle Höhe, rechts die Vereins-Kacheln */
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr); gap: 12px; height: calc(100vh - 37px); }
+  #col-clubs { align-self: start; }
   .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 11px 16px; min-height: 0; }
   .card.grow { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
@@ -63,7 +63,8 @@
   .ttrbar .q { font-size: 13px; color: var(--muted); }
 
   /* Fotos */
-  .card.photos { position: relative; padding: 0; flex: 1.8; }
+  .card.photos { position: relative; padding: 0; }
+  #ttr:empty { display: none; }
   /* Foto füllt die Kachel; der Ausschnitt wird per JS auf die Gesichter gelegt (object-position) */
   .photos .slot { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0; transition: opacity 1.5s; overflow: hidden; }
   .photos .slot.on { opacity: 1; }
@@ -71,6 +72,28 @@
   .photos .empty { padding: 14px 16px; position: relative; }
   .phmsg { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(0,0,0,.7); color: var(--text);
     font-size: 13px; padding: 7px 10px; border-radius: 8px; display: none; z-index: 2; }
+
+  /* Vereins-Kacheln */
+  .club { padding: calc(9px * var(--f)) 14px; }
+  .ctop { display: flex; align-items: center; gap: 12px; }
+  .ctop img { width: calc(46px * var(--f)); height: calc(46px * var(--f)); object-fit: contain; flex: none; }
+  .cmid { flex: 1; min-width: 0; }
+  .cname { font-size: calc(16px * var(--f)); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .form { display: flex; gap: 4px; margin-top: 4px; height: calc(18px * var(--f)); align-items: center; font-size: calc(12px * var(--f)); color: var(--muted); }
+  .form span { min-width: calc(18px * var(--f)); height: calc(18px * var(--f)); padding: 0 3px; border-radius: 5px; font-size: calc(11px * var(--f)); font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; background: var(--line); color: #c3cad5; font-variant-numeric: tabular-nums; }
+  .form .S { background: rgba(67,196,122,.22); color: #6fdc9c; } .form .N { background: rgba(255,107,107,.2); color: #ff8f8f; }
+  .cpos { text-align: right; flex: none; }
+  .cpos b { display: block; font-size: calc(28px * var(--f)); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+  .cpos small { font-size: calc(12px * var(--f)); color: var(--muted); }
+  .strip { display: flex; align-items: center; gap: 8px; margin-top: calc(7px * var(--f)); padding: calc(5px * var(--f)) 9px; border-radius: 9px;
+    background: rgba(255,255,255,.045); font-size: calc(13px * var(--f)); white-space: nowrap; }
+  .strip .pill { font-size: calc(11px * var(--f)); color: var(--muted); background: var(--line); border-radius: 6px; padding: 2px 7px; flex: none; }
+  .strip .what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+  .strip .what b { color: var(--text); font-weight: 500; }
+  .strip .when { font-weight: 600; flex: none; font-variant-numeric: tabular-nums; }
+  .soon { color: var(--accent); }
+  .club .warn { font-size: 11px; }
 
   /* Tabellen */
   table { width: 100%; border-collapse: collapse; font-size: calc(14px * var(--f)); font-variant-numeric: tabular-nums; }
@@ -113,8 +136,7 @@
 
   @media (orientation: portrait), (max-width: 900px) {
     body { overflow: auto; }
-    .grid { grid-template-columns: 1fr; max-height: none; }
-    #col-left { height: auto; min-height: 0; }
+    .grid { grid-template-columns: 1fr; height: auto; }
     .card.grow { min-height: 320px; }
   }
 </style>
@@ -131,6 +153,16 @@
       <h2>Nürnberg <small id="wupd"></small></h2>
       <div class="empty">Wetter wird geladen …</div>
     </div>
+    <div class="card grow photos clickable" id="photos">
+      <div class="slot" id="ph0"><img alt=""></div>
+      <div class="slot" id="ph1"><img alt=""></div>
+      <div class="phmsg" id="phmsg"></div>
+      <div class="empty" id="phempty">Tippe unten rechts auf ⚙︎ → <b>Fotos hinzufügen</b>, dann laufen hier deine Bilder.</div>
+    </div>
+  </div>
+  <!-- Spalte 2: TTR und To-do -->
+  <div class="col">
+    <div id="ttr"></div>
     <div class="card grow" id="todo">
       <h2>To-do <small id="todosub"></small></h2>
       <ul class="todos" id="todolist"></ul>
@@ -139,17 +171,9 @@
         <button class="primary" id="addbtn">+</button>
       </div>
     </div>
-    <div class="card grow photos clickable" id="photos">
-      <div class="slot" id="ph0"><img alt=""></div>
-      <div class="slot" id="ph1"><img alt=""></div>
-      <div class="phmsg" id="phmsg"></div>
-      <div class="empty" id="phempty">Tippe unten rechts auf ⚙︎ → <b>Fotos hinzufügen</b>, dann laufen hier deine Bilder.</div>
-    </div>
   </div>
-  <!-- Spalte 2: Tischtennis -->
-  <div class="col" id="col-tt"></div>
-  <!-- Spalte 3: Fussball -->
-  <div class="col" id="col-fb"></div>
+  <!-- Spalte 3: Vereine -->
+  <div class="col" id="col-clubs"></div>
 </div>
 
 <div class="gear clickable" id="gear" title="Einstellungen">⚙︎</div>
@@ -226,14 +250,20 @@
   }
 
   /* ---------- Tabellen ---------- */
-  function excerpt(rows, size) {
-    var idx = -1;
-    for (var i = 0; i < rows.length; i++) if (rows[i].me) { idx = i; break; }
-    if (rows.length <= size) return rows;
-    var start = idx < 0 ? 0 : Math.max(0, Math.min(idx - Math.floor(size / 2), rows.length - size));
-    return rows.slice(start, start + size);
+  // Reihenfolge, Logo und kurzer Liga-Name der Kacheln
+  var CLUBS = [
+    ['tt1', 'tb-tischtennis', 'Bezirksklasse C'], ['tt2', 'tb-tischtennis', 'Bezirksklasse E'],
+    ['bfv', 'tb-fussball', 'A-Klasse 7'], ['fcn', 'fcn', '2. Liga'], ['hull', 'hull', 'Premier League'],
+    ['kicktipp', 'kicktipp', '']
+  ];
+  function tippTable(rows) {
+    return '<table><tr><th></th><th class="n">Tipper</th><th>Letzter Spieltag</th><th>Punkte</th></tr>' + rows.map(function (r) {
+      return '<tr' + (r.me ? ' class="me"' : '') + '><td class="r">' + esc(r.rank) + '</td><td class="n">' + esc(r.name || '–') +
+        '</td><td>' + esc(r.last) + '</td><td class="p">' + esc(r.points) + '</td></tr>';
+    }).join('') + '</table>';
   }
   function tableHtml(t, rows) {
+    if (t.sport === 'tipp') return tippTable(rows);
     var fb = t.sport === 'football';
     var h = '<table><tr><th></th><th class="n">Mannschaft</th><th>Sp</th>' +
       (fb ? '<th>S-U-N</th><th>Diff</th>' : '<th>S</th><th>U</th><th>N</th>') + '<th>Pkt</th></tr>';
@@ -255,14 +285,18 @@
     if (diff === 1) return '<span class="soon">Morgen</span>';
     return DAYS[d.getDay()].slice(0, 2) + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
   }
+  function hm(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function upcoming(n) {   // Anstoßzeit oder null, wenn das Spiel vorbei ist
+    var d = n && n.date ? new Date(n.date) : null;
+    return !d || isNaN(d) || d.getTime() < Date.now() - 3 * 3600000 ? null : d;
+  }
   function nextHtml(n) {
-    if (!n || !n.date) return '';
-    var d = new Date(n.date);
-    if (isNaN(d) || d.getTime() < Date.now() - 3 * 3600000) return '';   // Spiel ist vorbei
+    var d = upcoming(n);
+    if (!d) return '';
     var what = n.opp
       ? (n.venue === 'home' ? 'Heim gegen ' : 'Auswärts bei ') + '<b>' + esc(n.opp) + '</b>'
       : '<b>' + esc(n.home) + ' – ' + esc(n.away) + '</b>';
-    return '<div class="next">Nächstes Spiel: ' + dayLabel(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) +
+    return '<div class="next">Nächstes Spiel: ' + dayLabel(d) + ' ' + hm(d) +
       ' · ' + what + (n.friendly ? ' (Testspiel)' : '') + '</div>';
   }
   // Wahrscheinliche Gegner (Nr. 1 und 2) beim nächsten Spiel, mit Q-TTR und Abstand zu mir
@@ -281,22 +315,58 @@
     });
     return '<div class="opps">' + dayLabel(d) + ' ' + (o.venue === 'home' ? 'gegen ' : 'bei ') + esc(o.team) + ':<br>' + ps.join('') + '</div>';
   }
-  function card(t, size) {
+  function lastHtml(g) {
+    if (!g) return '';
+    return '<div class="next">Letztes Spiel: <b>' + esc(g.score) + '</b> ' + (g.venue === 'home' ? 'gegen ' : 'bei ') + '<b>' + esc(g.opp) + '</b></div>';
+  }
+  function stripHtml(pill, what, when) {
+    return '<div class="strip"><span class="pill">' + pill + '</span><span class="what">' + what + '</span>' +
+      (when ? '<span class="when">' + when + '</span>' : '') + '</div>';
+  }
+  function tile(t, icon, league) {
+    var me = null, form, strip, d, tipp = t.sport === 'tipp';
+    (t.rows || []).forEach(function (r) { if (r.me) me = r; });
+    if (tipp) {
+      var days = t.days || [], last = days[days.length - 1], dl = null;
+      (t.deadlines || []).forEach(function (x) { if (!dl && new Date(x.date) > new Date()) dl = x; });
+      league = me ? me.points + ' Punkte' : '';
+      form = days.map(function (x) { return '<span>' + esc(x.points) + '</span>'; }).join('');
+      var txt = last ? esc(last.matchday) + '. Spieltag: <b>' + esc(last.points) + ' Pkt</b>' : '';
+      d = dl && new Date(dl.date);
+      strip = d ? '<div class="strip"><span class="what">' + txt + '</span><span class="pill">Tippen bis</span><span class="when">' + dayLabel(d) + ' ' + hm(d) + '</span></div>'
+                : '<div class="strip"><span class="what">' + txt + '</span></div>';
+    } else {
+      form = (t.form || []).map(function (c) { return '<span class="' + esc(c) + '">' + esc(c) + '</span>'; }).join('');
+      // noch keine Einzelergebnisse: Bilanz der Saison zeigen
+      if (!form && me && me.w != null) form = me.w + ' S · ' + me.d + ' U · ' + me.l + ' N';
+      d = upcoming(t.next);
+      if (d) strip = stripHtml(t.next.friendly ? 'Test' : t.next.venue === 'home' ? 'Heim' : 'Auswärts',
+        (t.next.venue === 'home' ? 'gegen ' : 'bei ') + '<b>' + esc(t.next.opp || t.next.home + ' – ' + t.next.away) + '</b>', dayLabel(d) + ' ' + hm(d));
+      else if (t.last) strip = stripHtml('Zuletzt', (t.last.venue === 'home' ? 'gegen ' : 'bei ') + '<b>' + esc(t.last.opp) + '</b>', esc(t.last.score));
+      else strip = '<div class="strip"><span class="what">Kein Spiel angesetzt</span></div>';
+    }
+    return '<div class="card club clickable" data-key="' + esc(t.key) + '"><div class="ctop"><img src="icons/' + icon + '.png" alt="">' +
+      '<div class="cmid"><div class="cname">' + esc(t.title) + '</div><div class="form">' + form + '</div></div>' +
+      '<div class="cpos"><b>' + (me ? esc(me.rank) + '.' : '–') + '</b><small>' + esc(league) + '</small></div></div>' + strip +
+      (t.error ? '<div class="warn">' + (t.stale ? 'Stand ' + ago(t.updated) + ' – ' : '') + 'Aktualisierung fehlgeschlagen</div>' : '') + '</div>';
+  }
+  // ganze Tabelle (beim Antippen einer Kachel)
+  function card(t) {
     var cls = t.sport === 'tt' ? 'tt' : 'fb';
     var me = null;
     (t.rows || []).forEach(function (r) { if (r.me) me = r; });
     var body;
-    if (t.rows && t.rows.length) body = tableHtml(t, size ? excerpt(t.rows, size) : t.rows);
+    if (t.rows && t.rows.length) body = tableHtml(t, t.rows);
     else if (t.image) body = '<img class="tblimg" src="' + esc(t.image) + '?t=' + Date.now() + '" alt="Tabelle">';
     else body = '<div class="empty">Noch keine Tabelle – der Datensammler läuft alle 30 Minuten.</div>';
     var sub = me ? 'Platz ' + me.rank + ' · ' + esc(t.subtitle) : esc(t.subtitle);
     return '<div class="card ' + cls + ' clickable" data-key="' + esc(t.key) + '"><h2><span class="dot"></span>' + esc(t.title) +
-      '<small>' + sub + '</small></h2>' + body + nextHtml(t.next) +
+      '<small>' + sub + '</small></h2>' + body + nextHtml(t.next) + lastHtml(t.last) +
       (t.error ? '<div class="warn">' + (t.stale ? 'Stand ' + ago(t.updated) + ' – ' : '') + 'Aktualisierung fehlgeschlagen</div>' : '') + '</div>';
   }
   function render() {
     if (!data) return;
-    var tt = '', fb = '';
+    var tt = '', byKey = {};
     var r = data.ttr;
     if (r && (r.ttr || r.qttr)) {
       tt += '<div class="card ttrbar"><div class="ttrtop"><span class="dot" style="background:var(--accent)"></span>' +
@@ -304,33 +374,27 @@
         '<span class="lbl">' + (r.ttr ? 'TTR' : 'Q-TTR') + '</span><span class="big">' + esc(r.ttr || r.qttr) + '</span>' +
         (r.ttr && r.qttr ? '<span class="q">Q-TTR ' + esc(r.qttr) + '</span>' : '') + '</div>' + oppHtml(r) + '</div>';
     }
-    (data.tables || []).forEach(function (t) {
-      if (t.sport === 'tt') tt += card(t, 0);
-      else fb += card(t, t.key === 'bfv' ? 7 : 5);
-    });
-    $('col-tt').innerHTML = tt;
-    $('col-fb').innerHTML = fb;
+    (data.tables || []).forEach(function (t) { byKey[t.key] = t; });
+    $('ttr').innerHTML = tt;
+    $('col-clubs').innerHTML = CLUBS.map(function (c) { return byKey[c[0]] ? tile(byKey[c[0]], c[1], c[2]) : ''; }).join('');
     $('status').textContent = 'Fußball: ' + ago(data.updated) + (data.ttUpdated ? ' · Tischtennis: ' + ago(data.ttUpdated) : '');
     fit();
   }
 
   /* An die Bildschirmhöhe anpassen: Schrift und Zeilenabstand so groß wie möglich,
-     sodass die Tabellen-Spalten genau bis unten reichen. */
+     sodass die Vereins-Kacheln genau bis unten reichen. */
   function setScale(f) {
     var st = document.documentElement.style;
     st.setProperty('--f', f.toFixed(3));
     st.setProperty('--rp', Math.max(2, 3 + (f - 1) * 16).toFixed(1) + 'px');
   }
-  function colsHeight() {
-    return Math.max($('col-tt').getBoundingClientRect().height, $('col-fb').getBoundingClientRect().height);
-  }
   function fit() {
     if (window.matchMedia('(orientation: portrait), (max-width: 900px)').matches) { setScale(1); return; }
-    var avail = window.innerHeight - 26, lo = 0.8, hi = 1.5;
+    var avail = window.innerHeight - 37, lo = 0.8, hi = 2;
     for (var i = 0; i < 10; i++) {
       var mid = (lo + hi) / 2;
       setScale(mid);
-      if (colsHeight() <= avail) lo = mid; else hi = mid;
+      if ($('col-clubs').getBoundingClientRect().height <= avail) lo = mid; else hi = mid;
     }
     setScale(lo);
     document.querySelectorAll('.slot img').forEach(function (img) { if (img._p) placePhoto(img, img._p); });
@@ -637,7 +701,7 @@
     var t = null;
     (data && data.tables || []).forEach(function (x) { if (x.key === key) t = x; });
     if (!t) return;
-    showOverlay(card(t, 0).replace('clickable', '') +
+    showOverlay(card(t).replace('clickable', '') +
       '<p>Stand: ' + ago(t.updated) + (t.url ? ' · Quelle: ' + esc(t.url.replace(/^https?:\/\//, '').split('/')[0]) : '') +
       '</p><button id="closeov">Schließen</button>');
   }

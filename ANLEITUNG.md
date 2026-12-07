@@ -1,6 +1,6 @@
 # Marcs Tablet-Dashboard – Einrichtung
 
-Das Dashboard zeigt Uhrzeit, Datum, Wetter in Nürnberg, deinen TTR-Wert, die Tabellen von TB Johannis I und II (Tischtennis), TB Johannis 1888 II (Fußball), dem 1. FC Nürnberg und Hull City sowie deine Todoist-Aufgaben.
+Das Dashboard zeigt Uhrzeit, Datum, Wetter in Nürnberg, deinen TTR-Wert, deine Todoist-Aufgaben und je eine Kachel für TB Johannis I und II (Tischtennis), TB Johannis 1888 II (Fußball), den 1. FC Nürnberg, Hull City und deine Kicktipp-Runde.
 
 So funktioniert es: GitHub holt alle 30 Minuten kostenlos die Tabellen ab und speichert sie. Dein Tablet öffnet nur eine Webseite und lädt die neuen Daten automatisch nach. Wetter und To-dos lädt das Tablet direkt.
 
@@ -70,6 +70,9 @@ myTischtennis zeigt den GitHub-Servern eine „Bist du ein Mensch?“-Prüfung. 
 ## Gut zu wissen
 
 - **TTR:** Öffentlich zeigt myTischtennis nur den **Q-TTR**-Wert, der quartalsweise berechnet wird. Den tagesaktuellen TTR-Wert gibt es nur mit Login. Deshalb zeigt das Dashboard standardmäßig den Q-TTR an.
-- **Antippen** einer Tabelle zeigt sie komplett.
+- **Kacheln:** Logo, Tabellenplatz, die letzten 5 Ergebnisse (S/U/N, das neueste rechts) und das nächste Spiel. **Antippen** zeigt die ganze Tabelle.
+- **TB Johannis 1888 II (Fußball):** Hier steht zuerst die Saisonbilanz. Die S/U/N-Kästchen füllen sich mit jedem neuen Ligaspiel.
+- **Kicktipp:** Die Kästchen sind deine Punkte der letzten 5 Spieltage. Runde und Tippername stehen als `KICKTIPP` in `scraper/scrape.py`. Von den anderen Tippern werden nur Platz und Punkte gespeichert, weil das Repository öffentlich ist.
+- **Logos** liegen im Ordner `icons`. Reihenfolge und Logo jeder Kachel stehen als `CLUBS` in `index.html`.
 - **Anpassen:** Ganz oben in `scraper/scrape.py` stehen alle Links und Mannschaftsnamen. Nach der neuen Saison trägst du dort die neuen Tabellen-Links ein.
 - GitHub pausiert geplante Abläufe in Repositories ohne Aktivität für 60 Tage. Weil der Datensammler regelmäßig speichert, sollte das nicht passieren. Falls doch, klicke unter **Actions** auf *Enable workflow*.
