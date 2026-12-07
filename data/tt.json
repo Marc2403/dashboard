@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:00:02+00:00",
+ "updated": "2026-12-07T12:14:27+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1414,
@@ -155,8 +155,24 @@
     "opp": "TSV Nürnberg-Buch 1921 II",
     "venue": "away"
    },
+   "form": [
+    "N",
+    "N",
+    "S",
+    "N",
+    "S"
+   ],
+   "last": {
+    "date": "2026-12-02T20:00:00",
+    "home": "TB Johannis 1888 Nürnberg",
+    "away": "SpVgg Erlangen VII",
+    "opp": "SpVgg Erlangen VII",
+    "venue": "home",
+    "score": "6:4",
+    "res": "S"
+   },
    "error": null,
-   "updated": "2026-12-07T12:00:02+00:00"
+   "updated": "2026-12-07T12:14:27+00:00"
   },
   {
    "key": "tt2",
@@ -251,8 +267,23 @@
     "opp": "DJK Falke Nürnberg II",
     "venue": "home"
    },
+   "form": [
+    "N",
+    "U",
+    "S",
+    "U"
+   ],
+   "last": {
+    "date": "2026-10-23T19:00:00",
+    "home": "TB Johannis 1888 Nürnberg II",
+    "away": "TSV Nürnberg-Buch 1921 IV",
+    "opp": "TSV Nürnberg-Buch 1921 IV",
+    "venue": "home",
+    "score": "5:5",
+    "res": "U"
+   },
    "error": null,
-   "updated": "2026-12-07T12:00:02+00:00"
+   "updated": "2026-12-07T12:14:27+00:00"
   }
  ]
 }

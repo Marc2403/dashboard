@@ -1,5 +1,5 @@
 {
- "run": "2026-12-07T12:00:02+00:00",
+ "run": "2026-12-07T12:14:27+00:00",
  "pages": {
   "tt1": {
    "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/tabelle/gesamt",
@@ -19,7 +19,7 @@
    "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/mannschaftsmeldungen/rr",
    "status": 200,
    "title": "Meldungen | myTischtennis.de",
-   "tables": 0,
+   "tables": 1,
    "text": "Navigiert zu Meldungen | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Spielsystem: Bundessystem Hinweis zur Saison: FF - Bez.Mfr.N, Pokal "
   },
   "tt1_gegner": {
