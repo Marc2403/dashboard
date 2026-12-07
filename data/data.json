@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T03:45:57+00:00",
+ "updated": "2026-12-07T12:15:38+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -186,8 +186,10 @@
     "venue": "home",
     "friendly": true
    },
+   "form": [],
+   "last": null,
    "error": null,
-   "updated": "2026-12-07T03:45:57+00:00",
+   "updated": "2026-12-07T12:15:38+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -422,8 +424,22 @@
     "opp": "Magdeburg",
     "venue": "away"
    },
+   "form": [
+    "S",
+    "S",
+    "N",
+    "N",
+    "N"
+   ],
+   "last": {
+    "date": "2026-12-05T12:00Z",
+    "opp": "Bochum",
+    "venue": "home",
+    "score": "1:3",
+    "res": "N"
+   },
    "error": null,
-   "updated": "2026-12-07T03:45:57+00:00"
+   "updated": "2026-12-07T12:15:38+00:00"
   },
   {
    "key": "hull",
@@ -681,8 +697,134 @@
     "opp": "Spurs",
     "venue": "home"
    },
+   "form": [
+    "N",
+    "S",
+    "S",
+    "U",
+    "S"
+   ],
+   "last": {
+    "date": "2026-12-05T15:00Z",
+    "opp": "Bournemouth",
+    "venue": "away",
+    "score": "0:2",
+    "res": "S"
+   },
    "error": null,
-   "updated": "2026-12-07T03:45:57+00:00"
+   "updated": "2026-12-07T12:15:38+00:00"
+  },
+  {
+   "key": "kicktipp",
+   "title": "Kicktipp",
+   "subtitle": "In Gedenken an Fritz",
+   "sport": "tipp",
+   "url": "https://www.kicktipp.de/ingedenkenanfritz/gesamtuebersicht",
+   "rows": [
+    {
+     "rank": 1,
+     "name": null,
+     "points": 161,
+     "last": 14,
+     "me": false
+    },
+    {
+     "rank": 2,
+     "name": null,
+     "points": 155,
+     "last": 20,
+     "me": false
+    },
+    {
+     "rank": 3,
+     "name": "Gm",
+     "points": 153,
+     "last": 13,
+     "me": true
+    },
+    {
+     "rank": 4,
+     "name": null,
+     "points": 144,
+     "last": 11,
+     "me": false
+    },
+    {
+     "rank": 5,
+     "name": null,
+     "points": 142,
+     "last": 16,
+     "me": false
+    },
+    {
+     "rank": 6,
+     "name": null,
+     "points": 130,
+     "last": 8,
+     "me": false
+    },
+    {
+     "rank": 7,
+     "name": null,
+     "points": 118,
+     "last": 13,
+     "me": false
+    }
+   ],
+   "image": null,
+   "next": null,
+   "form": [],
+   "last": null,
+   "error": null,
+   "updated": "2026-12-07T12:15:38+00:00",
+   "days": [
+    {
+     "matchday": 8,
+     "points": 14
+    },
+    {
+     "matchday": 9,
+     "points": 29
+    },
+    {
+     "matchday": 10,
+     "points": 11
+    },
+    {
+     "matchday": 11,
+     "points": 10
+    },
+    {
+     "matchday": 12,
+     "points": 13
+    }
+   ],
+   "deadlines": [
+    {
+     "date": "2026-12-11T20:30:00",
+     "matchday": 13
+    },
+    {
+     "date": "2026-12-12T15:30:00",
+     "matchday": 13
+    },
+    {
+     "date": "2026-12-12T18:30:00",
+     "matchday": 13
+    },
+    {
+     "date": "2026-12-13T15:30:00",
+     "matchday": 13
+    },
+    {
+     "date": "2026-12-13T17:30:00",
+     "matchday": 13
+    },
+    {
+     "date": "2026-12-13T19:30:00",
+     "matchday": 13
+    }
+   ]
   }
  ]
 }
