@@ -1,33 +1,26 @@
 {
- "run": "2026-12-06T22:00:04+00:00",
+ "run": "2026-12-07T09:32:51+00:00",
  "pages": {
   "tt1": {
    "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/tabelle/gesamt",
-   "status": 200,
-   "title": "Tabelle | myTischtennis.de",
-   "tables": 2,
-   "text": "Navigiert zu Tabelle | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Spielsystem: Bundessystem Hinweis zur Saison: FF - Bez.Mfr.N, Pokal En"
+   "status": 429,
+   "title": "Verifizierung",
+   "tables": 0,
+   "text": "Gleich gehts weiter… Liebe/r myTT-User/in, sorry für die Unannehmlichkeiten, aber wir sind aktuell höheren oder ungewöhnlichen Zugriffsmustern auf unsere Seiten ausgesetzt. Daher möchten wir sicherstellen, dass du ein Mensch bist. Danke für dein Verständnis. Viele Grüße, das myTischtennis-Team Weiter Bei Problemen, sende uns eine Nachricht mit dieser Debug-ID: c36471d8-7954-4e33-88d2-eae255412213/"
   },
   "tt1_spielplan": {
    "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/spielplan/gesamt",
-   "status": 200,
-   "title": "Spielplan | myTischtennis.de",
-   "tables": 1,
-   "text": "Navigiert zu Spielplan | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Spielsystem: Bundessystem Hinweis zur Saison: FF - Bez.Mfr.N, Pokal "
+   "status": 429,
+   "title": "Verifizierung",
+   "tables": 0,
+   "text": "Gleich gehts weiter… Liebe/r myTT-User/in, sorry für die Unannehmlichkeiten, aber wir sind aktuell höheren oder ungewöhnlichen Zugriffsmustern auf unsere Seiten ausgesetzt. Daher möchten wir sicherstellen, dass du ein Mensch bist. Danke für dein Verständnis. Viele Grüße, das myTischtennis-Team Weiter Bei Problemen, sende uns eine Nachricht mit dieser Debug-ID: 503e404c-46e5-448a-8e4b-312ea1303e38/"
   },
   "tt1_meldung": {
-   "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/mannschaftsmeldungen/rr",
-   "status": 200,
-   "title": "Meldungen | myTischtennis.de",
-   "tables": 1,
-   "text": "Navigiert zu Meldungen | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Spielsystem: Bundessystem Hinweis zur Saison: FF - Bez.Mfr.N, Pokal "
-  },
-  "tt1_gegner": {
-   "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/mannschaft/3115590/TSV_N%C3%BCrnberg-Buch_1921_II/spielerbilanzen/gesamt",
-   "status": 200,
-   "title": "Spielerbilanzen | myTischtennis.de",
-   "tables": 2,
-   "text": "Navigiert zu Spielerbilanzen | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) TSV Nürnberg-Buch 1921 e.V. TSV Nürnberg-Buch 1921 II TSV Nürnberg-Buch 1921 e.V. Erwachsene II (4er) Erwachsene Bezirksklasse C Gruppe 4 West"
+   "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/mannschaftsmeldungen/vr",
+   "status": 429,
+   "title": "Verifizierung",
+   "tables": 0,
+   "text": "Gleich gehts weiter… Liebe/r myTT-User/in, sorry für die Unannehmlichkeiten, aber wir sind aktuell höheren oder ungewöhnlichen Zugriffsmustern auf unsere Seiten ausgesetzt. Daher möchten wir sicherstellen, dass du ein Mensch bist. Danke für dein Verständnis. Viele Grüße, das myTischtennis-Team Weiter Bei Problemen, sende uns eine Nachricht mit dieser Debug-ID: c40e4fdc-9111-4113-a301-71d6f1961b99/"
   },
   "tt2": {
    "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-E-Gruppe-5-Sued/gruppe/523781/tabelle/gesamt",
