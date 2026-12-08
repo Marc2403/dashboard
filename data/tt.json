@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T09:39:56+00:00",
+ "updated": "2026-12-08T10:00:06+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1414,
@@ -16,16 +16,17 @@
      "rang": "2.1",
      "name": "Thomas Fekl",
      "einsaetze": 7,
-     "qttr": 1428
+     "qttr": null
     },
     {
      "rang": "2.2",
      "name": "Roland Kramm",
      "einsaetze": 7,
-     "qttr": 1390
+     "qttr": null
     }
    ]
-  }
+  },
+  "stale": true
  },
  "tables": [
   {
@@ -171,7 +172,7 @@
     "res": "S"
    },
    "error": null,
-   "updated": "2026-12-08T09:39:56+00:00"
+   "updated": "2026-12-08T10:00:06+00:00"
   },
   {
    "key": "tt2",
@@ -282,7 +283,7 @@
     "res": "U"
    },
    "error": null,
-   "updated": "2026-12-08T09:39:56+00:00"
+   "updated": "2026-12-08T10:00:06+00:00"
   }
  ]
 }
