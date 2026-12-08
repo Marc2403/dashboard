@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T10:00:06+00:00",
+ "updated": "2026-12-08T12:00:02+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1414,
@@ -83,12 +83,12 @@
     {
      "rank": 5,
      "name": "CVJM Erlangen III",
-     "played": 6,
-     "w": 3,
+     "played": 7,
+     "w": 4,
      "d": 0,
      "l": 3,
-     "points": "6:6",
-     "games": "31:29",
+     "points": "8:6",
+     "games": "37:33",
      "me": false
     },
     {
@@ -127,12 +127,12 @@
     {
      "rank": 9,
      "name": "FC Dechsendorf IV",
-     "played": 7,
+     "played": 8,
      "w": 1,
      "d": 1,
-     "l": 5,
-     "points": "3:11",
-     "games": "22:48",
+     "l": 6,
+     "points": "3:13",
+     "games": "26:54",
      "me": false
     },
     {
@@ -172,7 +172,7 @@
     "res": "S"
    },
    "error": null,
-   "updated": "2026-12-08T10:00:06+00:00"
+   "updated": "2026-12-08T12:00:02+00:00"
   },
   {
    "key": "tt2",
@@ -283,7 +283,7 @@
     "res": "U"
    },
    "error": null,
-   "updated": "2026-12-08T10:00:06+00:00"
+   "updated": "2026-12-08T12:00:02+00:00"
   }
  ]
 }
