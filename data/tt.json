@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T14:00:02+00:00",
+ "updated": "2026-12-09T09:56:22+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1414,
@@ -7,20 +7,20 @@
   "portrait": "https://www.mytischtennis.de/click-tt/spieler/P94651014/spielerportrait",
   "updated": "2026-12-08T09:39:56+00:00",
   "opponents": {
-   "team": "TSV Nürnberg-Buch 1921 II",
-   "date": "2026-12-08T19:30:00",
-   "venue": "away",
+   "team": "CVJM Erlangen III",
+   "date": "2026-12-16T20:00:00",
+   "venue": "home",
    "played": 7,
    "players": [
     {
-     "rang": "2.1",
-     "name": "Thomas Fekl",
-     "einsaetze": 7,
+     "rang": "3.1",
+     "name": "Andreas Ruppert",
+     "einsaetze": 6,
      "qttr": null
     },
     {
-     "rang": "2.2",
-     "name": "Roland Kramm",
+     "rang": "3.2",
+     "name": "Peter Dobenecker",
      "einsaetze": 7,
      "qttr": null
     }
@@ -39,12 +39,12 @@
     {
      "rank": 1,
      "name": "TSV Nürnberg-Buch 1921 II",
-     "played": 7,
-     "w": 7,
+     "played": 8,
+     "w": 8,
      "d": 0,
      "l": 0,
-     "points": "14:0",
-     "games": "54:16",
+     "points": "16:0",
+     "games": "60:20",
      "me": false
     },
     {
@@ -116,12 +116,12 @@
     {
      "rank": 8,
      "name": "TB Johannis 1888 Nürnberg",
-     "played": 7,
+     "played": 8,
      "w": 2,
      "d": 0,
-     "l": 5,
-     "points": "4:10",
-     "games": "29:41",
+     "l": 6,
+     "points": "4:12",
+     "games": "33:47",
      "me": true
     },
     {
@@ -149,30 +149,30 @@
    ],
    "image": null,
    "next": {
+    "date": "2026-12-16T20:00:00",
+    "home": "TB Johannis 1888 Nürnberg",
+    "away": "CVJM Erlangen III",
+    "opp": "CVJM Erlangen III",
+    "venue": "home"
+   },
+   "form": [
+    "N",
+    "S",
+    "N",
+    "S",
+    "N"
+   ],
+   "last": {
     "date": "2026-12-08T19:30:00",
     "home": "TSV Nürnberg-Buch 1921 II",
     "away": "TB Johannis 1888 Nürnberg",
     "opp": "TSV Nürnberg-Buch 1921 II",
-    "venue": "away"
-   },
-   "form": [
-    "N",
-    "N",
-    "S",
-    "N",
-    "S"
-   ],
-   "last": {
-    "date": "2026-12-02T20:00:00",
-    "home": "TB Johannis 1888 Nürnberg",
-    "away": "SpVgg Erlangen VII",
-    "opp": "SpVgg Erlangen VII",
-    "venue": "home",
+    "venue": "away",
     "score": "6:4",
-    "res": "S"
+    "res": "N"
    },
    "error": null,
-   "updated": "2026-12-08T14:00:02+00:00"
+   "updated": "2026-12-09T09:56:22+00:00"
   },
   {
    "key": "tt2",
@@ -283,7 +283,7 @@
     "res": "U"
    },
    "error": null,
-   "updated": "2026-12-08T14:00:02+00:00"
+   "updated": "2026-12-09T09:56:22+00:00"
   }
  ]
 }
