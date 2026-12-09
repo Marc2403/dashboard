@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T01:45:06+00:00",
+ "updated": "2026-12-09T14:32:35+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -189,7 +189,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-09T01:45:06+00:00",
+   "updated": "2026-12-09T14:32:35+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -439,7 +439,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-09T01:45:06+00:00"
+   "updated": "2026-12-09T14:32:35+00:00"
   },
   {
    "key": "hull",
@@ -712,7 +712,7 @@
     "res": "S"
    },
    "error": null,
-   "updated": "2026-12-09T01:45:06+00:00"
+   "updated": "2026-12-09T14:32:35+00:00"
   },
   {
    "key": "kicktipp",
@@ -776,7 +776,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-09T01:45:06+00:00",
+   "updated": "2026-12-09T14:32:35+00:00",
    "days": [
     {
      "matchday": 8,
