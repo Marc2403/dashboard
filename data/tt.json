@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T09:56:22+00:00",
+ "updated": "2026-12-09T09:58:25+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1414,
   "ttr": null,
   "portrait": "https://www.mytischtennis.de/click-tt/spieler/P94651014/spielerportrait",
-  "updated": "2026-12-08T09:39:56+00:00",
+  "updated": "2026-12-09T09:58:25+00:00",
   "opponents": {
    "team": "CVJM Erlangen III",
    "date": "2026-12-16T20:00:00",
@@ -16,17 +16,16 @@
      "rang": "3.1",
      "name": "Andreas Ruppert",
      "einsaetze": 6,
-     "qttr": null
+     "qttr": 1373
     },
     {
      "rang": "3.2",
      "name": "Peter Dobenecker",
      "einsaetze": 7,
-     "qttr": null
+     "qttr": 1387
     }
    ]
-  },
-  "stale": true
+  }
  },
  "tables": [
   {
@@ -172,7 +171,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-09T09:56:22+00:00"
+   "updated": "2026-12-09T09:58:25+00:00"
   },
   {
    "key": "tt2",
@@ -283,7 +282,7 @@
     "res": "U"
    },
    "error": null,
-   "updated": "2026-12-09T09:56:22+00:00"
+   "updated": "2026-12-09T09:58:25+00:00"
   }
  ]
 }
