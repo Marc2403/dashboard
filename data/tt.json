@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T14:00:05+00:00",
+ "updated": "2026-12-09T23:34:44+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1414,
@@ -50,12 +50,12 @@
     {
      "rank": 2,
      "name": "ASV Niederndorf (SG) III",
-     "played": 6,
-     "w": 6,
+     "played": 7,
+     "w": 7,
      "d": 0,
      "l": 0,
-     "points": "12:0",
-     "games": "50:10",
+     "points": "14:0",
+     "games": "58:12",
      "me": false
     },
     {
@@ -138,12 +138,12 @@
     {
      "rank": 10,
      "name": "TSV Frauenaurach III",
-     "played": 7,
+     "played": 8,
      "w": 0,
      "d": 0,
-     "l": 7,
-     "points": "0:14",
-     "games": "10:60",
+     "l": 8,
+     "points": "0:16",
+     "games": "12:68",
      "me": false
     }
    ],
@@ -172,7 +172,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-09T14:00:05+00:00"
+   "updated": "2026-12-09T23:34:44+00:00"
   },
   {
    "key": "tt2",
@@ -205,6 +205,17 @@
     },
     {
      "rank": 3,
+     "name": "TB Johannis 1888 Nürnberg II",
+     "played": 5,
+     "w": 2,
+     "d": 2,
+     "l": 1,
+     "points": "6:4",
+     "games": "26:24",
+     "me": true
+    },
+    {
+     "rank": 4,
      "name": "SpVgg Mögeldorf 2000 IV",
      "played": 5,
      "w": 2,
@@ -213,17 +224,6 @@
      "points": "5:5",
      "games": "26:24",
      "me": false
-    },
-    {
-     "rank": 4,
-     "name": "TB Johannis 1888 Nürnberg II",
-     "played": 4,
-     "w": 1,
-     "d": 2,
-     "l": 1,
-     "points": "4:4",
-     "games": "18:22",
-     "me": true
     },
     {
      "rank": 5,
@@ -250,40 +250,41 @@
     {
      "rank": 7,
      "name": "DJK Falke Nürnberg II",
-     "played": 5,
+     "played": 6,
      "w": 0,
      "d": 0,
-     "l": 5,
-     "points": "0:10",
-     "games": "4:46",
+     "l": 6,
+     "points": "0:12",
+     "games": "6:54",
      "me": false
     }
    ],
    "image": null,
    "next": {
-    "date": "2026-12-09T20:00:00",
-    "home": "TB Johannis 1888 Nürnberg II",
-    "away": "DJK Falke Nürnberg II",
-    "opp": "DJK Falke Nürnberg II",
-    "venue": "home"
+    "date": "2026-12-11T20:00:00",
+    "home": "TSV Mühlhof 1903 III",
+    "away": "TB Johannis 1888 Nürnberg II",
+    "opp": "TSV Mühlhof 1903 III",
+    "venue": "away"
    },
    "form": [
     "N",
     "U",
     "S",
-    "U"
+    "U",
+    "S"
    ],
    "last": {
-    "date": "2026-10-23T19:00:00",
+    "date": "2026-12-09T20:00:00",
     "home": "TB Johannis 1888 Nürnberg II",
-    "away": "TSV Nürnberg-Buch 1921 IV",
-    "opp": "TSV Nürnberg-Buch 1921 IV",
+    "away": "DJK Falke Nürnberg II",
+    "opp": "DJK Falke Nürnberg II",
     "venue": "home",
-    "score": "5:5",
-    "res": "U"
+    "score": "8:2",
+    "res": "S"
    },
    "error": null,
-   "updated": "2026-12-09T14:00:05+00:00"
+   "updated": "2026-12-09T23:34:44+00:00"
   }
  ]
 }
