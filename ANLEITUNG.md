@@ -40,7 +40,7 @@ Wenn eine Tabelle leer bleibt oder **Aktualisierung fehlgeschlagen** anzeigt: Ö
 2. Tippe auf **⋮ → Zum Startbildschirm hinzufügen**. Vom Startbildschirm aus öffnet sich das Dashboard im Vollbild.
 3. Damit das Display anbleibt: Unter **Einstellungen → Entwickleroptionen** die Option **Wach bleiben** einschalten. Sie wirkt, solange das Tablet lädt. Die Entwickleroptionen schaltest du frei, indem du unter *Über das Tablet* 7× auf die *Build-Nummer* tippst.
    Alternativ geht es mit der App **Fully Kiosk Browser**. Sie hält das Display an und startet das Dashboard automatisch.
-4. Zwischen 23 und 6 Uhr dunkelt sich das Dashboard selbst ab.
+4. Zwischen 23 und 8 Uhr läuft das Universum (`media/universum.html`) im Vollbild, und der Bildschirm bleibt an. Morgens musst du das Tablet also nicht wieder einschalten. Ein Tipp blendet das Universum für 10 Minuten aus (`UNIVERSE_PAUSE_MINUTES` in `index.html`); die Uhrzeiten stehen als `NIGHT_FROM` und `NIGHT_TO` in `index.html`.
 
 ## 6. To-do-Liste mit dem Handy verbinden (Todoist)
 
@@ -69,6 +69,7 @@ myTischtennis zeigt den GitHub-Servern eine „Bist du ein Mensch?“-Prüfung. 
 
 ## Gut zu wissen
 
+- **Vulkan:** Ein Tipp auf die Wetter-Kachel startet das Vulkan-Video (`media/vulkan.mp4`), ein weiterer Tipp schließt es. Nach 10 Minuten schließt es sich von selbst (`VULKAN_MINUTES` in `index.html`).
 - **TTR:** Öffentlich zeigt myTischtennis nur den **Q-TTR**-Wert, der quartalsweise berechnet wird. Den tagesaktuellen TTR-Wert gibt es nur mit Login. Deshalb zeigt das Dashboard standardmäßig den Q-TTR an.
 - **Kacheln:** Logo, Tabellenplatz, die letzten 5 Ergebnisse (S/U/N, das neueste rechts) und das nächste Spiel. **Antippen** zeigt die ganze Tabelle.
 - **TB Johannis 1888 II (Fußball):** Hier steht zuerst die Saisonbilanz. Die S/U/N-Kästchen füllen sich mit jedem neuen Ligaspiel.

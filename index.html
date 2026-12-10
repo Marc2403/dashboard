@@ -134,6 +134,17 @@
   .overlay p { color: var(--muted); font-size: 14px; line-height: 1.45; }
   .clickable { cursor: pointer; }
 
+  /* Vulkan-Video (Tipp aufs Wetter) */
+  #vulkan { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; display: none; z-index: 20; }
+  #vulkan.show { display: block; }
+  #vulkan video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #vulkan div { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  /* Universum (nachts von NIGHT_FROM bis NIGHT_TO) */
+  #universum { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; display: none; z-index: 30; }
+  #universum.show { display: block; }
+  #universum iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
+
   @media (orientation: portrait), (max-width: 900px) {
     body { overflow: auto; }
     .grid { grid-template-columns: 1fr; height: auto; }
@@ -149,7 +160,7 @@
       <div class="clock" id="clock">--:--</div>
       <div class="date" id="date"></div>
     </div>
-    <div class="card" id="weather">
+    <div class="card clickable" id="weather">
       <h2>Nürnberg <small id="wupd"></small></h2>
       <div class="empty">Wetter wird geladen …</div>
     </div>
@@ -179,6 +190,9 @@
 <div class="gear clickable" id="gear" title="Einstellungen">⚙︎</div>
 <div class="status" id="status"></div>
 
+<div class="clickable" id="vulkan"><div id="vulkanmsg"></div></div>
+<div class="clickable" id="universum"></div>
+
 <div class="overlay" id="overlay"><div class="card" id="overlaybody"></div></div>
 
 <script>
@@ -186,7 +200,7 @@
   'use strict';
   var DATA_URL = 'data/data.json', TT_URL = 'data/tt.json';
   var LAT = 49.4521, LON = 11.0767;          // Nürnberg
-  var NIGHT_FROM = 23, NIGHT_TO = 6;          // Bildschirm nachts abdunkeln
+  var NIGHT_FROM = 23, NIGHT_TO = 8;          // nachts läuft das Universum, der Bildschirm bleibt an
   var data = null;
 
   function $(id) { return document.getElementById(id); }
@@ -211,8 +225,9 @@
     var d = new Date();
     $('clock').innerHTML = pad(d.getHours()) + ':' + pad(d.getMinutes()) + '<span>' + pad(d.getSeconds()) + '</span>';
     $('date').textContent = DAYS[d.getDay()] + ', ' + d.getDate() + '. ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
-    var h = d.getHours();
-    document.body.classList.toggle('night', h >= NIGHT_FROM || h < NIGHT_TO);
+    universe();
+    // abgedunkelt nur, wenn nachts das Universum weggetippt wurde
+    document.body.classList.toggle('night', isNight() && !$('universum').classList.contains('show'));
   }
 
   /* ---------- Wetter (Open-Meteo, ohne Schlüssel) ---------- */
@@ -716,8 +731,51 @@
       '<input type="file" id="photoinp" accept="image/*" multiple style="display:none">' +
       '<button class="primary" id="addphotos">Fotos hinzufügen</button> ' +
       (photoUrls.length ? '<button id="clearphotos">Alle Fotos entfernen</button>' : '') +
-      '<p>Bildschirm: tagsüber hält das Dashboard ihn an, ab ' + NIGHT_FROM + ' Uhr geht er aus. Morgens einfach antippen bzw. die Ein-Taste drücken.</p>' +
+      '<p>Bildschirm: bleibt immer an. Von ' + NIGHT_FROM + ' bis ' + NIGHT_TO + ' Uhr läuft das Universum; ein Tipp blendet es für ' + UNIVERSE_PAUSE_MINUTES + ' Minuten aus.</p>' +
       '<button id="reloadbtn">Seite neu laden</button> <button id="closeov">Schließen</button>');
+  }
+
+  /* ---------- Vulkan: Tipp aufs Wetter startet das Video, Tipp aufs Video schließt es ---------- */
+  var VULKAN_MINUTES = 10;                    // danach kommt das Dashboard von selbst zurück
+  var vulkanTimer = null;
+  function showVulkan() {
+    var box = $('vulkan'), v = document.createElement('video'), msg = $('vulkanmsg');
+    hideVulkan();
+    function failed() { if (v.parentNode) msg.textContent = 'Video nicht erreichbar. Tippen zum Schließen.'; }
+    msg.textContent = 'Vulkan wird geladen …';
+    v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    v.addEventListener('playing', function () { msg.textContent = ''; });
+    v.addEventListener('error', failed);
+    v.src = 'media/vulkan.mp4';
+    box.insertBefore(v, msg);
+    box.classList.add('show');
+    var p = v.play();
+    if (p && p.catch) p.catch(failed);
+    vulkanTimer = setTimeout(hideVulkan, VULKAN_MINUTES * 60 * 1000);
+  }
+  function hideVulkan() {   // Video ganz entfernen, damit es im Hintergrund nichts verbraucht
+    var v = $('vulkan').querySelector('video');
+    clearTimeout(vulkanTimer);
+    $('vulkan').classList.remove('show');
+    if (v) { v.parentNode.removeChild(v); v.pause(); v.removeAttribute('src'); v.load(); }
+  }
+
+  /* ---------- Universum: nachts von NIGHT_FROM bis NIGHT_TO statt des Dashboards ---------- */
+  var UNIVERSE_PAUSE_MINUTES = 10;            // so lange bleibt es nach einem Tipp weg
+  var universePausedUntil = 0;
+  function universe() {
+    var box = $('universum'), on = isNight() && Date.now() >= universePausedUntil;
+    if (on === box.classList.contains('show')) return;
+    if (on) {
+      hideVulkan(); hideOverlay();
+      var f = document.createElement('iframe');
+      f.src = 'media/universum.html';
+      box.appendChild(f);
+      box.classList.add('show');
+    } else {   // iframe ganz entfernen, damit tagsüber nichts im Hintergrund rechnet
+      box.classList.remove('show');
+      box.innerHTML = '';
+    }
   }
 
   document.addEventListener('click', function (e) {
@@ -726,6 +784,9 @@
     if (el && el.id === 'overlay') { hideOverlay(); return; }
     while (el && el !== document.body) {
       if (el.id === 'overlay') return;
+      if (el.id === 'universum') { universePausedUntil = Date.now() + UNIVERSE_PAUSE_MINUTES * 60 * 1000; universe(); tick(); return; }
+      if (el.id === 'vulkan') { hideVulkan(); return; }
+      if (el.id === 'weather') { showVulkan(); return; }
       if (el.id === 'gear') { showSettings(); return; }
       if (el.id === 'closeov') { hideOverlay(); return; }
       if (el.id === 'savetoken') { store('todoist_token', $('tokeninp').value.trim() || null); hideOverlay(); loadTodos(); return; }
@@ -744,15 +805,11 @@
     if (e.target && e.target.id === 'photoinp' && e.target.files.length) addPhotos(e.target.files);
   });
 
-  /* ---------- Bildschirm: tagsüber an, nachts darf er ausgehen ---------- */
-  // Tagsüber hält die Seite den Bildschirm wach. Ab NIGHT_FROM gibt sie ihn frei,
-  // dann schaltet das Tablet nach seiner normalen Bildschirm-Zeit (z. B. 1 Min.) ab.
+  /* ---------- Bildschirm: bleibt rund um die Uhr an (nachts läuft das Universum) ---------- */
   var lock = null;
   function isNight() { var h = new Date().getHours(); return h >= NIGHT_FROM || h < NIGHT_TO; }
   function wake() {
-    if (!navigator.wakeLock || document.hidden) return;
-    if (isNight()) { if (lock) { lock.release(); lock = null; } return; }
-    if (lock) return;
+    if (!navigator.wakeLock || document.hidden || lock) return;
     navigator.wakeLock.request('screen').then(function (l) {
       lock = l; l.addEventListener('release', function () { lock = null; });
     }).catch(function () {});
@@ -777,7 +834,7 @@
   loadWeather(); setInterval(loadWeather, 15 * 60 * 1000);
   loadTodos(); setInterval(loadTodos, 60 * 1000);
   loadPhotos();
-  setInterval(function () { if (!$('overlay').classList.contains('show')) location.reload(); }, 6 * 60 * 60 * 1000);
+  setInterval(function () { if (!$('overlay').classList.contains('show') && !$('vulkan').classList.contains('show')) location.reload(); }, 6 * 60 * 60 * 1000);
 })();
 </script>
 </body>

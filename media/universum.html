@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universum</title>
+<meta name="claude:search" content="Ein ruhiger Sternenhimmel aus der Sicht eines Astronauten, in Echtzeit per WebGL berechnet. Unzählige scharfe Sterne in echten Farben und das Band der Milchstraße mit Sternwolken und dunklen Staubbahnen gleiten langsam durchs Bild. Ein entspannter Weltraum-Bildschirmschoner bzw. Nachtbildschirm.">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+#m{position:fixed;left:0;right:0;bottom:20px;text-align:center;color:#555;font:14px sans-serif}
+</style></head>
+<body><canvas id="c"></canvas><div id="m"></div>
+<script>
+/*
+  Universum: ein ruhiger Sternenhimmel aus der Sicht eines Astronauten, in Echtzeit auf der Grafikkarte.
+
+  - Sterne: 120 000 Sterne mit realistischer Helligkeitsverteilung (viele schwache, wenige helle), Farben aus
+    der Schwarzkörper-Temperatur, gehäuft entlang der Milchstraße. Im All funkeln Sterne nicht: sie sind
+    ruhige, scharfe Punkte, die hellsten mit sanftem Schein.
+  - Milchstraße: helles Band mit körnigen Sternwolken, dickerem und wärmerem Zentrum, dunklen Staubbahnen,
+    die das Licht rötlich färben, und vereinzelten rosa Gasnebeln. Dazu die zwei Magellanschen Wolken und
+    der Andromedanebel als kleine Lichtflecken.
+  - Bewegung: Man treibt schwerelos und dreht sich ganz langsam, der Himmel gleitet sanft durchs Bild.
+  - Bild: HDR, leichter Bloom, farbtreue arcsinh-Streckung wie bei echten Astrofotos, leichtes Korn.
+
+  URL-Parameter: ?fps=30 (Bilder pro Sekunde), ?exp=1 (Helligkeit), ?speed=1 (Drehgeschwindigkeit),
+  ?px=1600000 (max. Pixel), ?still&t=100 (ruhendes Bild zur Zeit t in Sekunden, zum Testen).
+*/
+'use strict';
+const Q = new URLSearchParams(location.search);
+const STILL = Q.has('still');
+const FPS = +Q.get('fps') || 30;
+const MAXPX = +Q.get('px') || 1.6e6;
+const EXPO = +Q.get('exp') || 1;
+const SPEED = +Q.get('speed') || 1;
+const cv = document.getElementById('c');
+const msg = t => document.getElementById('m').textContent = t;
+const gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, preserveDrawingBuffer: STILL, powerPreference: 'high-performance' });
+if (!gl) { msg('WebGL 2 wird hier nicht unterstützt.'); throw 0; }
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => location.reload(), 3000); });
+const FMT = gl.getExtension('EXT_color_buffer_float') ? [gl.RGBA16F, gl.HALF_FLOAT] : [gl.RGBA8, gl.UNSIGNED_BYTE];
+
+/* ---------- Zufall mit festem Startwert ---------- */
+let seed = 5;
+function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+function gauss() { return Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(6.2831853 * rnd()); }
+function nrm(v) { const l = Math.hypot(...v); return v.map(x => x / l); }
+function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+
+/* ---------- Kachelbares 3D-Gradientenrauschen (64³), zwei Oktaven eingebacken ---------- */
+function noiseTexture() {
+  const S = 64, out = new Uint8Array(S * S * S);
+  function grid(G) { const g = new Float32Array(G * G * G * 3); for (let i = 0; i < g.length; i += 3) { const z = rnd() * 2 - 1, a = rnd() * 6.2831853, r = Math.sqrt(1 - z * z); g[i] = r * Math.cos(a); g[i + 1] = r * Math.sin(a); g[i + 2] = z; } return g; }
+  function perlin(G, g, x, y, z) {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi;
+    const f = t => t * t * t * (t * (t * 6 - 15) + 10), u = f(xf), v = f(yf), w = f(zf);
+    let s = 0;
+    for (let c = 0; c < 8; c++) {
+      const dx = c & 1, dy = c >> 1 & 1, dz = c >> 2, k = (((xi + dx) % G) + ((yi + dy) % G) * G + ((zi + dz) % G) * G * G) * 3;
+      s += (g[k] * (xf - dx) + g[k + 1] * (yf - dy) + g[k + 2] * (zf - dz)) * (dx ? u : 1 - u) * (dy ? v : 1 - v) * (dz ? w : 1 - w);
+    }
+    return s;
+  }
+  const g1 = grid(8), g2 = grid(16);
+  for (let z = 0, i = 0; z < S; z++) for (let y = 0; y < S; y++) for (let x = 0; x < S; x++, i++) {
+    const n = perlin(8, g1, x / 8, y / 8, z / 8) * .7 + perlin(16, g2, x / 4, y / 4, z / 4) * .3;
+    out[i] = Math.max(0, Math.min(255, (n * 1.1 + .5) * 255));
+  }
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_3D, t);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.texImage3D(gl.TEXTURE_3D, 0, gl.R8, S, S, S, 0, gl.RED, gl.UNSIGNED_BYTE, out);
+  gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D, p, gl.REPEAT);
+  return t;
+}
+
+/* ---------- Milchstraße: Achsen (Pol und Richtung zum Zentrum) ---------- */
+const GP = nrm([.25, 1, .15]);                    // galaktischer Nordpol
+const GC = nrm(cross(GP, nrm([.3, -.2, 1])));     // Richtung zum galaktischen Zentrum
+const GE = cross(GP, GC);
+
+/* ---------- Shader ---------- */
+const H = '#version 300 es\nprecision highp float;precision highp sampler3D;\n';
+const FSV = H + 'out vec2 uv;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);uv=p*.5+.5;gl_Position=vec4(p,0,1);}';
+
+const FS_SKY = H + `
+uniform sampler3D N;uniform mat3 B;uniform vec2 TF;uniform vec3 GP,GC,GE;in vec2 uv;out vec4 o;
+float fbm(vec3 p,int n){float s=0.,a=.5,w=0.;for(int i=0;i<6;i++){if(i>=n)break;s+=a*texture(N,p).r;w+=a;p=p*2.03+vec3(.17,.31,.07);a*=.5;}return s/w;}
+float nf(float f){return (f-.5)*5.;}
+float blob(vec3 d,vec3 c,float r){float x=acos(clamp(dot(d,c),-1.,1.))/r;return exp(-x*x);}
+void main(){
+  vec3 d=normalize(B*vec3((uv*2.-1.)*TF,-1.));
+  float lat=asin(clamp(dot(d,GP),-1.,1.)),lon=atan(dot(d,GE),dot(d,GC));
+  float bul=exp(-lon*lon/.45);                                   // Zentrum der Milchstraße
+  float w=.11+.09*bul+.02*nf(fbm(d*.8+.3,2));
+  float wl=lat+.03*nf(fbm(d*1.1+.7,2));
+  float band=exp(-wl*wl/(w*w));
+  float clouds=fbm(d*2.2+.1,5),fine=fbm(d*9.+.5,4),grain=texture(N,d*42.).r;
+  float L=band*(.3+1.4*bul)*(.05+3.*pow(clouds,4.))*(.3+1.4*fine*fine)*(.4+1.2*grain*grain);
+  L+=exp(-lat*lat/.09)*.025*(.5+bul);                            // schwacher Schein um das Band
+  // Staub: große Spalte in der Mitte des Bandes plus feine Filamente
+  float rift=exp(-pow((wl-.015*nf(fbm(d*1.5,2)))/(w*.38),2.))*smoothstep(.42,.62,fbm(d*1.6+2.,4));
+  float fil=exp(-wl*wl/(w*w*1.4))*smoothstep(.55,.75,fbm(d*5.+4.,4));
+  float dust=clamp(rift*.8+fil*.4,0.,.85);
+  vec3 col=mix(vec3(.85,.9,1.),vec3(1.,.84,.66),bul*.85+.15);
+  col*=mix(vec3(1.),vec3(1.,.7,.5),dust*.8);                     // Staub rötet das Licht
+  vec3 c=col*L*(1.-dust);
+  float hii=band*smoothstep(.7,.82,fine*.6+grain*.5)*(1.-dust);   // rosa Gasnebel
+  c+=vec3(1.,.3,.45)*hii*.5;
+  // Magellansche Wolken und Andromeda
+  vec3 lmc=normalize(-GP*.6-GC*.5+GE*.4),smc=normalize(-GP*.75-GC*.35+GE*.55),m31=normalize(GP*.35-GC*.7-GE*.5);
+  c+=vec3(.85,.88,1.)*(blob(d,lmc,.06)*(.5+fbm(d*14.,3))*.5+blob(d,smc,.03)*.4);
+  vec3 a1=normalize(cross(m31,GP)),a2=cross(m31,a1);vec2 q=vec2(dot(d,a1),dot(d,a2))/vec2(.022,.007);
+  c+=vec3(1.,.9,.75)*exp(-length(q)*2.5)*.35;
+  o=vec4(c*.036,1);
+}`;
+
+const VS_STAR = H + `
+in vec4 aP;in vec4 aC;out vec3 vC;out float vS,vG;
+uniform mat3 B;uniform vec2 TF;uniform float PX;
+void main(){
+  vec3 v=transpose(B)*aP.xyz;float I=aC.a;
+  if(v.z>-.01){gl_Position=vec4(9,9,9,1);gl_PointSize=0.;return;}
+  vG=clamp((I-4.)*.03,0.,1.);
+  float sz=clamp(4.+sqrt(I)*1.5+vG*30.,4.,60.)*PX;
+  vS=sz;vC=aC.rgb*I;
+  gl_PointSize=sz;gl_Position=vec4(v.xy/(-v.z)/TF,0,1);
+}`;
+const FS_STAR = H + `
+in vec3 vC;in float vS,vG;out vec4 o;uniform float PX;
+void main(){
+  vec2 d=(gl_PointCoord-.5)*vS/PX;float r2=dot(d,d);
+  float sg=.6;
+  float c=exp(-r2/(2.*sg*sg))/(6.2832*sg*sg)+.0015/(1.+r2*1.2)+vG*.002*exp(-sqrt(r2)/(1.+2.*vG));
+  float e=1.-smoothstep(.4,.5,length(gl_PointCoord-.5));
+  o=vec4(vC*c*e,1);
+}`;
+const FS_DOWN = H + `uniform sampler2D S;uniform vec2 P;in vec2 uv;out vec4 o;
+void main(){vec3 c=texture(S,uv+P*vec2(-1,-1)).rgb+texture(S,uv+P*vec2(1,-1)).rgb+texture(S,uv+P*vec2(-1,1)).rgb+texture(S,uv+P*vec2(1,1)).rgb;
+o=vec4(c*.25,1);}`;
+const FS_UP = H + `uniform sampler2D S;uniform vec2 P;in vec2 uv;out vec4 o;
+void main(){vec3 c=texture(S,uv).rgb*4.;
+c+=(texture(S,uv+vec2(P.x,0)).rgb+texture(S,uv-vec2(P.x,0)).rgb+texture(S,uv+vec2(0,P.y)).rgb+texture(S,uv-vec2(0,P.y)).rgb)*2.;
+c+=texture(S,uv+P).rgb+texture(S,uv-P).rgb+texture(S,uv+vec2(P.x,-P.y)).rgb+texture(S,uv-vec2(P.x,-P.y)).rgb;
+o=vec4(c/16.,1);}`;
+const FS_FINAL = H + `uniform sampler2D S,BLM;uniform float EX,FR,BS;in vec2 uv;out vec4 o;
+vec3 stretch(vec3 c){
+  c=max(c-.003,0.);
+  float m=max(max(c.r,c.g),c.b)+1e-6;
+  float s=asinh(m*2.5)/asinh(10.);
+  vec3 col=c/m*min(s,1.);
+  col=mix(col,vec3(min(s,1.)),smoothstep(.8,1.5,s)*.7);
+  float l=dot(col,vec3(.2126,.7152,.0722));col=max(l+1.2*(col-l),0.);
+  return pow(col,vec3(1./2.2));
+}
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){
+  vec3 c=texture(S,uv).rgb,b=texture(BLM,uv).rgb;
+  c=stretch((c+b*BS)*EX);
+  vec2 q=gl_FragCoord.xy+fract(FR*.123)*97.;
+  c+=(h(q)-.5)*.006+(h(q+31.)-.5)/255.;
+  o=vec4(c,1);
+}`;
+
+function program(vs, fs) {
+  const p = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { msg('Shader-Fehler'); throw new Error(gl.getShaderInfoLog(o)); }
+    gl.attachShader(p, o);
+  }
+  gl.bindAttribLocation(p, 0, 'aP'); gl.bindAttribLocation(p, 1, 'aC');
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
+  return { p, u };
+}
+function tex(prog, name, unit, t, target) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(target || gl.TEXTURE_2D, t); gl.uniform1i(prog.u[name], unit); }
+const P = { sky: program(FSV, FS_SKY), star: program(VS_STAR, FS_STAR), down: program(FSV, FS_DOWN), up: program(FSV, FS_UP), fin: program(FSV, FS_FINAL) };
+const NOISE = noiseTexture();
+const emptyVAO = gl.createVertexArray();
+
+/* ---------- Sterne ---------- */
+function blackbody(T) {
+  T /= 100;
+  const r = T <= 66 ? 255 : 329.698727446 * Math.pow(T - 60, -.1332047592);
+  const g = T <= 66 ? 99.4708025861 * Math.log(T) - 161.1195681661 : 288.1221695283 * Math.pow(T - 60, -.0755148492);
+  const b = T >= 66 ? 255 : T <= 19 ? 0 : 138.5177312231 * Math.log(T - 10) - 305.0447927307;
+  const c = [r, g, b].map(v => Math.pow(Math.min(255, Math.max(0, v)) / 255, 2.2));
+  const l = .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+  return c.map(v => v / l);
+}
+function temp() { const u = rnd(); return u < .4 ? 3300 + rnd() * 1700 : u < .72 ? 5000 + rnd() * 1500 : u < .9 ? 6500 + rnd() * 3500 : 10000 + rnd() * 18000; }
+function magnitude(m0, m1, k) { const a = Math.pow(10, k * m0), b = Math.pow(10, k * m1); return Math.log10(a + rnd() * (b - a)) / k; }
+const st = [];
+for (let i = 0; i < 120000; i++) {
+  let d = nrm([gauss(), gauss(), gauss()]);
+  if (rnd() < .55) {                              // gehäuft in der Ebene der Milchstraße, mehr zum Zentrum hin
+    const lat = gauss() * (rnd() < .5 ? .07 : .18), lon = gauss() * (rnd() < .4 ? .7 : 2.2);
+    d = nrm([0, 1, 2].map(j => GC[j] * Math.cos(lon) * Math.cos(lat) + GE[j] * Math.sin(lon) * Math.cos(lat) + GP[j] * Math.sin(lat)));
+  }
+  const m = magnitude(-1, 11.5, .38);
+  st.push(...d, 0, ...blackbody(temp()), Math.pow(10, -.4 * m) * 260);
+}
+const sv = gl.createVertexArray();
+gl.bindVertexArray(sv);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(st), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 32, 0);
+gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 16);
+gl.bindVertexArray(null);
+const NSTAR = st.length / 8;
+
+/* ---------- Render-Ziele ---------- */
+function target(w, h) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, FMT[0], w, h, 0, gl.RGBA, FMT[1], null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const f = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+  return { t, f, w, h };
+}
+let R = null, scale = 1;
+function free(o) { gl.deleteTexture(o.t); gl.deleteFramebuffer(o.f); }
+function setup() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), cw = innerWidth * dpr, ch = innerHeight * dpr;
+  const k = Math.min(1, Math.sqrt(MAXPX / (cw * ch))) * scale;
+  const w = Math.max(64, Math.round(cw * k)), h = Math.max(64, Math.round(ch * k));
+  if (R && R.w === w && R.h === h) return;
+  if (R) [R.hdr, ...R.bl].forEach(free);
+  cv.width = w; cv.height = h;
+  const bl = [];
+  for (let i = 1, bw = w, bh = h; i <= 6 && bw > 16 && bh > 16; i++) { bw >>= 1; bh >>= 1; bl.push(target(bw, bh)); }
+  R = { w, h, hdr: target(w, h), bl };
+}
+
+/* ---------- Blickrichtung: langsames, schwereloses Drehen ---------- */
+const FOV = Math.tan(32 * Math.PI / 180);
+function camera(t) {
+  t *= SPEED;
+  const W = x => 2 * Math.PI * t / x;
+  const yaw = W(1500) + .2 * Math.sin(W(310)), pit = .45 * Math.sin(W(900)) + .1 * Math.sin(W(170));
+  const f = [Math.cos(pit) * Math.sin(yaw), Math.sin(pit), -Math.cos(pit) * Math.cos(yaw)];
+  const roll = .6 * Math.sin(W(1300)) + .05 * Math.sin(W(140));
+  const r = nrm(cross(f, [Math.sin(roll), Math.cos(roll), 0])), u = cross(r, f);
+  return [...r, ...u, -f[0], -f[1], -f[2]];
+}
+
+/* ---------- Ein Bild ---------- */
+let frameNo = 0;
+function quad(prog, fb, w, h) { gl.useProgram(prog.p); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, w, h); }
+function draw(t) {
+  setup();
+  const B = camera(t), TF = [FOV * R.w / R.h, FOV];
+  frameNo++;
+  gl.disable(gl.BLEND);
+  gl.bindVertexArray(emptyVAO);
+
+  let p = P.sky;
+  quad(p, R.hdr.f, R.w, R.h);
+  tex(p, 'N', 0, NOISE, gl.TEXTURE_3D);
+  gl.uniformMatrix3fv(p.u.B, false, B); gl.uniform2fv(p.u.TF, TF);
+  gl.uniform3fv(p.u.GP, GP); gl.uniform3fv(p.u.GC, GC); gl.uniform3fv(p.u.GE, GE);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  p = P.star; gl.useProgram(p.p);
+  gl.uniformMatrix3fv(p.u.B, false, B); gl.uniform2fv(p.u.TF, TF); gl.uniform1f(p.u.PX, R.h / 1100);
+  gl.bindVertexArray(sv); gl.drawArrays(gl.POINTS, 0, NSTAR); gl.bindVertexArray(emptyVAO);
+
+  gl.disable(gl.BLEND);
+  let s = R.hdr;
+  for (const b of R.bl) { p = P.down; quad(p, b.f, b.w, b.h); tex(p, 'S', 0, s.t); gl.uniform2f(p.u.P, .5 / s.w, .5 / s.h); gl.drawArrays(gl.TRIANGLES, 0, 3); s = b; }
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  for (let i = R.bl.length - 1; i > 0; i--) { const a = R.bl[i], b = R.bl[i - 1]; p = P.up; quad(p, b.f, b.w, b.h); tex(p, 'S', 0, a.t); gl.uniform2f(p.u.P, 1 / a.w, 1 / a.h); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  gl.disable(gl.BLEND);
+
+  p = P.fin;
+  quad(p, null, R.w, R.h);
+  tex(p, 'S', 0, R.hdr.t); tex(p, 'BLM', 1, R.bl[0].t);
+  gl.uniform1f(p.u.EX, 4 * EXPO); gl.uniform1f(p.u.FR, frameNo); gl.uniform1f(p.u.BS, .05 / R.bl.length);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+/* ---------- Schleife: Bildraten-Begrenzung und automatische Auflösung ---------- */
+const T0 = STILL ? (+Q.get('t') || 0) : (Date.now() / 1000) % 40000;
+let last = 0, avg = 1000 / FPS, lastChange = 0;
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = now - last;
+  if (dt < 1000 / FPS - 4) return;
+  last = now;
+  if (dt < 500) avg = avg * .95 + dt * .05;
+  if (now - lastChange > 4000) {
+    if (avg > 1000 / FPS * 1.3 && scale > .4) { scale *= .85; lastChange = now; }
+    else if (avg < 1000 / FPS * 1.08 && scale < 1) { scale = Math.min(1, scale * 1.1); lastChange = now; }
+  }
+  draw(T0 + now / 1000);
+}
+if (STILL) draw(T0); else requestAnimationFrame(loop);
+</script></body></html>
