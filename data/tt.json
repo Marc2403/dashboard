@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:00:04+00:00",
+ "updated": "2026-12-10T14:00:03+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1414,
@@ -16,16 +16,17 @@
      "rang": "3.1",
      "name": "Andreas Ruppert",
      "einsaetze": 6,
-     "qttr": 1373
+     "qttr": null
     },
     {
      "rang": "3.2",
      "name": "Peter Dobenecker",
      "einsaetze": 7,
-     "qttr": 1387
+     "qttr": null
     }
    ]
-  }
+  },
+  "stale": true
  },
  "tables": [
   {
@@ -171,7 +172,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-10T12:00:04+00:00"
+   "updated": "2026-12-10T14:00:03+00:00"
   },
   {
    "key": "tt2",
@@ -283,7 +284,7 @@
     "res": "S"
    },
    "error": null,
-   "updated": "2026-12-10T12:00:04+00:00"
+   "updated": "2026-12-10T14:00:03+00:00"
   }
  ]
 }
