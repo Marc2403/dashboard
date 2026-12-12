@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T14:00:02+00:00",
+ "updated": "2026-12-12T14:33:54+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1414,
@@ -93,24 +93,24 @@
     },
     {
      "rank": 6,
-     "name": "SG Siemens Erlangen III",
-     "played": 7,
-     "w": 3,
+     "name": "SpVgg Erlangen VII",
+     "played": 9,
+     "w": 4,
      "d": 0,
-     "l": 4,
-     "points": "6:8",
-     "games": "37:33",
+     "l": 5,
+     "points": "8:10",
+     "games": "39:51",
      "me": false
     },
     {
      "rank": 7,
-     "name": "SpVgg Erlangen VII",
+     "name": "SG Siemens Erlangen III",
      "played": 8,
      "w": 3,
      "d": 0,
      "l": 5,
      "points": "6:10",
-     "games": "33:47",
+     "games": "41:39",
      "me": false
     },
     {
@@ -172,7 +172,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-11T14:00:02+00:00"
+   "updated": "2026-12-12T14:33:54+00:00"
   },
   {
    "key": "tt2",
@@ -184,12 +184,12 @@
     {
      "rank": 1,
      "name": "TSV Mühlhof 1903 III",
-     "played": 5,
-     "w": 5,
+     "played": 6,
+     "w": 6,
      "d": 0,
      "l": 0,
-     "points": "10:0",
-     "games": "44:6",
+     "points": "12:0",
+     "games": "54:6",
      "me": false
     },
     {
@@ -206,12 +206,12 @@
     {
      "rank": 3,
      "name": "TB Johannis 1888 Nürnberg II",
-     "played": 5,
+     "played": 6,
      "w": 2,
      "d": 2,
-     "l": 1,
-     "points": "6:4",
-     "games": "26:24",
+     "l": 2,
+     "points": "6:6",
+     "games": "26:34",
      "me": true
     },
     {
@@ -261,30 +261,30 @@
    ],
    "image": null,
    "next": {
+    "date": "2027-01-13T20:00:00",
+    "home": "SpVgg Mögeldorf 2000 IV",
+    "away": "TB Johannis 1888 Nürnberg II",
+    "opp": "SpVgg Mögeldorf 2000 IV",
+    "venue": "away"
+   },
+   "form": [
+    "U",
+    "S",
+    "U",
+    "S",
+    "N"
+   ],
+   "last": {
     "date": "2026-12-11T20:00:00",
     "home": "TSV Mühlhof 1903 III",
     "away": "TB Johannis 1888 Nürnberg II",
     "opp": "TSV Mühlhof 1903 III",
-    "venue": "away"
-   },
-   "form": [
-    "N",
-    "U",
-    "S",
-    "U",
-    "S"
-   ],
-   "last": {
-    "date": "2026-12-09T20:00:00",
-    "home": "TB Johannis 1888 Nürnberg II",
-    "away": "DJK Falke Nürnberg II",
-    "opp": "DJK Falke Nürnberg II",
-    "venue": "home",
-    "score": "8:2",
-    "res": "S"
+    "venue": "away",
+    "score": "10:0",
+    "res": "N"
    },
    "error": null,
-   "updated": "2026-12-11T14:00:02+00:00"
+   "updated": "2026-12-12T14:33:54+00:00"
   }
  ]
 }
