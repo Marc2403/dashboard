@@ -1,5 +1,5 @@
 {
- "run": "2026-12-12T14:36:43+00:00",
+ "run": "2026-12-12T15:03:14+00:00",
  "pages": {
   "tt1": {
    "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/tabelle/gesamt",
@@ -16,18 +16,11 @@
    "text": "Navigiert zu Spielplan | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Spielsystem: Bundessystem Hinweis zur Saison: FF - Bez.Mfr.N, Pokal "
   },
   "tt1_meldung": {
-   "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/mannschaftsmeldungen/vr",
+   "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/mannschaftsmeldungen/rr",
    "status": 200,
    "title": "Meldungen | myTischtennis.de",
-   "tables": 10,
-   "text": "Navigiert zu Meldungen | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Spielsystem: Bundessystem Hinweis zur Saison: FF - Bez.Mfr.N, Pokal "
-  },
-  "portrait": {
-   "url": "https://www.mytischtennis.de/click-tt/spieler/P94651014/spielerportrait",
-   "status": 200,
-   "title": "mytischtennis.de",
    "tables": 1,
-   "text": "Navigiert zu mytischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt clickTT-Profil Marc Melzer TB Johannis 1888 Nürnberg ByTTV Q-TTR-Wert 1414 TTR-Wert 1234 Turnierwelt-Profil clickTT-Profil myTischtennis-Profil Bilanz der Saison 26/27 (Einzel) Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) VR: 4:2 | RR: 0:0 | gesamt: 4:2 Man"
+   "text": "Navigiert zu Meldungen | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Spielsystem: Bundessystem Hinweis zur Saison: FF - Bez.Mfr.N, Pokal "
   },
   "tt1_gegner": {
    "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/mannschaft/3115167/CVJM_Erlangen_III/spielerbilanzen/gesamt",
