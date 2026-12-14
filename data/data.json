@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T09:31:24+00:00",
+ "updated": "2026-12-14T01:40:19+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -189,7 +189,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-13T09:31:24+00:00",
+   "updated": "2026-12-14T01:40:19+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -225,6 +225,18 @@
     },
     {
      "rank": 3,
+     "name": "VfL Wolfsburg",
+     "played": 15,
+     "w": 7,
+     "d": 5,
+     "l": 3,
+     "goals": "32:20",
+     "diff": 12,
+     "points": 26,
+     "me": false
+    },
+    {
+     "rank": 4,
      "name": "Kaiserslautern",
      "played": 15,
      "w": 7,
@@ -236,7 +248,7 @@
      "me": false
     },
     {
-     "rank": 4,
+     "rank": 5,
      "name": "1. FC Nürnberg",
      "played": 15,
      "w": 7,
@@ -248,19 +260,19 @@
      "me": true
     },
     {
-     "rank": 5,
-     "name": "VfL Wolfsburg",
-     "played": 14,
-     "w": 6,
-     "d": 5,
-     "l": 3,
-     "goals": "30:20",
-     "diff": 10,
+     "rank": 6,
+     "name": "VfL Bochum",
+     "played": 15,
+     "w": 7,
+     "d": 2,
+     "l": 6,
+     "goals": "20:18",
+     "diff": 2,
      "points": 23,
      "me": false
     },
     {
-     "rank": 6,
+     "rank": 7,
      "name": "Arminia Bielefeld",
      "played": 15,
      "w": 5,
@@ -268,18 +280,6 @@
      "l": 5,
      "goals": "21:20",
      "diff": 1,
-     "points": 20,
-     "me": false
-    },
-    {
-     "rank": 7,
-     "name": "VfL Bochum",
-     "played": 14,
-     "w": 6,
-     "d": 2,
-     "l": 6,
-     "goals": "16:16",
-     "diff": 0,
      "points": 20,
      "me": false
     },
@@ -297,18 +297,30 @@
     },
     {
      "rank": 9,
-     "name": "1. FC Heidenheim 1846",
-     "played": 14,
-     "w": 5,
-     "d": 4,
-     "l": 5,
-     "goals": "24:26",
-     "diff": -2,
+     "name": "St. Pauli",
+     "played": 15,
+     "w": 4,
+     "d": 7,
+     "l": 4,
+     "goals": "18:19",
+     "diff": -1,
      "points": 19,
      "me": false
     },
     {
      "rank": 10,
+     "name": "1. FC Heidenheim 1846",
+     "played": 15,
+     "w": 5,
+     "d": 4,
+     "l": 6,
+     "goals": "26:30",
+     "diff": -4,
+     "points": 19,
+     "me": false
+    },
+    {
+     "rank": 11,
      "name": "Hannover 96",
      "played": 15,
      "w": 5,
@@ -320,7 +332,7 @@
      "me": false
     },
     {
-     "rank": 11,
+     "rank": 12,
      "name": "TSV Eintracht Braunschweig",
      "played": 15,
      "w": 5,
@@ -328,18 +340,6 @@
      "l": 7,
      "goals": "23:23",
      "diff": 0,
-     "points": 18,
-     "me": false
-    },
-    {
-     "rank": 12,
-     "name": "St. Pauli",
-     "played": 14,
-     "w": 4,
-     "d": 6,
-     "l": 4,
-     "goals": "18:19",
-     "diff": -1,
      "points": 18,
      "me": false
     },
@@ -381,26 +381,26 @@
     },
     {
      "rank": 16,
-     "name": "SpVgg Greuther Fürth",
-     "played": 14,
+     "name": "VfL Osnabruck",
+     "played": 15,
      "w": 3,
      "d": 4,
-     "l": 7,
-     "goals": "16:24",
-     "diff": -8,
+     "l": 8,
+     "goals": "15:21",
+     "diff": -6,
      "points": 13,
      "me": false
     },
     {
      "rank": 17,
-     "name": "VfL Osnabruck",
-     "played": 14,
+     "name": "SpVgg Greuther Fürth",
+     "played": 15,
      "w": 3,
-     "d": 3,
+     "d": 4,
      "l": 8,
-     "goals": "15:21",
-     "diff": -6,
-     "points": 12,
+     "goals": "16:26",
+     "diff": -10,
+     "points": 13,
      "me": false
     },
     {
@@ -439,7 +439,7 @@
     "res": "U"
    },
    "error": null,
-   "updated": "2026-12-13T09:31:24+00:00"
+   "updated": "2026-12-14T01:40:19+00:00"
   },
   {
    "key": "hull",
@@ -451,13 +451,13 @@
     {
      "rank": 1,
      "name": "Arsenal",
-     "played": 14,
-     "w": 9,
+     "played": 15,
+     "w": 10,
      "d": 4,
      "l": 1,
-     "goals": "21:11",
-     "diff": 10,
-     "points": 31,
+     "goals": "25:12",
+     "diff": 13,
+     "points": 34,
      "me": false
     },
     {
@@ -474,6 +474,18 @@
     },
     {
      "rank": 3,
+     "name": "Brighton & Hove Albion",
+     "played": 15,
+     "w": 8,
+     "d": 3,
+     "l": 4,
+     "goals": "28:11",
+     "diff": 17,
+     "points": 27,
+     "me": false
+    },
+    {
+     "rank": 4,
      "name": "Liverpool",
      "played": 15,
      "w": 7,
@@ -485,7 +497,7 @@
      "me": false
     },
     {
-     "rank": 4,
+     "rank": 5,
      "name": "Brentford",
      "played": 15,
      "w": 6,
@@ -494,18 +506,6 @@
      "goals": "28:13",
      "diff": 15,
      "points": 25,
-     "me": false
-    },
-    {
-     "rank": 5,
-     "name": "Brighton & Hove Albion",
-     "played": 14,
-     "w": 7,
-     "d": 3,
-     "l": 4,
-     "goals": "26:10",
-     "diff": 16,
-     "points": 24,
      "me": false
     },
     {
@@ -534,13 +534,13 @@
     },
     {
      "rank": 8,
-     "name": "AFC Bournemouth",
-     "played": 14,
-     "w": 6,
-     "d": 4,
-     "l": 4,
-     "goals": "20:17",
-     "diff": 3,
+     "name": "Aston Villa",
+     "played": 15,
+     "w": 5,
+     "d": 7,
+     "l": 3,
+     "goals": "27:23",
+     "diff": 4,
      "points": 22,
      "me": false
     },
@@ -558,6 +558,18 @@
     },
     {
      "rank": 10,
+     "name": "AFC Bournemouth",
+     "played": 15,
+     "w": 6,
+     "d": 4,
+     "l": 5,
+     "goals": "21:21",
+     "diff": 0,
+     "points": 22,
+     "me": false
+    },
+    {
+     "rank": 11,
      "name": "Hull City",
      "played": 14,
      "w": 5,
@@ -569,7 +581,7 @@
      "me": true
     },
     {
-     "rank": 11,
+     "rank": 12,
      "name": "Tottenham Hotspur",
      "played": 14,
      "w": 5,
@@ -581,51 +593,39 @@
      "me": false
     },
     {
-     "rank": 12,
-     "name": "Aston Villa",
-     "played": 14,
-     "w": 4,
-     "d": 7,
-     "l": 3,
-     "goals": "21:23",
-     "diff": -2,
-     "points": 19,
-     "me": false
-    },
-    {
      "rank": 13,
      "name": "Everton",
-     "played": 14,
+     "played": 15,
      "w": 4,
      "d": 6,
-     "l": 4,
-     "goals": "16:19",
-     "diff": -3,
+     "l": 5,
+     "goals": "17:21",
+     "diff": -4,
      "points": 18,
      "me": false
     },
     {
      "rank": 14,
-     "name": "Coventry City",
-     "played": 14,
-     "w": 5,
-     "d": 0,
-     "l": 9,
-     "goals": "16:27",
-     "diff": -11,
+     "name": "Nottingham Forest",
+     "played": 15,
+     "w": 3,
+     "d": 6,
+     "l": 6,
+     "goals": "15:20",
+     "diff": -5,
      "points": 15,
      "me": false
     },
     {
      "rank": 15,
-     "name": "Nottingham Forest",
-     "played": 14,
-     "w": 3,
-     "d": 5,
-     "l": 6,
-     "goals": "13:18",
-     "diff": -5,
-     "points": 14,
+     "name": "Coventry City",
+     "played": 15,
+     "w": 5,
+     "d": 0,
+     "l": 10,
+     "goals": "16:33",
+     "diff": -17,
+     "points": 15,
      "me": false
     },
     {
@@ -643,13 +643,13 @@
     {
      "rank": 17,
      "name": "Sunderland",
-     "played": 14,
+     "played": 15,
      "w": 3,
-     "d": 3,
+     "d": 4,
      "l": 8,
-     "goals": "10:21",
+     "goals": "12:23",
      "diff": -11,
-     "points": 12,
+     "points": 13,
      "me": false
     },
     {
@@ -667,25 +667,25 @@
     {
      "rank": 19,
      "name": "Manchester United",
-     "played": 14,
+     "played": 15,
      "w": 2,
      "d": 5,
-     "l": 7,
-     "goals": "18:30",
-     "diff": -12,
+     "l": 8,
+     "goals": "19:32",
+     "diff": -13,
      "points": 11,
      "me": false
     },
     {
      "rank": 20,
      "name": "Crystal Palace",
-     "played": 14,
-     "w": 2,
+     "played": 15,
+     "w": 3,
      "d": 2,
      "l": 10,
-     "goals": "18:35",
-     "diff": -17,
-     "points": 8,
+     "goals": "20:36",
+     "diff": -16,
+     "points": 11,
      "me": false
     }
    ],
@@ -712,7 +712,7 @@
     "res": "S"
    },
    "error": null,
-   "updated": "2026-12-13T09:31:24+00:00"
+   "updated": "2026-12-14T01:40:19+00:00"
   },
   {
    "key": "kicktipp",
@@ -724,50 +724,50 @@
     {
      "rank": 1,
      "name": null,
-     "points": 168,
-     "last": 7,
+     "points": 170,
+     "last": 9,
      "me": false
     },
     {
      "rank": 2,
      "name": "Gm",
-     "points": 163,
-     "last": 10,
+     "points": 170,
+     "last": 17,
      "me": true
     },
     {
-     "rank": 2,
+     "rank": 3,
      "name": null,
-     "points": 163,
-     "last": 8,
+     "points": 167,
+     "last": 12,
      "me": false
     },
     {
      "rank": 4,
      "name": null,
-     "points": 152,
-     "last": 8,
+     "points": 154,
+     "last": 10,
      "me": false
     },
     {
      "rank": 5,
      "name": null,
-     "points": 149,
-     "last": 7,
+     "points": 153,
+     "last": 11,
      "me": false
     },
     {
      "rank": 6,
      "name": null,
-     "points": 142,
-     "last": 12,
+     "points": 144,
+     "last": 14,
      "me": false
     },
     {
      "rank": 7,
      "name": null,
-     "points": 127,
-     "last": 9,
+     "points": 129,
+     "last": 11,
      "me": false
     }
    ],
@@ -776,7 +776,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-13T09:31:24+00:00",
+   "updated": "2026-12-14T01:40:19+00:00",
    "days": [
     {
      "matchday": 9,
@@ -796,22 +796,10 @@
     },
     {
      "matchday": 13,
-     "points": 10
+     "points": 17
     }
    ],
    "deadlines": [
-    {
-     "date": "2026-12-13T15:30:00",
-     "matchday": 13
-    },
-    {
-     "date": "2026-12-13T17:30:00",
-     "matchday": 13
-    },
-    {
-     "date": "2026-12-13T19:30:00",
-     "matchday": 13
-    },
     {
      "date": "2026-12-18T20:30:00",
      "matchday": 14
