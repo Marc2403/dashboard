@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:05:13+00:00",
+ "updated": "2026-12-15T13:27:58+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -189,7 +189,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-14T17:05:13+00:00",
+   "updated": "2026-12-15T13:27:58+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -439,7 +439,7 @@
     "res": "U"
    },
    "error": null,
-   "updated": "2026-12-14T17:05:13+00:00"
+   "updated": "2026-12-15T13:27:58+00:00"
   },
   {
    "key": "hull",
@@ -510,6 +510,18 @@
     },
     {
      "rank": 6,
+     "name": "Hull City",
+     "played": 15,
+     "w": 6,
+     "d": 6,
+     "l": 3,
+     "goals": "21:14",
+     "diff": 7,
+     "points": 24,
+     "me": true
+    },
+    {
+     "rank": 7,
      "name": "Leeds United",
      "played": 15,
      "w": 6,
@@ -521,7 +533,7 @@
      "me": false
     },
     {
-     "rank": 7,
+     "rank": 8,
      "name": "Chelsea",
      "played": 15,
      "w": 7,
@@ -533,7 +545,7 @@
      "me": false
     },
     {
-     "rank": 8,
+     "rank": 9,
      "name": "Aston Villa",
      "played": 15,
      "w": 5,
@@ -545,7 +557,7 @@
      "me": false
     },
     {
-     "rank": 9,
+     "rank": 10,
      "name": "Newcastle United",
      "played": 15,
      "w": 6,
@@ -557,7 +569,7 @@
      "me": false
     },
     {
-     "rank": 10,
+     "rank": 11,
      "name": "AFC Bournemouth",
      "played": 15,
      "w": 6,
@@ -569,26 +581,14 @@
      "me": false
     },
     {
-     "rank": 11,
-     "name": "Hull City",
-     "played": 14,
-     "w": 5,
-     "d": 6,
-     "l": 3,
-     "goals": "19:14",
-     "diff": 5,
-     "points": 21,
-     "me": true
-    },
-    {
      "rank": 12,
      "name": "Tottenham Hotspur",
-     "played": 14,
+     "played": 15,
      "w": 5,
      "d": 5,
-     "l": 4,
-     "goals": "16:13",
-     "diff": 3,
+     "l": 5,
+     "goals": "16:15",
+     "diff": 1,
      "points": 20,
      "me": false
     },
@@ -691,28 +691,28 @@
    ],
    "image": null,
    "next": {
-    "date": "2026-12-14T20:00Z",
-    "home": "Hull",
-    "away": "Spurs",
-    "opp": "Spurs",
-    "venue": "home"
+    "date": "2026-12-19T15:00Z",
+    "home": "Man City",
+    "away": "Hull",
+    "opp": "Man City",
+    "venue": "away"
    },
    "form": [
-    "N",
     "S",
     "S",
     "U",
+    "S",
     "S"
    ],
    "last": {
-    "date": "2026-12-05T15:00Z",
-    "opp": "Bournemouth",
-    "venue": "away",
-    "score": "0:2",
+    "date": "2026-12-14T20:00Z",
+    "opp": "Spurs",
+    "venue": "home",
+    "score": "2:0",
     "res": "S"
    },
    "error": null,
-   "updated": "2026-12-14T17:05:13+00:00"
+   "updated": "2026-12-15T13:27:58+00:00"
   },
   {
    "key": "kicktipp",
@@ -776,7 +776,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-14T17:05:13+00:00",
+   "updated": "2026-12-15T13:27:58+00:00",
    "days": [
     {
      "matchday": 9,
