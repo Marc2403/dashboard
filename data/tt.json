@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T14:00:03+00:00",
+ "updated": "2026-12-15T21:47:08+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1415,
@@ -172,7 +172,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-15T14:00:03+00:00"
+   "updated": "2026-12-15T21:47:08+00:00"
   },
   {
    "key": "tt2",
@@ -195,16 +195,27 @@
     {
      "rank": 2,
      "name": "TTC Wendelstein III",
-     "played": 5,
-     "w": 4,
+     "played": 6,
+     "w": 5,
      "d": 0,
      "l": 1,
-     "points": "8:2",
-     "games": "36:14",
+     "points": "10:2",
+     "games": "46:14",
      "me": false
     },
     {
      "rank": 3,
+     "name": "TSV Nürnberg-Buch 1921 IV",
+     "played": 6,
+     "w": 2,
+     "d": 2,
+     "l": 2,
+     "points": "6:6",
+     "games": "27:33",
+     "me": false
+    },
+    {
+     "rank": 4,
      "name": "TB Johannis 1888 Nürnberg II",
      "played": 6,
      "w": 2,
@@ -215,36 +226,25 @@
      "me": true
     },
     {
-     "rank": 4,
+     "rank": 5,
      "name": "SpVgg Mögeldorf 2000 IV",
-     "played": 5,
+     "played": 6,
      "w": 2,
      "d": 1,
-     "l": 2,
-     "points": "5:5",
-     "games": "26:24",
-     "me": false
-    },
-    {
-     "rank": 5,
-     "name": "TSV Nürnberg-Buch 1921 IV",
-     "played": 5,
-     "w": 1,
-     "d": 2,
-     "l": 2,
-     "points": "4:6",
-     "games": "21:29",
+     "l": 3,
+     "points": "5:7",
+     "games": "30:30",
      "me": false
     },
     {
      "rank": 6,
      "name": "SGV Nürnberg-Fürth 1883 IV",
-     "played": 5,
+     "played": 6,
      "w": 1,
      "d": 1,
-     "l": 3,
-     "points": "3:7",
-     "games": "21:29",
+     "l": 4,
+     "points": "3:9",
+     "games": "21:39",
      "me": false
     },
     {
@@ -284,7 +284,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-15T14:00:03+00:00"
+   "updated": "2026-12-15T21:47:08+00:00"
   }
  ]
 }
