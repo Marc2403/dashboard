@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T14:00:04+00:00",
+ "updated": "2026-12-17T10:43:34+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1415,
@@ -7,21 +7,21 @@
   "portrait": "https://www.mytischtennis.de/click-tt/spieler/P94651014/spielerportrait",
   "updated": "2026-12-16T09:22:12+00:00",
   "opponents": {
-   "team": "CVJM Erlangen III",
-   "date": "2026-12-16T20:00:00",
-   "venue": "home",
+   "team": "ASV Niederndorf (SG) III",
+   "date": "2027-01-15T19:45:00",
+   "venue": "away",
    "played": 8,
    "players": [
     {
      "rang": "3.1",
-     "name": "Andreas Ruppert",
-     "einsaetze": 7,
+     "name": "Amir Secibovic",
+     "einsaetze": 8,
      "qttr": null
     },
     {
      "rang": "3.2",
-     "name": "Peter Dobenecker",
-     "einsaetze": 8,
+     "name": "Günter Hartig",
+     "einsaetze": 6,
      "qttr": null
     }
    ]
@@ -83,12 +83,12 @@
     {
      "rank": 5,
      "name": "CVJM Erlangen III",
-     "played": 8,
+     "played": 9,
      "w": 4,
      "d": 0,
-     "l": 4,
-     "points": "8:8",
-     "games": "40:40",
+     "l": 5,
+     "points": "8:10",
+     "games": "44:46",
      "me": false
     },
     {
@@ -116,63 +116,63 @@
     {
      "rank": 8,
      "name": "TB Johannis 1888 Nürnberg",
-     "played": 8,
-     "w": 2,
+     "played": 9,
+     "w": 3,
      "d": 0,
      "l": 6,
-     "points": "4:12",
-     "games": "33:47",
+     "points": "6:12",
+     "games": "39:51",
      "me": true
     },
     {
      "rank": 9,
      "name": "FC Dechsendorf IV",
-     "played": 8,
-     "w": 1,
+     "played": 9,
+     "w": 2,
      "d": 1,
      "l": 6,
-     "points": "3:13",
-     "games": "26:54",
+     "points": "5:13",
+     "games": "32:58",
      "me": false
     },
     {
      "rank": 10,
      "name": "TSV Frauenaurach III",
-     "played": 8,
+     "played": 9,
      "w": 0,
      "d": 0,
-     "l": 8,
-     "points": "0:16",
-     "games": "12:68",
+     "l": 9,
+     "points": "0:18",
+     "games": "16:74",
      "me": false
     }
    ],
    "image": null,
    "next": {
+    "date": "2027-01-15T19:45:00",
+    "home": "ASV Niederndorf (SG) III",
+    "away": "TB Johannis 1888 Nürnberg",
+    "opp": "ASV Niederndorf (SG) III",
+    "venue": "away"
+   },
+   "form": [
+    "S",
+    "N",
+    "S",
+    "N",
+    "S"
+   ],
+   "last": {
     "date": "2026-12-16T20:00:00",
     "home": "TB Johannis 1888 Nürnberg",
     "away": "CVJM Erlangen III",
     "opp": "CVJM Erlangen III",
-    "venue": "home"
-   },
-   "form": [
-    "N",
-    "S",
-    "N",
-    "S",
-    "N"
-   ],
-   "last": {
-    "date": "2026-12-08T19:30:00",
-    "home": "TSV Nürnberg-Buch 1921 II",
-    "away": "TB Johannis 1888 Nürnberg",
-    "opp": "TSV Nürnberg-Buch 1921 II",
-    "venue": "away",
+    "venue": "home",
     "score": "6:4",
-    "res": "N"
+    "res": "S"
    },
    "error": null,
-   "updated": "2026-12-16T14:00:04+00:00"
+   "updated": "2026-12-17T10:43:34+00:00"
   },
   {
    "key": "tt2",
@@ -284,7 +284,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-16T14:00:04+00:00"
+   "updated": "2026-12-17T10:43:34+00:00"
   }
  ]
 }
