@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-17T14:00:06+00:00",
+ "updated": "2026-12-18T13:26:33+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1415,
   "ttr": null,
   "portrait": "https://www.mytischtennis.de/click-tt/spieler/P94651014/spielerportrait",
-  "updated": "2026-12-16T09:22:12+00:00",
+  "updated": "2026-12-18T13:26:33+00:00",
   "opponents": {
    "team": "ASV Niederndorf (SG) III",
    "date": "2027-01-15T19:45:00",
@@ -16,17 +16,16 @@
      "rang": "3.1",
      "name": "Amir Secibovic",
      "einsaetze": 8,
-     "qttr": null
+     "qttr": 1440
     },
     {
      "rang": "3.2",
      "name": "Günter Hartig",
      "einsaetze": 6,
-     "qttr": null
+     "qttr": 1382
     }
    ]
-  },
-  "stale": true
+  }
  },
  "tables": [
   {
@@ -172,7 +171,7 @@
     "res": "S"
    },
    "error": null,
-   "updated": "2026-12-17T14:00:06+00:00"
+   "updated": "2026-12-18T13:26:33+00:00"
   },
   {
    "key": "tt2",
@@ -184,78 +183,67 @@
     {
      "rank": 1,
      "name": "TSV Mühlhof 1903 III",
-     "played": 6,
-     "w": 6,
+     "played": 5,
+     "w": 5,
      "d": 0,
      "l": 0,
-     "points": "12:0",
-     "games": "54:6",
+     "points": "10:0",
+     "games": "44:6",
      "me": false
     },
     {
      "rank": 2,
      "name": "TTC Wendelstein III",
-     "played": 6,
-     "w": 5,
+     "played": 5,
+     "w": 4,
      "d": 0,
      "l": 1,
-     "points": "10:2",
-     "games": "46:14",
+     "points": "8:2",
+     "games": "36:14",
      "me": false
     },
     {
      "rank": 3,
      "name": "TSV Nürnberg-Buch 1921 IV",
-     "played": 6,
+     "played": 5,
      "w": 2,
-     "d": 2,
+     "d": 1,
      "l": 2,
-     "points": "6:6",
-     "games": "27:33",
+     "points": "5:5",
+     "games": "22:28",
      "me": false
     },
     {
      "rank": 4,
      "name": "TB Johannis 1888 Nürnberg II",
-     "played": 6,
-     "w": 2,
+     "played": 5,
+     "w": 1,
      "d": 2,
      "l": 2,
-     "points": "6:6",
-     "games": "26:34",
+     "points": "4:6",
+     "games": "20:30",
      "me": true
     },
     {
      "rank": 5,
      "name": "SpVgg Mögeldorf 2000 IV",
-     "played": 6,
-     "w": 2,
+     "played": 5,
+     "w": 1,
      "d": 1,
      "l": 3,
-     "points": "5:7",
-     "games": "30:30",
+     "points": "3:7",
+     "games": "23:27",
      "me": false
     },
     {
      "rank": 6,
-     "name": "SGV Nürnberg-Fürth 1883 IV",
-     "played": 6,
-     "w": 1,
-     "d": 1,
-     "l": 4,
-     "points": "3:9",
-     "games": "21:39",
-     "me": false
-    },
-    {
-     "rank": 7,
      "name": "DJK Falke Nürnberg II",
-     "played": 6,
+     "played": 5,
      "w": 0,
      "d": 0,
-     "l": 6,
-     "points": "0:12",
-     "games": "6:54",
+     "l": 5,
+     "points": "0:10",
+     "games": "5:45",
      "me": false
     }
    ],
@@ -284,7 +272,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-17T14:00:06+00:00"
+   "updated": "2026-12-18T13:26:33+00:00"
   }
  ]
 }
