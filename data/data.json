@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T19:11:45+00:00",
+ "updated": "2026-12-18T23:00:02+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -189,7 +189,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-18T19:11:45+00:00",
+   "updated": "2026-12-18T23:00:02+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -237,6 +237,18 @@
     },
     {
      "rank": 4,
+     "name": "1. FC Nürnberg",
+     "played": 16,
+     "w": 7,
+     "d": 5,
+     "l": 4,
+     "goals": "32:24",
+     "diff": 8,
+     "points": 26,
+     "me": true
+    },
+    {
+     "rank": 5,
      "name": "Kaiserslautern",
      "played": 15,
      "w": 7,
@@ -246,18 +258,6 @@
      "diff": 1,
      "points": 26,
      "me": false
-    },
-    {
-     "rank": 5,
-     "name": "1. FC Nürnberg",
-     "played": 15,
-     "w": 7,
-     "d": 4,
-     "l": 4,
-     "goals": "30:22",
-     "diff": 8,
-     "points": 25,
-     "me": true
     },
     {
      "rank": 6,
@@ -346,17 +346,29 @@
     {
      "rank": 13,
      "name": "Holstein Kiel",
-     "played": 15,
+     "played": 16,
      "w": 4,
      "d": 5,
-     "l": 6,
-     "goals": "19:17",
-     "diff": 2,
+     "l": 7,
+     "goals": "19:18",
+     "diff": 1,
      "points": 17,
      "me": false
     },
     {
      "rank": 14,
+     "name": "Energie Cottbus",
+     "played": 16,
+     "w": 4,
+     "d": 5,
+     "l": 7,
+     "goals": "22:30",
+     "diff": -8,
+     "points": 17,
+     "me": false
+    },
+    {
+     "rank": 15,
      "name": "SV Darmstadt 98",
      "played": 15,
      "w": 4,
@@ -368,27 +380,15 @@
      "me": false
     },
     {
-     "rank": 15,
-     "name": "Energie Cottbus",
-     "played": 15,
-     "w": 3,
-     "d": 5,
-     "l": 7,
-     "goals": "21:30",
-     "diff": -9,
-     "points": 14,
-     "me": false
-    },
-    {
      "rank": 16,
      "name": "VfL Osnabruck",
-     "played": 15,
+     "played": 16,
      "w": 3,
-     "d": 4,
+     "d": 5,
      "l": 8,
-     "goals": "15:21",
+     "goals": "17:23",
      "diff": -6,
-     "points": 13,
+     "points": 14,
      "me": false
     },
     {
@@ -425,21 +425,21 @@
     "venue": "away"
    },
    "form": [
-    "S",
     "N",
     "N",
     "N",
+    "U",
     "U"
    ],
    "last": {
-    "date": "2026-12-11T17:30Z",
-    "opp": "Magdeburg",
-    "venue": "away",
-    "score": "1:1",
+    "date": "2026-12-18T17:30Z",
+    "opp": "Osnabruck",
+    "venue": "home",
+    "score": "2:2",
     "res": "U"
    },
    "error": null,
-   "updated": "2026-12-18T19:11:45+00:00"
+   "updated": "2026-12-18T23:00:02+00:00"
   },
   {
    "key": "hull",
@@ -712,7 +712,7 @@
     "res": "S"
    },
    "error": null,
-   "updated": "2026-12-18T19:11:45+00:00"
+   "updated": "2026-12-18T23:00:02+00:00"
   },
   {
    "key": "kicktipp",
@@ -724,50 +724,50 @@
     {
      "rank": 1,
      "name": null,
-     "points": 170,
-     "last": 9,
+     "points": 172,
+     "last": 2,
      "me": false
     },
     {
      "rank": 2,
      "name": "Gm",
-     "points": 170,
-     "last": 17,
+     "points": 172,
+     "last": 2,
      "me": true
     },
     {
      "rank": 3,
      "name": null,
-     "points": 167,
-     "last": 12,
+     "points": 170,
+     "last": 3,
      "me": false
     },
     {
      "rank": 4,
      "name": null,
-     "points": 154,
-     "last": 10,
+     "points": 159,
+     "last": 5,
      "me": false
     },
     {
      "rank": 5,
      "name": null,
-     "points": 153,
-     "last": 11,
+     "points": 155,
+     "last": 2,
      "me": false
     },
     {
      "rank": 6,
      "name": null,
-     "points": 144,
-     "last": 14,
+     "points": 147,
+     "last": 3,
      "me": false
     },
     {
      "rank": 7,
      "name": null,
-     "points": 129,
-     "last": 11,
+     "points": 132,
+     "last": 3,
      "me": false
     }
    ],
@@ -776,12 +776,8 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-18T19:11:45+00:00",
+   "updated": "2026-12-18T23:00:02+00:00",
    "days": [
-    {
-     "matchday": 9,
-     "points": 29
-    },
     {
      "matchday": 10,
      "points": 11
@@ -797,13 +793,13 @@
     {
      "matchday": 13,
      "points": 17
+    },
+    {
+     "matchday": 14,
+     "points": 2
     }
    ],
    "deadlines": [
-    {
-     "date": "2026-12-18T20:30:00",
-     "matchday": 14
-    },
     {
      "date": "2026-12-19T15:30:00",
      "matchday": 14
@@ -823,6 +819,26 @@
     {
      "date": "2026-12-20T19:30:00",
      "matchday": 14
+    },
+    {
+     "date": "2027-01-08T20:30:00",
+     "matchday": 15
+    },
+    {
+     "date": "2027-01-09T15:30:00",
+     "matchday": 15
+    },
+    {
+     "date": "2027-01-09T18:30:00",
+     "matchday": 15
+    },
+    {
+     "date": "2027-01-10T15:30:00",
+     "matchday": 15
+    },
+    {
+     "date": "2027-01-10T17:30:00",
+     "matchday": 15
     }
    ]
   }
