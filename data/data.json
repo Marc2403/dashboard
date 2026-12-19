@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T07:45:42+00:00",
+ "updated": "2026-12-19T13:56:59+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -189,7 +189,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-19T07:45:42+00:00",
+   "updated": "2026-12-19T13:56:59+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -226,13 +226,13 @@
     {
      "rank": 3,
      "name": "VfL Wolfsburg",
-     "played": 15,
+     "played": 16,
      "w": 7,
-     "d": 5,
+     "d": 6,
      "l": 3,
-     "goals": "32:20",
+     "goals": "33:21",
      "diff": 12,
-     "points": 26,
+     "points": 27,
      "me": false
     },
     {
@@ -273,26 +273,26 @@
     },
     {
      "rank": 7,
-     "name": "Arminia Bielefeld",
-     "played": 15,
-     "w": 5,
-     "d": 5,
-     "l": 5,
-     "goals": "21:20",
-     "diff": 1,
-     "points": 20,
+     "name": "Dynamo Dresden",
+     "played": 16,
+     "w": 6,
+     "d": 4,
+     "l": 6,
+     "goals": "26:26",
+     "diff": 0,
+     "points": 22,
      "me": false
     },
     {
      "rank": 8,
-     "name": "Dynamo Dresden",
-     "played": 15,
+     "name": "Arminia Bielefeld",
+     "played": 16,
      "w": 5,
-     "d": 4,
-     "l": 6,
-     "goals": "22:23",
-     "diff": -1,
-     "points": 19,
+     "d": 6,
+     "l": 5,
+     "goals": "22:21",
+     "diff": 1,
+     "points": 21,
      "me": false
     },
     {
@@ -406,12 +406,12 @@
     {
      "rank": 18,
      "name": "Karlsruher SC",
-     "played": 15,
+     "played": 16,
      "w": 3,
      "d": 3,
-     "l": 9,
-     "goals": "17:33",
-     "diff": -16,
+     "l": 10,
+     "goals": "20:37",
+     "diff": -17,
      "points": 12,
      "me": false
     }
@@ -439,7 +439,7 @@
     "res": "U"
    },
    "error": null,
-   "updated": "2026-12-19T07:45:42+00:00"
+   "updated": "2026-12-19T13:56:59+00:00"
   },
   {
    "key": "hull",
@@ -712,7 +712,7 @@
     "res": "S"
    },
    "error": null,
-   "updated": "2026-12-19T07:45:42+00:00"
+   "updated": "2026-12-19T13:56:59+00:00"
   },
   {
    "key": "kicktipp",
@@ -776,7 +776,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-19T07:45:42+00:00",
+   "updated": "2026-12-19T13:56:59+00:00",
    "days": [
     {
      "matchday": 10,
