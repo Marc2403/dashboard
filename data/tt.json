@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T14:00:05+00:00",
+ "updated": "2026-12-19T16:33:20+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1415,
@@ -10,18 +10,18 @@
    "team": "ASV Niederndorf (SG) III",
    "date": "2027-01-15T19:45:00",
    "venue": "away",
-   "played": 8,
+   "played": 9,
    "players": [
     {
      "rang": "3.1",
      "name": "Amir Secibovic",
-     "einsaetze": 8,
+     "einsaetze": 9,
      "qttr": null
     },
     {
      "rang": "3.2",
      "name": "Günter Hartig",
-     "einsaetze": 6,
+     "einsaetze": 7,
      "qttr": null
     }
    ]
@@ -39,23 +39,23 @@
     {
      "rank": 1,
      "name": "ASV Niederndorf (SG) III",
-     "played": 8,
-     "w": 8,
+     "played": 9,
+     "w": 9,
      "d": 0,
      "l": 0,
-     "points": "16:0",
-     "games": "65:15",
+     "points": "18:0",
+     "games": "73:17",
      "me": false
     },
     {
      "rank": 2,
      "name": "TSV Nürnberg-Buch 1921 II",
-     "played": 8,
+     "played": 9,
      "w": 8,
      "d": 0,
-     "l": 0,
-     "points": "16:0",
-     "games": "60:20",
+     "l": 1,
+     "points": "16:2",
+     "games": "62:28",
      "me": false
     },
     {
@@ -72,16 +72,27 @@
     {
      "rank": 4,
      "name": "ASC Boxdorf IV",
-     "played": 8,
+     "played": 9,
      "w": 5,
      "d": 0,
-     "l": 3,
-     "points": "10:6",
-     "games": "49:31",
+     "l": 4,
+     "points": "10:8",
+     "games": "51:39",
      "me": false
     },
     {
      "rank": 5,
+     "name": "SG Siemens Erlangen III",
+     "played": 9,
+     "w": 4,
+     "d": 0,
+     "l": 5,
+     "points": "8:10",
+     "games": "49:41",
+     "me": false
+    },
+    {
+     "rank": 6,
      "name": "CVJM Erlangen III",
      "played": 9,
      "w": 4,
@@ -92,7 +103,7 @@
      "me": false
     },
     {
-     "rank": 6,
+     "rank": 7,
      "name": "SpVgg Erlangen VII",
      "played": 9,
      "w": 4,
@@ -100,17 +111,6 @@
      "l": 5,
      "points": "8:10",
      "games": "39:51",
-     "me": false
-    },
-    {
-     "rank": 7,
-     "name": "SG Siemens Erlangen III",
-     "played": 8,
-     "w": 3,
-     "d": 0,
-     "l": 5,
-     "points": "6:10",
-     "games": "41:39",
      "me": false
     },
     {
@@ -172,7 +172,7 @@
     "res": "S"
    },
    "error": null,
-   "updated": "2026-12-18T14:00:05+00:00"
+   "updated": "2026-12-19T16:33:20+00:00"
   },
   {
    "key": "tt2",
@@ -273,7 +273,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-18T14:00:05+00:00"
+   "updated": "2026-12-19T16:33:20+00:00"
   }
  ]
 }
