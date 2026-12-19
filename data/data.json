@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T18:13:31+00:00",
+ "updated": "2026-12-19T21:37:10+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -189,7 +189,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-19T18:13:31+00:00",
+   "updated": "2026-12-19T21:37:10+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -214,13 +214,13 @@
     {
      "rank": 2,
      "name": "1. FC Magdeburg",
-     "played": 15,
-     "w": 9,
+     "played": 16,
+     "w": 10,
      "d": 3,
      "l": 3,
-     "goals": "33:17",
-     "diff": 16,
-     "points": 30,
+     "goals": "36:19",
+     "diff": 17,
+     "points": 33,
      "me": false
     },
     {
@@ -262,12 +262,12 @@
     {
      "rank": 6,
      "name": "VfL Bochum",
-     "played": 15,
+     "played": 16,
      "w": 7,
      "d": 2,
-     "l": 6,
-     "goals": "20:18",
-     "diff": 2,
+     "l": 7,
+     "goals": "22:21",
+     "diff": 1,
      "points": 23,
      "me": false
     },
@@ -439,7 +439,7 @@
     "res": "U"
    },
    "error": null,
-   "updated": "2026-12-19T18:13:31+00:00"
+   "updated": "2026-12-19T21:37:10+00:00"
   },
   {
    "key": "hull",
@@ -474,6 +474,18 @@
     },
     {
      "rank": 3,
+     "name": "Liverpool",
+     "played": 16,
+     "w": 8,
+     "d": 5,
+     "l": 3,
+     "goals": "23:16",
+     "diff": 7,
+     "points": 29,
+     "me": false
+    },
+    {
+     "rank": 4,
      "name": "Brighton & Hove Albion",
      "played": 15,
      "w": 8,
@@ -485,7 +497,7 @@
      "me": false
     },
     {
-     "rank": 4,
+     "rank": 5,
      "name": "Leeds United",
      "played": 16,
      "w": 7,
@@ -494,18 +506,6 @@
      "goals": "22:12",
      "diff": 10,
      "points": 27,
-     "me": false
-    },
-    {
-     "rank": 5,
-     "name": "Liverpool",
-     "played": 15,
-     "w": 7,
-     "d": 5,
-     "l": 3,
-     "goals": "21:15",
-     "diff": 6,
-     "points": 26,
      "me": false
     },
     {
@@ -583,12 +583,12 @@
     {
      "rank": 12,
      "name": "Tottenham Hotspur",
-     "played": 15,
+     "played": 16,
      "w": 5,
      "d": 5,
-     "l": 5,
-     "goals": "16:15",
-     "diff": 1,
+     "l": 6,
+     "goals": "17:17",
+     "diff": 0,
      "points": 20,
      "me": false
     },
@@ -712,7 +712,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-19T18:13:31+00:00"
+   "updated": "2026-12-19T21:37:10+00:00"
   },
   {
    "key": "kicktipp",
@@ -723,17 +723,17 @@
    "rows": [
     {
      "rank": 1,
+     "name": "Gm",
+     "points": 178,
+     "last": 8,
+     "me": true
+    },
+    {
+     "rank": 2,
      "name": null,
      "points": 177,
      "last": 7,
      "me": false
-    },
-    {
-     "rank": 2,
-     "name": "Gm",
-     "points": 176,
-     "last": 6,
-     "me": true
     },
     {
      "rank": 3,
@@ -776,7 +776,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-19T18:13:31+00:00",
+   "updated": "2026-12-19T21:37:10+00:00",
    "days": [
     {
      "matchday": 10,
@@ -796,7 +796,7 @@
     },
     {
      "matchday": 14,
-     "points": 6
+     "points": 8
     }
    ],
    "deadlines": [
