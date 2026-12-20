@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:57:52+00:00",
+ "updated": "2026-12-20T17:10:31+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -189,7 +189,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-20T11:57:52+00:00",
+   "updated": "2026-12-20T17:10:31+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -250,12 +250,12 @@
     {
      "rank": 5,
      "name": "Kaiserslautern",
-     "played": 15,
+     "played": 16,
      "w": 7,
      "d": 5,
-     "l": 3,
-     "goals": "17:16",
-     "diff": 1,
+     "l": 4,
+     "goals": "18:19",
+     "diff": -1,
      "points": 26,
      "me": false
     },
@@ -285,6 +285,30 @@
     },
     {
      "rank": 8,
+     "name": "1. FC Heidenheim 1846",
+     "played": 16,
+     "w": 6,
+     "d": 4,
+     "l": 6,
+     "goals": "29:32",
+     "diff": -3,
+     "points": 22,
+     "me": false
+    },
+    {
+     "rank": 9,
+     "name": "Hannover 96",
+     "played": 16,
+     "w": 6,
+     "d": 4,
+     "l": 6,
+     "goals": "21:27",
+     "diff": -6,
+     "points": 22,
+     "me": false
+    },
+    {
+     "rank": 10,
      "name": "Arminia Bielefeld",
      "played": 16,
      "w": 5,
@@ -296,19 +320,7 @@
      "me": false
     },
     {
-     "rank": 9,
-     "name": "1. FC Heidenheim 1846",
-     "played": 15,
-     "w": 5,
-     "d": 4,
-     "l": 6,
-     "goals": "26:30",
-     "diff": -4,
-     "points": 19,
-     "me": false
-    },
-    {
-     "rank": 10,
+     "rank": 11,
      "name": "St. Pauli",
      "played": 16,
      "w": 4,
@@ -320,31 +332,31 @@
      "me": false
     },
     {
-     "rank": 11,
-     "name": "Hannover 96",
-     "played": 15,
+     "rank": 12,
+     "name": "SV Darmstadt 98",
+     "played": 16,
      "w": 5,
      "d": 4,
-     "l": 6,
-     "goals": "18:26",
-     "diff": -8,
+     "l": 7,
+     "goals": "16:25",
+     "diff": -9,
      "points": 19,
      "me": false
     },
     {
-     "rank": 12,
+     "rank": 13,
      "name": "TSV Eintracht Braunschweig",
-     "played": 15,
+     "played": 16,
      "w": 5,
      "d": 3,
-     "l": 7,
-     "goals": "23:23",
-     "diff": 0,
+     "l": 8,
+     "goals": "25:26",
+     "diff": -1,
      "points": 18,
      "me": false
     },
     {
-     "rank": 13,
+     "rank": 14,
      "name": "Holstein Kiel",
      "played": 16,
      "w": 4,
@@ -356,7 +368,7 @@
      "me": false
     },
     {
-     "rank": 14,
+     "rank": 15,
      "name": "Energie Cottbus",
      "played": 16,
      "w": 4,
@@ -365,18 +377,6 @@
      "goals": "22:30",
      "diff": -8,
      "points": 17,
-     "me": false
-    },
-    {
-     "rank": 15,
-     "name": "SV Darmstadt 98",
-     "played": 15,
-     "w": 4,
-     "d": 4,
-     "l": 7,
-     "goals": "14:25",
-     "diff": -11,
-     "points": 16,
      "me": false
     },
     {
@@ -394,12 +394,12 @@
     {
      "rank": 17,
      "name": "SpVgg Greuther Fürth",
-     "played": 15,
+     "played": 16,
      "w": 3,
      "d": 4,
-     "l": 8,
-     "goals": "16:26",
-     "diff": -10,
+     "l": 9,
+     "goals": "16:28",
+     "diff": -12,
      "points": 13,
      "me": false
     },
@@ -439,7 +439,7 @@
     "res": "U"
    },
    "error": null,
-   "updated": "2026-12-20T11:57:52+00:00"
+   "updated": "2026-12-20T17:10:31+00:00"
   },
   {
    "key": "hull",
@@ -474,6 +474,18 @@
     },
     {
      "rank": 3,
+     "name": "Brighton & Hove Albion",
+     "played": 16,
+     "w": 9,
+     "d": 3,
+     "l": 4,
+     "goals": "32:11",
+     "diff": 21,
+     "points": 30,
+     "me": false
+    },
+    {
+     "rank": 4,
      "name": "Liverpool",
      "played": 16,
      "w": 8,
@@ -482,18 +494,6 @@
      "goals": "23:16",
      "diff": 7,
      "points": 29,
-     "me": false
-    },
-    {
-     "rank": 4,
-     "name": "Brighton & Hove Albion",
-     "played": 15,
-     "w": 8,
-     "d": 3,
-     "l": 4,
-     "goals": "28:11",
-     "diff": 17,
-     "points": 27,
      "me": false
     },
     {
@@ -594,11 +594,11 @@
     },
     {
      "rank": 13,
-     "name": "Everton",
-     "played": 15,
+     "name": "Nottingham Forest",
+     "played": 16,
      "w": 4,
      "d": 6,
-     "l": 5,
+     "l": 6,
      "goals": "17:21",
      "diff": -4,
      "points": 18,
@@ -606,6 +606,18 @@
     },
     {
      "rank": 14,
+     "name": "Everton",
+     "played": 16,
+     "w": 4,
+     "d": 6,
+     "l": 6,
+     "goals": "18:23",
+     "diff": -5,
+     "points": 18,
+     "me": false
+    },
+    {
+     "rank": 15,
      "name": "Coventry City",
      "played": 16,
      "w": 5,
@@ -617,19 +629,19 @@
      "me": false
     },
     {
-     "rank": 15,
-     "name": "Nottingham Forest",
-     "played": 15,
+     "rank": 16,
+     "name": "Sunderland",
+     "played": 16,
      "w": 3,
-     "d": 6,
-     "l": 6,
-     "goals": "15:20",
-     "diff": -5,
-     "points": 15,
+     "d": 5,
+     "l": 8,
+     "goals": "14:25",
+     "diff": -11,
+     "points": 14,
      "me": false
     },
     {
-     "rank": 16,
+     "rank": 17,
      "name": "Fulham",
      "played": 16,
      "w": 2,
@@ -641,31 +653,31 @@
      "me": false
     },
     {
-     "rank": 17,
-     "name": "Sunderland",
-     "played": 15,
-     "w": 3,
-     "d": 4,
-     "l": 8,
-     "goals": "12:23",
-     "diff": -11,
-     "points": 13,
-     "me": false
-    },
-    {
      "rank": 18,
-     "name": "Ipswich Town",
-     "played": 15,
+     "name": "Crystal Palace",
+     "played": 16,
      "w": 3,
      "d": 3,
-     "l": 9,
-     "goals": "18:31",
-     "diff": -13,
+     "l": 10,
+     "goals": "22:38",
+     "diff": -16,
      "points": 12,
      "me": false
     },
     {
      "rank": 19,
+     "name": "Ipswich Town",
+     "played": 16,
+     "w": 3,
+     "d": 3,
+     "l": 10,
+     "goals": "18:35",
+     "diff": -17,
+     "points": 12,
+     "me": false
+    },
+    {
+     "rank": 20,
      "name": "Manchester United",
      "played": 15,
      "w": 2,
@@ -673,18 +685,6 @@
      "l": 8,
      "goals": "19:32",
      "diff": -13,
-     "points": 11,
-     "me": false
-    },
-    {
-     "rank": 20,
-     "name": "Crystal Palace",
-     "played": 15,
-     "w": 3,
-     "d": 2,
-     "l": 10,
-     "goals": "20:36",
-     "diff": -16,
      "points": 11,
      "me": false
     }
@@ -712,7 +712,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-20T11:57:52+00:00"
+   "updated": "2026-12-20T17:10:31+00:00"
   },
   {
    "key": "kicktipp",
@@ -776,7 +776,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-20T11:57:52+00:00",
+   "updated": "2026-12-20T17:10:31+00:00",
    "days": [
     {
      "matchday": 10,
@@ -800,14 +800,6 @@
     }
    ],
    "deadlines": [
-    {
-     "date": "2026-12-20T15:30:00",
-     "matchday": 14
-    },
-    {
-     "date": "2026-12-20T17:30:00",
-     "matchday": 14
-    },
     {
      "date": "2026-12-20T19:30:00",
      "matchday": 14
