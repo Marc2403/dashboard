@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T20:39:29+00:00",
+ "updated": "2026-12-21T00:23:51+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -189,7 +189,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-20T20:39:29+00:00",
+   "updated": "2026-12-21T00:23:51+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -439,7 +439,7 @@
     "res": "U"
    },
    "error": null,
-   "updated": "2026-12-20T20:39:29+00:00"
+   "updated": "2026-12-21T00:23:51+00:00"
   },
   {
    "key": "hull",
@@ -712,7 +712,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2026-12-20T20:39:29+00:00"
+   "updated": "2026-12-21T00:23:51+00:00"
   },
   {
    "key": "kicktipp",
@@ -731,29 +731,29 @@
     {
      "rank": 2,
      "name": null,
-     "points": 181,
-     "last": 14,
+     "points": 184,
+     "last": 17,
      "me": false
     },
     {
      "rank": 3,
      "name": "Gm",
-     "points": 180,
-     "last": 10,
+     "points": 183,
+     "last": 13,
      "me": true
     },
     {
      "rank": 4,
      "name": null,
-     "points": 165,
-     "last": 11,
+     "points": 168,
+     "last": 14,
      "me": false
     },
     {
      "rank": 5,
      "name": null,
-     "points": 161,
-     "last": 8,
+     "points": 163,
+     "last": 10,
      "me": false
     },
     {
@@ -776,7 +776,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-20T20:39:29+00:00",
+   "updated": "2026-12-21T00:23:51+00:00",
    "days": [
     {
      "matchday": 10,
@@ -796,7 +796,7 @@
     },
     {
      "matchday": 14,
-     "points": 10
+     "points": 13
     }
    ],
    "deadlines": [
