@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:00:26+00:00",
+ "updated": "2026-12-24T22:44:13+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1415,
@@ -171,8 +171,9 @@
     "score": "6:4",
     "res": "S"
    },
-   "error": null,
-   "updated": "2026-12-24T18:00:26+00:00"
+   "error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/tabelle/gesamt\", waiting until \"d",
+   "updated": "2026-12-24T18:00:26+00:00",
+   "stale": true
   },
   {
    "key": "tt2",
@@ -272,8 +273,9 @@
     "score": "10:0",
     "res": "N"
    },
-   "error": null,
-   "updated": "2026-12-24T18:00:26+00:00"
+   "error": "Page.goto: net::ERR_TIMED_OUT at https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-E-Gruppe-5-Sued/gruppe/523781/tabelle/gesamt\nCall log:\n  - navigating to \"https://www.mytischten",
+   "updated": "2026-12-24T18:00:26+00:00",
+   "stale": true
   }
  ]
 }
