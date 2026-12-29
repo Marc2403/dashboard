@@ -1,5 +1,5 @@
 {
- "run": "2026-12-29T20:00:03+00:00",
+ "run": "2026-12-29T22:00:06+00:00",
  "pages": {
   "tt1": {
    "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/tabelle/gesamt",
@@ -16,39 +16,32 @@
    "text": "Navigiert zu Spielplan | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Spielsystem: Bundessystem Hinweis zur Saison: FF - Bez.Mfr.N, Pokal "
   },
   "tt1_meldung": {
-   "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/mannschaftsmeldungen/vr",
-   "status": 200,
-   "title": "Meldungen | myTischtennis.de",
-   "tables": 10,
-   "text": "Navigiert zu Meldungen | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) Spielsystem: Bundessystem Hinweis zur Saison: FF - Bez.Mfr.N, Pokal "
-  },
-  "portrait": {
-   "url": "https://www.mytischtennis.de/click-tt/spieler/P94651014/spielerportrait",
-   "status": 200,
-   "title": "mytischtennis.de",
-   "tables": 1,
-   "text": "Navigiert zu mytischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt clickTT-Profil Marc Melzer TB Johannis 1888 Nürnberg ByTTV Q-TTR-Wert 1415 TTR-Wert 1234 Turnierwelt-Profil clickTT-Profil myTischtennis-Profil Bilanz der Saison 26/27 (Einzel) Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) VR: 6:2 | RR: 0:0 | gesamt: 6:2 Man"
+   "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/mannschaftsmeldungen/rr",
+   "status": 429,
+   "title": "Verifizierung",
+   "tables": 0,
+   "text": "Gleich gehts weiter… Liebe/r myTT-User/in, sorry für die Unannehmlichkeiten, aber wir sind aktuell höheren oder ungewöhnlichen Zugriffsmustern auf unsere Seiten ausgesetzt. Daher möchten wir sicherstellen, dass du ein Mensch bist. Danke für dein Verständnis. Viele Grüße, das myTischtennis-Team Weiter Bei Problemen, sende uns eine Nachricht mit dieser Debug-ID: 91daec1c-fa4b-42df-abd1-a5aef8483106/"
   },
   "tt1_gegner": {
    "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-C-Gruppe-4-West/gruppe/523925/mannschaft/3114108/ASV_Niederndorf_(SG)_III/spielerbilanzen/gesamt",
-   "status": 200,
-   "title": "Spielerbilanzen | myTischtennis.de",
-   "tables": 2,
-   "text": "Navigiert zu Spielerbilanzen | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse C Gruppe 4 West (Bayerischer TTV - Mittelfranken-Nord) ASV Niederndorf e.V. ASV Niederndorf (SG) III ASV Niederndorf e.V. Erwachsene III (4er) SG Erwachsene Bezirksklasse C Gruppe 4 West (Bayerisch"
+   "status": 429,
+   "title": "Verifizierung",
+   "tables": 0,
+   "text": "Gleich gehts weiter… Liebe/r myTT-User/in, sorry für die Unannehmlichkeiten, aber wir sind aktuell höheren oder ungewöhnlichen Zugriffsmustern auf unsere Seiten ausgesetzt. Daher möchten wir sicherstellen, dass du ein Mensch bist. Danke für dein Verständnis. Viele Grüße, das myTischtennis-Team Weiter Bei Problemen, sende uns eine Nachricht mit dieser Debug-ID: 0d49bb47-b9c9-4c70-832e-914df04d91dc/"
   },
   "tt2": {
    "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-E-Gruppe-5-Sued/gruppe/523781/tabelle/gesamt",
-   "status": 200,
-   "title": "Tabelle | myTischtennis.de",
-   "tables": 2,
-   "text": "Navigiert zu Tabelle | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse E Gruppe 5 Süd (Bayerischer TTV - Mittelfranken-Nord) Erwachsene Bezirksklasse E Gruppe 5 Süd (Bayerischer TTV - Mittelfranken-Nord) Spielsystem: Bundessystem Hinweis zur Saison: FF - Bez.Mfr.N, Pokal Endr"
+   "status": 429,
+   "title": "Verifizierung",
+   "tables": 0,
+   "text": "Gleich gehts weiter… Liebe/r myTT-User/in, sorry für die Unannehmlichkeiten, aber wir sind aktuell höheren oder ungewöhnlichen Zugriffsmustern auf unsere Seiten ausgesetzt. Daher möchten wir sicherstellen, dass du ein Mensch bist. Danke für dein Verständnis. Viele Grüße, das myTischtennis-Team Weiter Bei Problemen, sende uns eine Nachricht mit dieser Debug-ID: c2871f70-e75b-4359-84f8-a3a7131dbab1/"
   },
   "tt2_spielplan": {
    "url": "https://www.mytischtennis.de/click-tt/ByTTV/26--27/ligen/Bezirksklasse-E-Gruppe-5-Sued/gruppe/523781/spielplan/gesamt",
-   "status": 200,
-   "title": "Spielplan | myTischtennis.de",
-   "tables": 1,
-   "text": "Navigiert zu Spielplan | myTischtennis.de News click-TT Ranglisten & Statistiken Training & Service Magazin Turnierwelt Home click-TT ByTTV Spielklassen ByTTV B007 2026/27 Erwachsene Bezirksklasse E Gruppe 5 Süd (Bayerischer TTV - Mittelfranken-Nord) Erwachsene Bezirksklasse E Gruppe 5 Süd (Bayerischer TTV - Mittelfranken-Nord) Spielsystem: Bundessystem Hinweis zur Saison: FF - Bez.Mfr.N, Pokal En"
+   "status": 429,
+   "title": "Verifizierung",
+   "tables": 0,
+   "text": "Gleich gehts weiter… Liebe/r myTT-User/in, sorry für die Unannehmlichkeiten, aber wir sind aktuell höheren oder ungewöhnlichen Zugriffsmustern auf unsere Seiten ausgesetzt. Daher möchten wir sicherstellen, dass du ein Mensch bist. Danke für dein Verständnis. Viele Grüße, das myTischtennis-Team Weiter Bei Problemen, sende uns eine Nachricht mit dieser Debug-ID: 696f8722-0cc9-4e43-bc6a-334aa61fc07c/"
   }
  }
 }

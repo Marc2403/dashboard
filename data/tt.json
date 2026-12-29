@@ -1,31 +1,13 @@
 {
- "updated": "2026-12-29T20:00:03+00:00",
+ "updated": "2026-12-29T22:00:06+00:00",
  "ttr": {
   "name": "Marc Melzer",
   "qttr": 1415,
   "ttr": null,
   "portrait": "https://www.mytischtennis.de/click-tt/spieler/P94651014/spielerportrait",
   "updated": "2026-12-29T20:00:03+00:00",
-  "opponents": {
-   "team": "ASV Niederndorf (SG) III",
-   "date": "2027-01-15T19:45:00",
-   "venue": "away",
-   "played": 9,
-   "players": [
-    {
-     "rang": "3.1",
-     "name": "Amir Secibovic",
-     "einsaetze": 9,
-     "qttr": 1440
-    },
-    {
-     "rang": "3.2",
-     "name": "Günter Hartig",
-     "einsaetze": 7,
-     "qttr": 1382
-    }
-   ]
-  }
+  "opponents": null,
+  "stale": true
  },
  "tables": [
   {
@@ -171,7 +153,7 @@
     "res": "S"
    },
    "error": null,
-   "updated": "2026-12-29T20:00:03+00:00"
+   "updated": "2026-12-29T22:00:06+00:00"
   },
   {
    "key": "tt2",
@@ -271,8 +253,9 @@
     "score": "10:0",
     "res": "N"
    },
-   "error": null,
-   "updated": "2026-12-29T20:00:03+00:00"
+   "error": "myTischtennis verlangt eine Verifizierung",
+   "updated": "2026-12-29T20:00:03+00:00",
+   "stale": true
   }
  ]
 }
