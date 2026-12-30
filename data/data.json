@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:20:12+00:00",
+ "updated": "2026-12-30T01:29:19+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -189,7 +189,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-29T20:20:12+00:00",
+   "updated": "2026-12-30T01:29:19+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -439,7 +439,7 @@
     "res": "U"
    },
    "error": null,
-   "updated": "2026-12-29T20:20:12+00:00"
+   "updated": "2026-12-30T01:29:19+00:00"
   },
   {
    "key": "hull",
@@ -463,29 +463,41 @@
     {
      "rank": 2,
      "name": "Manchester City",
-     "played": 17,
+     "played": 18,
      "w": 10,
-     "d": 4,
+     "d": 5,
      "l": 3,
      "goals": "34:22",
      "diff": 12,
-     "points": 34,
+     "points": 35,
      "me": false
     },
     {
      "rank": 3,
      "name": "Brighton & Hove Albion",
-     "played": 17,
+     "played": 18,
      "w": 10,
-     "d": 3,
+     "d": 4,
      "l": 4,
-     "goals": "36:11",
+     "goals": "37:12",
      "diff": 25,
-     "points": 33,
+     "points": 34,
      "me": false
     },
     {
      "rank": 4,
+     "name": "Leeds United",
+     "played": 18,
+     "w": 8,
+     "d": 6,
+     "l": 4,
+     "goals": "27:14",
+     "diff": 13,
+     "points": 30,
+     "me": false
+    },
+    {
+     "rank": 5,
      "name": "Liverpool",
      "played": 17,
      "w": 8,
@@ -497,7 +509,7 @@
      "me": false
     },
     {
-     "rank": 5,
+     "rank": 6,
      "name": "Aston Villa",
      "played": 17,
      "w": 7,
@@ -506,18 +518,6 @@
      "goals": "31:23",
      "diff": 8,
      "points": 28,
-     "me": false
-    },
-    {
-     "rank": 6,
-     "name": "Leeds United",
-     "played": 17,
-     "w": 7,
-     "d": 6,
-     "l": 4,
-     "goals": "22:14",
-     "diff": 8,
-     "points": 27,
      "me": false
     },
     {
@@ -546,18 +546,6 @@
     },
     {
      "rank": 9,
-     "name": "Hull City",
-     "played": 17,
-     "w": 6,
-     "d": 7,
-     "l": 4,
-     "goals": "23:17",
-     "diff": 6,
-     "points": 25,
-     "me": true
-    },
-    {
-     "rank": 10,
      "name": "Newcastle United",
      "played": 17,
      "w": 7,
@@ -569,15 +557,27 @@
      "me": false
     },
     {
+     "rank": 10,
+     "name": "Hull City",
+     "played": 18,
+     "w": 6,
+     "d": 7,
+     "l": 5,
+     "goals": "23:22",
+     "diff": 1,
+     "points": 25,
+     "me": true
+    },
+    {
      "rank": 11,
      "name": "Tottenham Hotspur",
-     "played": 17,
+     "played": 18,
      "w": 6,
-     "d": 5,
+     "d": 6,
      "l": 6,
-     "goals": "18:17",
+     "goals": "19:18",
      "diff": 1,
-     "points": 23,
+     "points": 24,
      "me": false
     },
     {
@@ -594,6 +594,18 @@
     },
     {
      "rank": 13,
+     "name": "Everton",
+     "played": 18,
+     "w": 4,
+     "d": 7,
+     "l": 7,
+     "goals": "18:25",
+     "diff": -7,
+     "points": 19,
+     "me": false
+    },
+    {
+     "rank": 14,
      "name": "Nottingham Forest",
      "played": 17,
      "w": 4,
@@ -601,18 +613,6 @@
      "l": 7,
      "goals": "17:23",
      "diff": -6,
-     "points": 18,
-     "me": false
-    },
-    {
-     "rank": 14,
-     "name": "Everton",
-     "played": 17,
-     "w": 4,
-     "d": 6,
-     "l": 7,
-     "goals": "18:25",
-     "diff": -7,
      "points": 18,
      "me": false
     },
@@ -698,21 +698,21 @@
     "venue": "away"
    },
    "form": [
-    "U",
     "S",
     "S",
     "N",
-    "U"
+    "U",
+    "N"
    ],
    "last": {
-    "date": "2026-12-26T17:30Z",
-    "opp": "Liverpool",
+    "date": "2026-12-29T19:30Z",
+    "opp": "Leeds",
     "venue": "home",
-    "score": "1:1",
-    "res": "U"
+    "score": "0:5",
+    "res": "N"
    },
    "error": null,
-   "updated": "2026-12-29T20:20:12+00:00"
+   "updated": "2026-12-30T01:29:19+00:00"
   },
   {
    "key": "kicktipp",
@@ -776,7 +776,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2026-12-29T20:20:12+00:00",
+   "updated": "2026-12-30T01:29:19+00:00",
    "days": [
     {
      "matchday": 10,
