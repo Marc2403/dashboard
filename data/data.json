@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:00:02+00:00",
+ "updated": "2027-01-01T23:29:47+00:00",
  "tables": [
   {
    "key": "bfv",
@@ -189,7 +189,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2027-01-01T18:00:02+00:00",
+   "updated": "2027-01-01T23:29:47+00:00",
    "team_url": "https://www.bfv.de/mannschaften/-/016PJBBM58000000VV0AG80NVUT1FLRU"
   },
   {
@@ -439,7 +439,7 @@
     "res": "U"
    },
    "error": null,
-   "updated": "2027-01-01T18:00:02+00:00"
+   "updated": "2027-01-01T23:29:47+00:00"
   },
   {
    "key": "hull",
@@ -486,6 +486,18 @@
     },
     {
      "rank": 4,
+     "name": "Leeds United",
+     "played": 19,
+     "w": 9,
+     "d": 6,
+     "l": 4,
+     "goals": "30:15",
+     "diff": 15,
+     "points": 33,
+     "me": false
+    },
+    {
+     "rank": 5,
      "name": "Liverpool",
      "played": 18,
      "w": 9,
@@ -494,18 +506,6 @@
      "goals": "29:19",
      "diff": 10,
      "points": 33,
-     "me": false
-    },
-    {
-     "rank": 5,
-     "name": "Leeds United",
-     "played": 18,
-     "w": 8,
-     "d": 6,
-     "l": 4,
-     "goals": "27:14",
-     "diff": 13,
-     "points": 30,
      "me": false
     },
     {
@@ -607,12 +607,12 @@
     {
      "rank": 14,
      "name": "Everton",
-     "played": 18,
+     "played": 19,
      "w": 4,
      "d": 7,
-     "l": 7,
-     "goals": "18:25",
-     "diff": -7,
+     "l": 8,
+     "goals": "19:28",
+     "diff": -9,
      "points": 19,
      "me": false
     },
@@ -712,7 +712,7 @@
     "res": "N"
    },
    "error": null,
-   "updated": "2027-01-01T18:00:02+00:00"
+   "updated": "2027-01-01T23:29:47+00:00"
   },
   {
    "key": "kicktipp",
@@ -776,7 +776,7 @@
    "form": [],
    "last": null,
    "error": null,
-   "updated": "2027-01-01T18:00:02+00:00",
+   "updated": "2027-01-01T23:29:47+00:00",
    "days": [
     {
      "matchday": 10,
